@@ -96,7 +96,8 @@ fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:600;font-size:15px;
 #colors{grid-template-columns:repeat(6,1fr)}#colors label{background:var(--k);color:#17171a;font-size:13px}
 #pics{grid-template-columns:repeat(6,1fr);max-height:178px;overflow:auto}#pics label{background:var(--line)}#pics svg{width:32px;height:32px}
 #looks{grid-template-columns:repeat(4,1fr)}#looks label{background-color:var(--c);color:#17171a;font-size:14px}
-#lform .acts{display:contents}#lform .main{position:sticky;bottom:0;z-index:2;width:100%;min-height:52px;box-shadow:0 0 0 8px var(--card),0 24px 0 8px var(--card)}#lform .acts button:not(.main){margin-top:12px}
+/* Feste Leiste unten im Fenster, der übrige Inhalt läuft darunter durch */
+.foot{position:sticky;bottom:-24px;z-index:3;display:flex;gap:8px;margin:16px -24px -24px;padding:12px 24px 20px;background:var(--card);border-top:1px solid var(--line)}.foot button{min-height:52px;line-height:1.25;padding:6px 14px}.foot .main{flex:1}.foot button:not(.main){flex:none;background:var(--line)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.acts .main{flex:1 0 100%;min-height:52px}
 #wave{display:flex;align-items:center;justify-content:center;gap:7px;height:96px;margin-bottom:16px;border-radius:20px;background:var(--c)}
 #wave i{width:8px;height:14px;border-radius:4px;background:#17171a}
@@ -122,7 +123,7 @@ main h2{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink)}
 #gfor{display:flex;align-items:center;gap:8px;margin-bottom:12px}#gfor span{flex:1;font-weight:600}#gfor button{width:50px;padding:0;font-size:24px;background:var(--line)}
 #gs a{color:inherit;font-weight:600;padding:12px 0}#gs{display:grid;margin-top:10px;max-height:42vh;overflow:auto}#gs button{display:flex;align-items:center;gap:12px;text-align:start;padding:0 8px;min-height:48px;font-weight:500}
 #gq,#gn{margin-bottom:8px}#gsrc a{color:inherit}
-#gadd{position:sticky;bottom:0;width:100%;min-height:52px;box-shadow:0 0 0 8px var(--card),0 24px 0 8px var(--card)}#g2 .acts{display:contents}#g2 .acts button:not(#gadd){margin-top:12px}
+
 dialog h3{font-size:15px;margin:14px 0 4px;color:var(--mute);font-weight:600}
 </style></head><body>
 <header><nav id="tabs" aria-label="Listen"></nav>
@@ -134,7 +135,7 @@ dialog h3{font-size:15px;margin:14px 0 4px;color:var(--mute);font-weight:600}
 <dialog id="dl" aria-labelledby="dlh"><form id="lform" autocomplete="off"><h2 id="dlh" tabindex="-1" style="outline:0"></h2><div id="lprev" aria-hidden="true"><span id="lpic" style="display:contents"></span><span id="lpname"></span></div><button type="button" id="lshare"></button><label for="lname">Name</label><input type="text" id="lname" maxlength="40" placeholder="z. B. Möbelhaus">
 <fieldset><legend>Art der Liste (bestimmt die Vorschläge)</legend><div id="kinds"></div></fieldset>
 <fieldset><legend>Farbe</legend><div id="colors" class="opts"></div></fieldset><fieldset><legend>Bild</legend><div id="pics" class="opts"></div></fieldset><fieldset><legend>Muster</legend><div id="looks" class="opts"></div></fieldset>
-<div class="acts"><button class="main" type="submit">Speichern</button><button type="button" id="lcancel">Abbrechen</button><button type="button" id="mempty">Alle Artikel entfernen</button><button type="button" id="ldel" class="del">Liste löschen</button></div></form></dialog>
+<div class="acts"><button type="button" id="mempty">Alle Artikel entfernen</button><button type="button" id="ldel" class="del">Liste löschen</button></div><div class="foot"><button type="button" id="lcancel">Abbrechen</button><button class="main" type="submit">Speichern</button></div></form></dialog>
 <dialog id="ds" aria-labelledby="dsh"><h2 id="dsh" tabindex="-1" style="outline:0"></h2><p id="smsg" role="status"></p><input type="text" id="slink" autocomplete="off" placeholder="Link hier einfügen" aria-label="Link der geteilten Liste"><div class="acts"><button type="button" class="main" id="smain"></button><button type="button" id="scopy">Link kopieren</button><button type="button" id="sstop"></button><button type="button" id="sclose">Schließen</button></div></dialog>
 <dialog id="di" aria-labelledby="dih"><form id="iform" autocomplete="off"><h2 id="dih">Artikel bearbeiten</h2><label for="iname">Artikel</label><input type="text" id="iname" maxlength="120">
 <fieldset><legend>Menge</legend><div id="step"><button type="button" id="iminus" aria-label="Weniger">−</button><input type="text" id="inum" inputmode="decimal" maxlength="7" placeholder="–" aria-label="Anzahl"><button type="button" id="iplus" aria-label="Mehr">+</button></div><div id="iunits" class="pick" role="group" aria-label="Einheit"></div></fieldset>
@@ -143,7 +144,7 @@ dialog h3{font-size:15px;margin:14px 0 4px;color:var(--mute);font-weight:600}
 <dialog id="dg" aria-labelledby="gh"><h2 id="gh" tabindex="-1" style="outline:0"></h2>
 <div id="g1"><input type="text" id="gq" maxlength="60" autocomplete="off" placeholder="z. B. Gulasch" aria-label="Gericht suchen"><div id="gs"></div><div class="acts"><button type="button" class="main" id="gweb1">Im Internet suchen</button><button type="button" id="gnew">Selbst eintragen</button><button type="button" class="gx">Abbrechen</button></div></div>
 <div id="g2"><p id="gask"></p><div id="gfor"><button type="button" id="gminus" aria-label="Weniger">−</button><span id="gnum" aria-live="polite" style="text-align:center"></span><button type="button" id="gplus" aria-label="Mehr">+</button></div><div id="gbuy" class="rows"></div><h3 id="gh3">Hast du das noch zu Hause? Nur antippen, was fehlt.</h3><div id="ghome" class="rows"></div><p id="gsrc"></p>
-<div class="acts"><button type="button" class="main" id="gadd"></button><button type="button" class="gx">Nein, abbrechen</button><button type="button" id="gweb2">Im Internet suchen</button><button type="button" id="gedit">Rezept anpassen</button><button type="button" id="gonly"></button></div></div>
+<div class="acts"><button type="button" id="gweb2">Im Internet suchen</button><button type="button" id="gedit">Rezept anpassen</button><button type="button" id="gonly"></button></div><div class="foot"><button type="button" class="gx">Abbrechen</button><button type="button" class="main" id="gadd"></button></div></div>
 <form id="g3" autocomplete="off"><label for="gn">Gericht</label><input type="text" id="gn" maxlength="60"><label for="gt">Zutaten für 4 Personen, eine pro Zeile</label><textarea id="gt" rows="8" placeholder="800 g Rindergulasch&#10;3 Zwiebeln&#10;Paprikapulver"></textarea><div class="acts"><button type="submit" class="main">Speichern</button><button type="button" class="gx">Abbrechen</button><button type="button" id="gdel" class="del">Löschen</button></div></form></dialog>
 <dialog id="dv" aria-labelledby="dvh"><h2 id="dvh">Einsprechen</h2><div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <p id="vmsg" role="status"></p><p id="heard"></p><textarea id="vtext" rows="3" aria-label="Artikel diktieren" placeholder="z. B. Milch, zwei Packungen Nudeln, Eier" hidden></textarea>
