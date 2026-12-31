@@ -15,7 +15,7 @@ header,main{padding-inline:max(16px,calc((100% - 680px)/2))}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:14px;padding:0 16px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-header{background:var(--c);color:#17171a;padding-top:6px;padding-bottom:36px;border-radius:0 0 24px 24px;transition:background .25s}
+header{background-color:var(--c);color:#17171a;padding-top:6px;padding-bottom:36px;border-radius:0 0 24px 24px;transition:background-color .25s}
 header :focus-visible{outline-color:#17171a}
 nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}
 nav::-webkit-scrollbar{display:none}
@@ -86,6 +86,16 @@ fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:600;font-size:15px;
 #kinds input{position:absolute;opacity:0}
 #kinds label:has(:checked){box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}
 #kinds label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:8px}
+#lprev{display:flex;align-items:center;gap:12px;min-height:72px;margin-bottom:16px;padding:10px 16px;border-radius:20px;background-color:var(--c);color:#17171a;font-size:21px;font-weight:800;overflow-wrap:anywhere;transition:background-color .2s}#lprev svg{flex:none;width:44px;height:44px}
+[data-look=punkte]{background-image:radial-gradient(#ffffff70 4px,#0000 4.6px);background-size:26px 26px}
+[data-look=streifen]{background-image:repeating-linear-gradient(135deg,#ffffff4d 0 12px,#0000 12px 28px)}
+[data-look=karo]{background-image:linear-gradient(#ffffff4d 50%,#0000 50%),linear-gradient(90deg,#ffffff4d 50%,#0000 50%);background-size:32px 32px}
+.opts{display:grid;gap:10px 8px;padding:6px;margin:0 -6px}.opts label{position:relative;display:grid;place-items:center;height:46px;border-radius:14px;cursor:pointer}.opts input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.opts label:has(:checked){box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}.opts label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:7px}
+#colors{grid-template-columns:repeat(6,1fr)}#colors label{background:var(--k);color:#17171a;font-size:13px}
+#pics{grid-template-columns:repeat(6,1fr);max-height:178px;overflow:auto}#pics label{background:var(--line)}#pics svg{width:32px;height:32px}
+#looks{grid-template-columns:repeat(4,1fr)}#looks label{background-color:var(--c);color:#17171a;font-size:14px}
+#lform .acts{display:contents}#lform .main{position:sticky;bottom:0;z-index:2;width:100%;min-height:52px;box-shadow:0 0 0 8px var(--card),0 24px 0 8px var(--card)}#lform .acts button:not(.main){margin-top:12px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.acts .main{flex:1 0 100%;min-height:52px}
 #wave{display:flex;align-items:center;justify-content:center;gap:7px;height:96px;margin-bottom:16px;border-radius:20px;background:var(--c)}
 #wave i{width:8px;height:14px;border-radius:4px;background:#17171a}
@@ -120,8 +130,9 @@ dialog h3{font-size:15px;margin:14px 0 4px;color:var(--mute);font-weight:600}
 <form id="add" autocomplete="off"><input id="new" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" aria-label="Artikel hinzufügen" autocapitalize="sentences" enterkeyhint="done" maxlength="300" disabled><button id="mic" type="button" aria-label="Einsprechen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="plus" class="main" aria-label="Hinzufügen">+</button><ul id="sug" role="listbox" aria-label="Vorschläge" hidden></ul></form>
 <main><p id="note" hidden></p><div id="chips" aria-label="Schnell hinzufügen"></div><div id="list"></div></main>
 <div id="toast" role="status" hidden><span></span><button type="button">Rückgängig</button></div>
-<dialog id="dl" aria-labelledby="dlh"><form id="lform" autocomplete="off"><h2 id="dlh"></h2><label for="lname">Name</label><input type="text" id="lname" maxlength="40" placeholder="z. B. Möbelhaus">
-<fieldset><legend>Art der Liste (bestimmt Vorschläge und Farbe)</legend><div id="kinds"></div></fieldset>
+<dialog id="dl" aria-labelledby="dlh"><form id="lform" autocomplete="off"><h2 id="dlh" tabindex="-1" style="outline:0"></h2><div id="lprev" aria-hidden="true"><span id="lpic" style="display:contents"></span><span id="lpname"></span></div><label for="lname">Name</label><input type="text" id="lname" maxlength="40" placeholder="z. B. Möbelhaus">
+<fieldset><legend>Art der Liste (bestimmt die Vorschläge)</legend><div id="kinds"></div></fieldset>
+<fieldset><legend>Farbe</legend><div id="colors" class="opts"></div></fieldset><fieldset><legend>Bild</legend><div id="pics" class="opts"></div></fieldset><fieldset><legend>Muster</legend><div id="looks" class="opts"></div></fieldset>
 <div class="acts"><button class="main" type="submit">Speichern</button><button type="button" id="lcancel">Abbrechen</button><button type="button" id="mempty">Alle Artikel entfernen</button><button type="button" id="ldel" class="del">Liste löschen</button></div></form></dialog>
 <dialog id="di" aria-labelledby="dih"><form id="iform" autocomplete="off"><h2 id="dih">Artikel bearbeiten</h2><label for="iname">Artikel</label><input type="text" id="iname" maxlength="120">
 <fieldset><legend>Menge</legend><div id="step"><button type="button" id="iminus" aria-label="Weniger">−</button><input type="text" id="inum" inputmode="decimal" maxlength="7" placeholder="–" aria-label="Anzahl"><button type="button" id="iplus" aria-label="Mehr">+</button></div><div id="iunits" class="pick" role="group" aria-label="Einheit"></div></fieldset>
@@ -516,7 +527,7 @@ function render(){
   const all=[...S.items].filter(([,i])=>inList(i,cur)),open=all.filter(([,i])=>!i.done).sort((a,b)=>a[1].at-b[1].at),done=all.filter(([,i])=>i.done).sort((a,b)=>b[1].at-a[1].at);
   $('tabs').replaceChildren(...lists().map(([lid,l])=>{const n=[...S.items.values()].filter(i=>inList(i,lid)&&!i.done).length,b=el('button',{type:'button',id:'t'+lid,onclick:()=>{if(!held)go(lid)}},l.name);if(n){const s=el('small',{textContent:n});s.setAttribute('aria-label',n+' offen');b.append(s)}b.setAttribute('aria-current',String(lid===cur));return b}),el('button',{type:'button',id:'tnew',textContent:'+ Neue Liste',onclick:()=>listDialog(null)}));
   $('title').textContent=L.name;
-  if(shown!==cur+L.kind){shown=cur+L.kind;document.documentElement.style.setProperty('--c',K.color);document.querySelector('meta[name=theme-color]').content=K.color;$('pic').innerHTML=PIC[L.kind]||PIC.frei;inp.placeholder=`z. B. ${K.eg}`;const t=$('t'+cur),n=$('tabs');n.scrollLeft=t.offsetLeft-n.offsetLeft-16}
+  const face=[cur,L.kind,L.color,L.pic,L.look].join();if(shown!==face){shown=face;const c=colorOf(L);document.documentElement.style.setProperty('--c',c);document.querySelector('meta[name=theme-color]').content=c;$('pic').replaceChildren(picOf(L));document.querySelector('header').dataset.look=LOOKS[L.look]?L.look:'';inp.placeholder=`z. B. ${K.eg}`;const t=$('t'+cur),n=$('tabs');n.scrollLeft=t.offsetLeft-n.offsetLeft-16}
   $('count').textContent=open.length?`Noch ${open.length} offen`:all.length?'Alles erledigt':'Noch nichts notiert';
   const o=[];
   for(const c of[...Object.keys(K.cat),OTHER]){const r=open.filter(([,i])=>catOf(i.name,K)===c);if(r.length)o.push(el('h2',{},pic(CATPIC[c]),c===OTHER&&r.length===open.length?'Zu besorgen':c),el('ul',{},...r.map(row)))}
@@ -534,7 +545,22 @@ function go(id){cur=id;inp.value='';close();try{localStorage.setItem(KEY+'-aktiv
 let lid=null;
 const keep=()=>{if(!S.lists.size)DEF.forEach(([id,l])=>write('lists',id,l))};
 $('kinds').append(...Object.entries(KIND).map(([k,v])=>{const l=el('label',{},el('input',{type:'radio',name:'kind',value:k,id:'k'+k}),v.label);l.style.setProperty('--k',v.color);return l}));
-function listDialog(id){lid=id;const l=id?lists().find(l=>l[0]===id)[1]:{name:'',kind:'frei'};$('dlh').textContent=id?'Liste bearbeiten':'Neue Liste';$('lname').value=l.name;$('k'+(KIND[l.kind]?l.kind:'frei')).checked=true;$('ldel').hidden=!id||lists().length<2;$('mempty').hidden=!id||![...S.items.values()].some(v=>inList(v,id));$('dl').showModal();$('lname').focus()}
+// Aussehen einer Liste; leer heißt: passend zur Art
+const COLORS={'#ffd84d':'Gelb','#ff9a56':'Orange','#ff9088':'Koralle','#ffa8cf':'Rosa','#cbb8ff':'Flieder','#8fc7ff':'Hellblau','#6fdccf':'Türkis','#86d99a':'Grün','#cfe35c':'Limette','#e6d0ab':'Sand','#cdd2da':'Grau'};
+const FACES={'shopping-bags':'Einkaufstaschen','red-apple':'Apfel',carrot:'Karotte',bread:'Brot','cut-of-meat':'Fleisch',fish:'Fisch','cheese-wedge':'Käse',pizza:'Pizza',hamburger:'Burger','steaming-bowl':'Suppe',cupcake:'Törtchen',candy:'Süßes','soft-ice-cream':'Eis','hot-beverage':'Kaffee','beer-mug':'Bier','bottle-with-popping-cork':'Sekt','baby-bottle':'Baby','dog-face':'Hund','cat-face':'Katze',soap:'Seife',lipstick:'Lippenstift',pill:'Medikamente',broom:'Besen','light-bulb':'Lampe',toolbox:'Werkzeugkasten',paintbrush:'Pinsel','potted-plant':'Pflanze',tulip:'Tulpe',candle:'Kerze'};
+const LOOKS={'':'Ohne',punkte:'Punkte',streifen:'Streifen',karo:'Karo'};
+const colorOf=l=>COLORS[l.color]?l.color:(KIND[l.kind]||KIND.frei).color;
+function picOf(l){if(FACES[l.pic])return pic(l.pic);const t=document.createElement('template');t.innerHTML=PIC[l.kind]||PIC.frei;return t.content.firstChild}
+function option(name,value,label,...inside){const i=el('input',{type:'radio',name,value});i.setAttribute('aria-label',label);return el('label',{},i,...inside)}
+$('colors').append(option('color','','Passend zur Art','Auto'),...Object.entries(COLORS).map(([c,n])=>{const o=option('color',c,n);o.style.setProperty('--k',c);return o}));
+$('pics').append(option('pic','','Passend zur Art',el('span',{id:'autopic',style:'display:contents'})),...Object.entries(FACES).map(([p,n])=>option('pic',p,n,pic(p))));
+$('looks').append(...Object.entries(LOOKS).map(([k,n])=>{const o=option('look',k,n,n);o.dataset.look=k;return o}));
+const chosen=()=>{const f=$('lform').elements;return{kind:f.kind.value,color:f.color.value,pic:f.pic.value,look:f.look.value}};
+function preview(){const l=chosen();$('dl').style.setProperty('--c',colorOf(l));$('colors').firstChild.style.setProperty('--k',colorOf({kind:l.kind}));$('autopic').replaceChildren(picOf({kind:l.kind}));$('lpic').replaceChildren(picOf(l));$('lprev').dataset.look=l.look;$('lpname').textContent=$('lname').value.trim()||KIND[l.kind].label}
+$('lform').addEventListener('input',()=>preview());
+function listDialog(id){lid=id;const l=id?lists().find(l=>l[0]===id)[1]:{name:'',kind:'frei'},f=$('lform').elements;$('lform').reset();$('dlh').textContent=id?'Liste bearbeiten':'Neue Liste';$('lname').value=l.name;$('k'+(KIND[l.kind]?l.kind:'frei')).checked=true;
+  const set=(n,v)=>[...f[n]].forEach(i=>i.checked=i.value===v);set('color',COLORS[l.color]?l.color:'');set('pic',FACES[l.pic]?l.pic:'');set('look',LOOKS[l.look]?l.look:'');preview();
+  $('ldel').hidden=!id||lists().length<2;$('mempty').hidden=!id||![...S.items.values()].some(v=>inList(v,id));$('dl').showModal();$('pics').scrollTop=0;$('dl').scrollTop=0;(id?$('dlh'):$('lname')).focus()}
 $('rename').onclick=()=>ready&&listDialog(cur);
 // Listen sortieren: Reiter gedrückt halten, bis er hervorgehoben ist, dann ziehen
 let held=false;
@@ -566,8 +592,8 @@ $('mempty').onclick=()=>{const old=[...S.items].filter(([,v])=>inList(v,lid));ol
 $('lcancel').onclick=()=>$('dl').close();
 // Passt der getippte Name zu einer Art, wird sie gleich vorgewählt
 $('lname').oninput=()=>{const q=norm($('lname').value),k=Object.keys(KIND).find(k=>q&&norm(KIND[k].label)===q);if(k)$('k'+k).checked=true};
-$('lform').onsubmit=e=>{e.preventDefault();const k=$('lform').elements.kind.value,name=$('lname').value.trim()||KIND[k].label;keep();
-  if(lid)write('lists',lid,{...S.lists.get(lid),name,kind:k});else{lid='l'+crypto.randomUUID().slice(0,8);write('lists',lid,{name,kind:k,at:stamp()})}
+$('lform').onsubmit=e=>{e.preventDefault();const look=chosen(),k=look.kind,name=$('lname').value.trim()||KIND[k].label;keep();
+  if(lid)write('lists',lid,{...S.lists.get(lid),name,...look});else{lid='l'+crypto.randomUUID().slice(0,8);write('lists',lid,{name,...look,at:stamp()})}
   $('dl').close();go(lid)};
 $('ldel').onclick=()=>{keep();const id=lid,old=[['lists',id,S.lists.get(id)],...['items','known'].flatMap(c=>[...S[c]].filter(([,v])=>inList(v,id)).map(([k,v])=>[c,k,v]))];
   old.forEach(([c,k])=>write(c,k,null));$('dl').close();go(id===cur?lists()[0][0]:cur);say(`Liste „${old[0][2].name}“ gelöscht`,()=>{old.forEach(a=>write(...a));go(id)})};
