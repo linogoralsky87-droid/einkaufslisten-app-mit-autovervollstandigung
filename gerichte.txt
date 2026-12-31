@@ -102,3 +102,65 @@ Tiramisu: 500 g Mascarpone, 200 g Löffelbiskuits, 4 Eier, 1 Amaretto ; Espresso
 *Streuselkuchen: 400 g Butter, 250 ml Milch, 1 Trockenhefe, 2 Eier ; Mehl, Zucker, Vanillezucker, Zimt, Salz
 *Plätzchen/Weihnachtsplätzchen/Kekse backen: 250 g Butter, 2 Eier, 200 g Gemahlene Mandeln, 1 Kuvertüre, 1 Streusel ; Mehl, Zucker, Vanillezucker, Puderzucker
 *Bananenbrot: 4 Bananen, 2 Eier, 100 g Walnüsse, 125 g Butter ; Mehl, Zucker, Backpulver, Zimt, Salz
+Pho/Pho Bo/Pho Ga/Pho Suppe/Fo/Foh/Vietnamesische Nudelsuppe/Vietnamesische Suppe: 1 kg Suppenknochen, 400 g Rindersteak, 400 g Reisnudeln, 2 Zwiebeln, 1 Ingwer, 200 g Sprossen, 1 Bund Frühlingszwiebeln, 1 Koriander, 1 Basilikum, 2 Limetten, 1 Chilischoten ; Fischsauce, Sternanis, Zimt, Gewürznelken, Zucker, Salz, Sriracha
+Bun Cha: 500 g Schweinehackfleisch, 400 g Reisnudeln, 1 Kopfsalat, 2 Karotten, 1 Gurke, 1 Minze, 1 Koriander, 2 Limetten, 1 Chilischoten ; Fischsauce, Zucker, Knoblauch, Pfeffer
+Bun Bo Nam Bo/Bun Bo: 500 g Rindersteak, 400 g Reisnudeln, 1 Kopfsalat, 200 g Sprossen, 2 Karotten, 1 Gurke, 100 g Erdnüsse, 1 Koriander, 2 Limetten ; Fischsauce, Zucker, Knoblauch, Öl
+Sommerrollen/Glücksrollen: 1 Packung Reispapier, 200 g Garnelen, 150 g Glasnudeln, 2 Karotten, 1 Gurke, 1 Kopfsalat, 1 Minze, 1 Koriander, 1 Erdnussbutter ; Sojasauce, Fischsauce, Zucker
+Banh Mi: 2 Baguette, 400 g Schweinebauch, 2 Karotten, 1 Rettich, 1 Gurke, 1 Koriander, 1 Chilischoten ; Mayonnaise, Reisessig, Sojasauce, Zucker, Salz
+Tom Kha Gai/Kokossuppe: 400 g Hähnchenbrust, 2 Dosen Kokosmilch, 250 g Champignons, 2 Zitronengras, 1 Ingwer, 2 Limetten, 1 Koriander, 2 Chilischoten ; Fischsauce, Hühnerbrühe, Zucker
+Tom Yam/Tom Yum: 400 g Garnelen, 250 g Champignons, 3 Tomaten, 2 Zitronengras, 1 Ingwer, 2 Limetten, 1 Koriander, 2 Chilischoten ; Fischsauce, Currypaste, Zucker
+Grünes Curry/Thai-Curry/Rotes Curry: 500 g Hähnchenbrust, 2 Dosen Kokosmilch, 1 Currypaste, 1 Auberginen, 1 Paprika, 200 g Zuckerschoten, 1 Basilikum, 300 g Jasminreis ; Fischsauce, Zucker, Öl
+Bibimbap: 300 g Reis, 400 g Rinderhackfleisch, 4 Eier, 200 g Babyspinat, 200 g Sprossen, 2 Karotten, 1 Zucchini, 1 Gochujang ; Sojasauce, Sesamöl, Sesam, Knoblauch
+Bulgogi: 700 g Rindersteak, 1 Birnen, 2 Zwiebeln, 1 Bund Frühlingszwiebeln, 1 Kopfsalat, 300 g Reis ; Sojasauce, Sesamöl, Sesam, Zucker, Knoblauch
+Kimchi: 1 Chinakohl, 1 Rettich, 2 Karotten, 1 Bund Frühlingszwiebeln, 1 Ingwer, 1 Gochugaru ; Fischsauce, Knoblauch, Meersalz, Zucker
+Udon-Nudeln/Yaki Udon: 600 g Udon-Nudeln, 400 g Hähnchenbrust, 200 g Champignons, 2 Karotten, 1 Spitzkohl, 1 Bund Frühlingszwiebeln ; Sojasauce, Sesamöl, Zucker
+Miso-Suppe/Misosuppe: 1 Misopaste, 200 g Tofu, 1 Packung Nori-Blätter, 1 Bund Frühlingszwiebeln, 150 g Pilze ; Sojasauce
+Teriyaki-Hähnchen/Chicken Teriyaki: 600 g Hähnchenbrust, 1 Brokkoli, 300 g Reis, 1 Bund Frühlingszwiebeln, 1 Ingwer ; Sojasauce, Honig, Reisessig, Knoblauch, Sesam, Speisestärke
+Gyoza/Teigtaschen asiatisch: 1 Packung Gyoza-Teigblätter, 400 g Schweinehackfleisch, 1 Chinakohl, 1 Bund Frühlingszwiebeln, 1 Ingwer ; Sojasauce, Sesamöl, Reisessig, Knoblauch, Öl
+Süß-saures Hähnchen/Hähnchen süß-sauer: 600 g Hähnchenbrust, 2 Paprika, 1 Dose Ananas in Dosen, 1 Zwiebeln, 300 g Reis ; Ketchup, Essig, Sojasauce, Zucker, Speisestärke, Öl
+Peking-Ente: 1 Ente, 1 Packung Wraps, 1 Gurke, 1 Bund Frühlingszwiebeln, 1 Hoisin-Sauce ; Honig, Sojasauce, Salz
+Poke Bowl/Buddha Bowl/Bowl: 300 g Reis, 400 g Lachs, 2 Avocado, 1 Gurke, 1 Mango, 200 g Edamame, 2 Karotten, 1 Bund Frühlingszwiebeln ; Sojasauce, Sesamöl, Sesam, Reisessig
+Nasi Goreng: 300 g Reis, 300 g Hähnchenbrust, 200 g Garnelen, 4 Eier, 1 Lauch, 2 Karotten, 1 Sambal Oelek ; Sojasauce, Knoblauch, Currypulver, Öl
+Bami Goreng: 400 g Mie-Nudeln, 300 g Hähnchenbrust, 200 g Garnelen, 1 Spitzkohl, 2 Karotten, 1 Lauch, 1 Sambal Oelek ; Sojasauce, Knoblauch, Öl
+Saté-Spieße/Satay: 600 g Hähnchenbrust, 1 Erdnussbutter, 1 Dose Kokosmilch, 2 Limetten, 300 g Reis ; Sojasauce, Currypulver, Knoblauch, Zucker
+Chicken Tikka Masala/Tikka Masala: 700 g Hähnchenbrust, 200 g Naturjoghurt, 1 Dose Passierte Tomaten, 200 g Sahne, 2 Zwiebeln, 1 Ingwer, 300 g Basmatireis ; Garam Masala, Kreuzkümmel, Kurkuma, Knoblauch, Salz
+Biryani: 600 g Hähnchenschenkel, 400 g Basmatireis, 200 g Naturjoghurt, 3 Zwiebeln, 1 Ingwer, 1 Minze, 1 Koriander ; Garam Masala, Safran, Kurkuma, Knoblauch, Salz
+Palak Paneer: 400 g Paneer, 800 g Spinat, 2 Zwiebeln, 1 Ingwer, 200 g Sahne, 300 g Basmatireis ; Garam Masala, Kreuzkümmel, Knoblauch, Salz
+Chana Masala: 2 Dosen Kichererbsen, 1 Dose Dosentomaten, 2 Zwiebeln, 1 Ingwer, 1 Koriander, 300 g Basmatireis ; Garam Masala, Kreuzkümmel, Kurkuma, Knoblauch, Salz
+Samosas: 1 Packung Filoteig, 500 g Kartoffeln, 200 g TK-Erbsen, 1 Zwiebeln, 1 Koriander ; Garam Masala, Kreuzkümmel, Öl, Salz
+Couscous-Salat/Taboulé: 300 g Couscous, 1 Gurke, 4 Tomaten, 1 Paprika, 1 Bund Petersilie, 1 Minze, 1 Zitronen, 200 g Feta ; Olivenöl, Kreuzkümmel, Salz, Pfeffer
+Tajine/Marokkanischer Eintopf: 800 g Lammfleisch, 300 g Couscous, 3 Karotten, 2 Zwiebeln, 150 g Aprikosen, 1 Dose Kichererbsen, 50 g Mandeln ; Ras el-Hanout, Zimt, Honig, Olivenöl, Salz
+Hummus: 2 Dosen Kichererbsen, 1 Tahini, 1 Zitronen, 1 Packung Pita ; Knoblauch, Kreuzkümmel, Olivenöl, Salz
+Lahmacun/Türkische Pizza: 2 Packungen Pizzateig, 400 g Rinderhackfleisch, 2 Zwiebeln, 2 Tomaten, 1 Paprika, 1 Bund Petersilie, 1 Eisbergsalat, 200 g Naturjoghurt ; Tomatenmark, Paprikapulver, Kreuzkümmel, Salz
+Börek: 1 Packung Yufkateig, 400 g Schafskäse, 500 g Spinat, 2 Eier, 200 g Naturjoghurt ; Sesam, Öl, Salz, Pfeffer
+Köfte: 600 g Rinderhackfleisch, 2 Zwiebeln, 1 Bund Petersilie, 1 Eier, 1 Fladenbrot, 300 g Naturjoghurt ; Kreuzkümmel, Paprikapulver, Knoblauch, Öl, Salz
+Souvlaki: 800 g Schweinefilet, 2 Zitronen, 1 Packung Pita, 500 g Griechischer Joghurt, 1 Gurke, 3 Tomaten ; Oregano, Olivenöl, Knoblauch, Salz, Pfeffer
+Cevapcici: 700 g Gemischtes Hackfleisch, 1 Ajvar, 3 Zwiebeln, 1 Fladenbrot ; Paprikapulver, Knoblauch, Natron, Salz, Pfeffer
+Djuvec-Reis/Djuvec: 300 g Reis, 2 Paprika, 1 Zwiebeln, 150 g TK-Erbsen, 1 Ajvar, 1 Dose Passierte Tomaten ; Gemüsebrühe, Paprikapulver, Öl, Salz
+Pierogi/Piroggen: 500 g Kartoffeln, 250 g Quark, 2 Zwiebeln, 150 g Speckwürfel, 1 Eier, 200 g Saure Sahne ; Mehl, Butter, Salz, Pfeffer
+Bigos: 1 Sauerkraut, 1 Weißkohl, 400 g Schweineschulter, 300 g Krakauer, 200 g Speckwürfel, 2 Zwiebeln, 150 g Pilze, 200 ml Rotwein ; Lorbeerblätter, Wacholderbeeren, Tomatenmark, Salz, Pfeffer
+Beef Stroganoff/Boeuf Stroganoff/Bœuf Stroganoff: 600 g Rinderfilet, 300 g Champignons, 2 Zwiebeln, 200 g Schmand, 4 Gewürzgurken, 500 g Bandnudeln ; Senf, Butter, Tomatenmark, Rinderbrühe, Salz, Pfeffer
+Köttbullar/Schwedische Hackbällchen: 600 g Gemischtes Hackfleisch, 1 Zwiebeln, 1 Eier, 200 g Sahne, 1 kg Kartoffeln, 1 Glas Preiselbeeren ; Paniermehl, Rinderbrühe, Butter, Mehl, Salz, Pfeffer
+Fish and Chips: 800 g Kabeljau, 1 kg Kartoffeln, 200 ml Bier, 200 g TK-Erbsen, 1 Zitronen, 1 Remoulade ; Mehl, Öl, Essig, Backpulver, Salz
+Shepherd's Pie/Cottage Pie: 600 g Lammhackfleisch, 1 kg Kartoffeln, 3 Karotten, 2 Zwiebeln, 200 g TK-Erbsen, 200 ml Milch, 100 g Cheddar ; Butter, Worcestersauce, Tomatenmark, Rosmarin, Salz, Pfeffer
+Mac and Cheese/Käsemakkaroni: 500 g Makkaroni, 300 g Cheddar, 500 ml Milch, 50 g Parmesan ; Butter, Mehl, Senf, Paniermehl, Salz, Pfeffer
+Pulled Pork Burger/Pulled Pork: 1,5 kg Schweinenacken, 1 Packung Burgerbrötchen, 1 Barbecuesauce, 1 Weißkohl, 2 Karotten, 1 Zwiebeln ; Paprikapulver, Kreuzkümmel, Brauner Zucker, Mayonnaise, Essig, Salz
+Burritos: 1 Packung Tortillas, 500 g Rinderhackfleisch, 200 g Reis, 1 Dose Kidneybohnen, 1 Dose Mais, 2 Avocado, 200 g Schmand, 150 g Reibekäse, 1 Limetten ; Kreuzkümmel, Paprikapulver, Knoblauch, Salz
+Enchiladas: 1 Packung Tortillas, 500 g Hähnchenbrust, 2 Dosen Passierte Tomaten, 1 Dose Kidneybohnen, 1 Dose Mais, 200 g Reibekäse, 200 g Schmand ; Kreuzkümmel, Chiliflocken, Knoblauch, Salz
+Quesadillas: 1 Packung Tortillas, 250 g Cheddar, 300 g Hähnchenbrust, 1 Paprika, 1 Dose Mais, 200 g Schmand ; Paprikapulver, Kreuzkümmel, Öl
+Guacamole: 4 Avocado, 2 Tomaten, 1 Rote Zwiebeln, 2 Limetten, 1 Koriander, 1 Chilischoten, 1 Nachos ; Knoblauch, Salz
+Empanadas: 2 Packungen Blätterteig, 500 g Rinderhackfleisch, 2 Zwiebeln, 1 Paprika, 3 Eier, 100 g Oliven ; Kreuzkümmel, Paprikapulver, Salz, Pfeffer
+Ceviche: 600 g Wolfsbarsch, 8 Limetten, 2 Rote Zwiebeln, 1 Koriander, 1 Chilischoten, 1 Süßkartoffeln, 1 Mais ; Salz, Pfeffer
+Tortilla/Spanische Tortilla/Tortilla Española: 800 g Kartoffeln, 8 Eier, 2 Zwiebeln, 1 Salat ; Olivenöl, Salz, Pfeffer
+Gazpacho: 1 kg Tomaten, 1 Gurke, 1 Rote Paprika, 1 Zwiebeln, 1 Baguette ; Knoblauch, Olivenöl, Essig, Salz, Pfeffer
+Saltimbocca: 4 Kalbsschnitzel, 8 Scheiben Parmaschinken, 1 Salbei, 150 ml Weißwein, 300 g Risottoreis ; Butter, Mehl, Salz, Pfeffer
+Ossobuco: 4 Scheiben Ossobuco, 3 Karotten, 1 Staudensellerie, 2 Zwiebeln, 1 Dose Dosentomaten, 250 ml Weißwein, 300 g Risottoreis, 1 Zitronen ; Mehl, Rinderbrühe, Knoblauch, Safran, Salz
+Gnocchi mit Pesto/Gnocchi-Pfanne: 800 g Gnocchi, 1 Pesto, 400 g Kirschtomaten, 1 Packung Mozzarella, 200 g Babyspinat ; Olivenöl, Salz, Pfeffer
+Cannelloni: 1 Packung Cannelloni, 600 g Spinat, 400 g Ricotta, 2 Dosen Passierte Tomaten, 200 g Mozzarella, 80 g Parmesan ; Muskatnuss, Knoblauch, Salz, Pfeffer
+Bouillabaisse/Fischsuppe: 800 g Fischfilet, 300 g Garnelen, 300 g Miesmuscheln, 1 Fenchel, 1 Lauch, 4 Tomaten, 200 ml Weißwein, 1 Baguette ; Safran, Knoblauch, Olivenöl, Lorbeerblätter, Salz
+Pannacotta/Panna Cotta: 600 g Schlagsahne, 1 Vanilleschote, 300 g Himbeeren ; Gelatine, Zucker
+Maultaschen mit Ei/Maultaschen: 8 Maultaschen, 4 Eier, 2 Zwiebeln, 1 Bund Schnittlauch, 1 Salat ; Butter, Gemüsebrühe, Salz, Pfeffer
+Labskaus: 500 g Corned Beef, 1 kg Kartoffeln, 1 Glas Rote Bete, 1 Glas Gewürzgurken, 2 Zwiebeln, 4 Eier, 4 Rollmops ; Butter, Milch, Muskatnuss, Salz, Pfeffer
+Leberkäse mit Ei/Leberkäse mit Kartoffelsalat: 4 Scheiben Leberkäse, 4 Eier, 1 Kartoffelsalat ; Senf, Butter
+Germknödel/Dampfnudeln: 1 Packung Germknödel, 250 g Pflaumenmus, 500 ml Vanillesauce ; Butter, Mohn, Puderzucker
+Zwetschgenknödel: 1 kg Kartoffeln, 500 g Zwetschgen, 1 Eier, 150 g Paniermehl ; Mehl, Butter, Zucker, Zimt, Salz

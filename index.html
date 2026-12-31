@@ -91,6 +91,7 @@ fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:600;font-size:15px;
 @keyframes w{to{height:54px}}
 #heard{min-height:1.5em;font-size:19px;font-weight:500;color:var(--ink)}
 #got{display:flex;flex-wrap:wrap;gap:8px;max-height:32vh;overflow:auto}
+#got .main{padding:10px 18px;line-height:1.3;background:var(--ink)!important;color:var(--bg)}
 #got button{background:var(--line);border-radius:22px;font-weight:500;font-size:16px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pic{width:30px;height:30px;flex:none}
@@ -148,13 +149,13 @@ markt:{label:'Supermarkt',color:'#ffd84d',eg:'2 l Milch',tags:'Bio,Im Angebot',t
 'Fleisch & Geflügel':'Fleisch,Bacon,Bauchspeck,Beinscheibe,Bratenfleisch,Burgerpatties,Chicken Nuggets,Chicken Wings,Cordon bleu,Entenbrust,Entenkeule,Ente,Entrecôte,Filet,Filetsteak,Fleischspieße,Frikadellen,Gans,Gänsekeulen,Geflügelleber,Geschnetzeltes,Grillfleisch,Gulasch,Hackfleisch,Gemischtes Hackfleisch,Geflügelhackfleisch,Lammhackfleisch,Rinderhackfleisch,Schweinehackfleisch,Hähnchen,Hähnchenbrust,Hähnchenbrustfilet,Hähnchenflügel,Hähnchengeschnetzeltes,Hähnchenherzen,Hähnchenkeulen,Hähnchenschenkel,Hähnchenschnitzel,Hähnchen-Innenfilets,Hähnchenunterschenkel,Hirschgulasch,Hüftsteak,Kalbfleisch,Kalbsleber,Kalbsschnitzel,Kaninchen,Kasseler,Kassler Nacken,Kotelett,Schweinekotelett,Krustenbraten,Lammfleisch,Lammfilet,Lammkeule,Lammkoteletts,Lammlachse,Leber,Minutensteaks,Nackensteaks,Ossobuco,Pulled Pork,Putenbrust,Putengeschnetzeltes,Putenkeule,Putenoberkeule,Putenschnitzel,Putensteaks,Rehrücken,Rinderbraten,Rinderfilet,Rindergulasch,Rinderhüfte,Rinderleber,Rinderrouladen,Rindersteak,Rinderbrust,Rindfleisch,Roastbeef,Rouladen,Rumpsteak,Sauerbraten,Schaschlik,Schnitzel,Schweinebauch,Schweinebraten,Schweinefilet,Schweinefleisch,Schweinegeschnetzeltes,Schweinegulasch,Schweinehaxe,Schweinelende,Schweinenacken,Schweineschnitzel,Schweineschulter,Spanferkel,Spareribs,Steak,Suppenfleisch,Suppenhuhn,Suppenknochen,Tafelspitz,Tatar,T-Bone-Steak,Rib-Eye-Steak,Flanksteak,Wildfleisch,Wildschwein',
 'Wurst & Aufschnitt':'Aufschnitt,Bierschinken,Bierwurst,Blutwurst,Bockwurst,Bratwurst,Nürnberger Rostbratwürstchen,Thüringer Bratwurst,Bresaola,Cabanossi,Chorizo,Corned Beef,Currywurst,Debreziner,Fleischkäse,Fleischsalat,Fleischwurst,Frühstücksfleisch,Geflügelwurst,Gelbwurst,Grillwürstchen,Grützwurst,Hähnchenbrustaufschnitt,Jagdwurst,Käsekrainer,Knacker,Kochschinken,Krakauer,Lachsschinken,Landjäger,Leberkäse,Leberpastete,Leberwurst,Lyoner,Merguez,Mettenden,Mett,Mettwurst,Minisalami,Mortadella,Pancetta,Parmaschinken,Pastrami,Pfefferbeißer,Prosciutto,Putenbrustaufschnitt,Rohschinken,Rostbratwurst,Salami,Putensalami,Schinken,Schinkenspeck,Schinkenwürfel,Schinkenwurst,Schwarzwälder Schinken,Serranoschinken,Speck,Speckwürfel,Sülze,Teewurst,Truthahnaufschnitt,Weißwurst,Wiener Würstchen,Geflügelwürstchen,Wurst,Zwiebelmett',
 'Fisch & Meeresfrüchte':'Fisch,Aal,Austern,Bismarckhering,Calamari,Dorade,Fischfilet,Forelle,Garnelen,Heilbutt,Hering,Heringssalat,Jakobsmuscheln,Kabeljau,Karpfen,Kaviar,Krabben,Lachs,Lachsfilet,Makrele,Matjes,Meeresfrüchte,Miesmuscheln,Pangasius,Räucherforelle,Räucherlachs,Rollmops,Rotbarsch,Scampi,Schellfisch,Scholle,Seelachs,Surimi,Thunfischsteak,Tintenfisch,Wolfsbarsch,Zander',
-'Kühlregal':'Schmalz,Ayran,Bergkäse,Blauschimmelkäse,Blätterteig,Brie,Butter,Kräuterbutter,Buttermilch,Camembert,Cheddar,Cottage Cheese,Crème fraîche,Crème légère,Edamer,Eier,Eiersalat,Emmentaler,Feta,Flammkuchenteig,Frischkäse,Fruchtjoghurt,Gnocchi,Gorgonzola,Gouda,Grana Padano,Greyerzer,Grießbrei,Grillkäse,Griechischer Joghurt,Hafermilch,Halloumi,Harzer Käse,Hefe,Hirtenkäse,Hummus,Hüttenkäse,Joghurt,Naturjoghurt,Kartoffelsalat,Käse,Käseaufschnitt,Kefir,Kochsahne,Kondensmilch,Körniger Frischkäse,Kuchenteig,Mandelmilch,Margarine,Mascarpone,Maultaschen,Milch,Frische Vollmilch,Laktosefreie Milch,H-Milch,Milchreis,Mozzarella,Büffelmozzarella,Nudelsalat,Obazda,Parmesan,Pecorino,Pizzateig,Pudding,Quark,Kräuterquark,Magerquark,Raclettekäse,Reibekäse,Ricotta,Sahne,Saure Sahne,Schafskäse,Schlagsahne,Schmand,Schmelzkäse,Schokopudding,Skyr,Sojajoghurt,Sojamilch,Spätzle,Tempeh,Tofu,Räuchertofu,Tortellini,Tzatziki,Vegane Butter,Veganer Aufschnitt,Vegetarisches Hack,Ziegenkäse',
-'Vorräte & Konserven':'Nori-Blätter,Ajvar,Ananas in Dosen,Apfelmus,Artischockenherzen,Bohnen,Baked Beans,Buchweizen,Bulgur,Cashewmus,Chiasamen,Cornflakes,Couscous,Crunchy Müsli,Dosentomaten,Dosensuppe,Eingelegte Paprika,Erbsen,Erdnussbutter,Fertigsuppe,Gewürzgurken,Gelee,Grieß,Grünkern,Haferflocken,Hirse,Honig,Kapern,Kartoffelpüree,Kichererbsen,Kidneybohnen,Klöße,Knödel,Kokosmilch,Leinsamen,Linsen,Rote Linsen,Mais,Mandelmus,Marmelade,Müsli,Granola,Nutella,Nuss-Nougat-Creme,Oliven,Passierte Tomaten,Getrocknete Tomaten,Peperoni,Pesto,Polenta,Quinoa,Ravioli,Rotkohl im Glas,Sardellen,Sardinen,Sauerkraut,Silberzwiebeln,Thunfisch,Tomatenmark,Tomatensauce,Weiße Bohnen',
-'Nudeln & Reis':'Ramen-Nudeln,Nudeln,Bandnudeln,Farfalle,Fusilli,Glasnudeln,Instantnudeln,Lasagneplatten,Linguine,Makkaroni,Mie-Nudeln,Penne,Reis,Basmatireis,Jasminreis,Naturreis,Risottoreis,Sushireis,Reisnudeln,Rigatoni,Spaghetti,Suppennudeln,Tagliatelle,Vollkornnudeln',
-'Soßen, Öl & Gewürze':'Öl,Fleischbrühe,Garam Masala,Majoran,Safran,Beifuß,Wacholderbeeren,Reisessig,Wasabi,Misopaste,Eingelegter Ingwer,Aioli,Apfelessig,Balsamico,Barbecuesauce,Bratensoße,Chiliflocken,Chilisauce,Cocktailsauce,Currypaste,Currypulver,Currysauce,Essig,Fischsauce,Gemüsebrühe,Gewürze,Hühnerbrühe,Rinderbrühe,Italienische Kräuter,Ketchup,Knoblauchpulver,Kokosöl,Kreuzkümmel,Kümmel,Kurkuma,Lorbeerblätter,Mayonnaise,Meerrettich,Muskatnuss,Olivenöl,Oregano,Paprikapulver,Pfeffer,Pfefferkörner,Rapsöl,Remoulade,Salatdressing,Salz,Meersalz,Sauce Hollandaise,Senf,Sesamöl,Sojasauce,Sonnenblumenöl,Sriracha,Tabasco,Tahini,Teriyakisauce,Weißweinessig,Worcestersauce,Zimt',
+'Kühlregal':'Paneer,Filoteig,Yufkateig,Gyoza-Teigblätter,Edamame,Schmalz,Ayran,Bergkäse,Blauschimmelkäse,Blätterteig,Brie,Butter,Kräuterbutter,Buttermilch,Camembert,Cheddar,Cottage Cheese,Crème fraîche,Crème légère,Edamer,Eier,Eiersalat,Emmentaler,Feta,Flammkuchenteig,Frischkäse,Fruchtjoghurt,Gnocchi,Gorgonzola,Gouda,Grana Padano,Greyerzer,Grießbrei,Grillkäse,Griechischer Joghurt,Hafermilch,Halloumi,Harzer Käse,Hefe,Hirtenkäse,Hummus,Hüttenkäse,Joghurt,Naturjoghurt,Kartoffelsalat,Käse,Käseaufschnitt,Kefir,Kochsahne,Kondensmilch,Körniger Frischkäse,Kuchenteig,Mandelmilch,Margarine,Mascarpone,Maultaschen,Milch,Frische Vollmilch,Laktosefreie Milch,H-Milch,Milchreis,Mozzarella,Büffelmozzarella,Nudelsalat,Obazda,Parmesan,Pecorino,Pizzateig,Pudding,Quark,Kräuterquark,Magerquark,Raclettekäse,Reibekäse,Ricotta,Sahne,Saure Sahne,Schafskäse,Schlagsahne,Schmand,Schmelzkäse,Schokopudding,Skyr,Sojajoghurt,Sojamilch,Spätzle,Tempeh,Tofu,Räuchertofu,Tortellini,Tzatziki,Vegane Butter,Veganer Aufschnitt,Vegetarisches Hack,Ziegenkäse',
+'Vorräte & Konserven':'Reispapier,Preiselbeeren,Pflaumenmus,Nori-Blätter,Ajvar,Ananas in Dosen,Apfelmus,Artischockenherzen,Bohnen,Baked Beans,Buchweizen,Bulgur,Cashewmus,Chiasamen,Cornflakes,Couscous,Crunchy Müsli,Dosentomaten,Dosensuppe,Eingelegte Paprika,Erbsen,Erdnussbutter,Fertigsuppe,Gewürzgurken,Gelee,Grieß,Grünkern,Haferflocken,Hirse,Honig,Kapern,Kartoffelpüree,Kichererbsen,Kidneybohnen,Klöße,Knödel,Kokosmilch,Leinsamen,Linsen,Rote Linsen,Mais,Mandelmus,Marmelade,Müsli,Granola,Nutella,Nuss-Nougat-Creme,Oliven,Passierte Tomaten,Getrocknete Tomaten,Peperoni,Pesto,Polenta,Quinoa,Ravioli,Rotkohl im Glas,Sardellen,Sardinen,Sauerkraut,Silberzwiebeln,Thunfisch,Tomatenmark,Tomatensauce,Weiße Bohnen',
+'Nudeln & Reis':'Udon-Nudeln,Cannelloni,Ramen-Nudeln,Nudeln,Bandnudeln,Farfalle,Fusilli,Glasnudeln,Instantnudeln,Lasagneplatten,Linguine,Makkaroni,Mie-Nudeln,Penne,Reis,Basmatireis,Jasminreis,Naturreis,Risottoreis,Sushireis,Reisnudeln,Rigatoni,Spaghetti,Suppennudeln,Tagliatelle,Vollkornnudeln',
+'Soßen, Öl & Gewürze':'Sternanis,Gewürznelken,Gochujang,Gochugaru,Hoisin-Sauce,Sambal Oelek,Ras el-Hanout,Vanillesauce,Öl,Fleischbrühe,Garam Masala,Majoran,Safran,Beifuß,Wacholderbeeren,Reisessig,Wasabi,Misopaste,Eingelegter Ingwer,Aioli,Apfelessig,Balsamico,Barbecuesauce,Bratensoße,Chiliflocken,Chilisauce,Cocktailsauce,Currypaste,Currypulver,Currysauce,Essig,Fischsauce,Gemüsebrühe,Gewürze,Hühnerbrühe,Rinderbrühe,Italienische Kräuter,Ketchup,Knoblauchpulver,Kokosöl,Kreuzkümmel,Kümmel,Kurkuma,Lorbeerblätter,Mayonnaise,Meerrettich,Muskatnuss,Olivenöl,Oregano,Paprikapulver,Pfeffer,Pfefferkörner,Rapsöl,Remoulade,Salatdressing,Salz,Meersalz,Sauce Hollandaise,Senf,Sesamöl,Sojasauce,Sonnenblumenöl,Sriracha,Tabasco,Tahini,Teriyakisauce,Weißweinessig,Worcestersauce,Zimt',
 'Backzutaten':'Agavendicksaft,Ahornsirup,Backmischung,Backpulver,Brauner Zucker,Dinkelmehl,Gelatine,Gemahlene Mandeln,Gemahlene Haselnüsse,Kakao,Kokosraspeln,Kuvertüre,Marzipan,Mehl,Mohn,Natron,Paniermehl,Puddingpulver,Puderzucker,Rosinen,Sahnesteif,Schokostreusel,Sesam,Speisestärke,Streusel,Süßstoff,Tortenguss,Trockenhefe,Vanilleschote,Vanillezucker,Vollkornmehl,Zitronat,Zucker',
 'Kaffee & Tee':'Cappuccino,Espresso,Früchtetee,Grüner Tee,Kaffee,Kaffeebohnen,Kaffeefilter,Kaffeekapseln,Kaffeepads,Instantkaffee,Kamillentee,Kakaopulver,Pfefferminztee,Schwarzer Tee,Tee',
-'Tiefkühl':'Eis,Eiswürfel,Fischstäbchen,Flammkuchen,Frühlingsrollen,Kartoffelpuffer,Kroketten,Pommes,Rösti,Speiseeis,TK-Beeren,TK-Brokkoli,TK-Brötchen,TK-Erbsen,TK-Garnelen,TK-Gemüse,TK-Himbeeren,TK-Kräuter,TK-Kuchen,TK-Lachs,TK-Lasagne,TK-Pizza,TK-Spinat,Rahmspinat,Vanilleeis,Schokoeis,Wedges,Wokgemüse',
+'Tiefkühl':'Germknödel,Eis,Eiswürfel,Fischstäbchen,Flammkuchen,Frühlingsrollen,Kartoffelpuffer,Kroketten,Pommes,Rösti,Speiseeis,TK-Beeren,TK-Brokkoli,TK-Brötchen,TK-Erbsen,TK-Garnelen,TK-Gemüse,TK-Himbeeren,TK-Kräuter,TK-Kuchen,TK-Lachs,TK-Lasagne,TK-Pizza,TK-Spinat,Rahmspinat,Vanilleeis,Schokoeis,Wedges,Wokgemüse',
 'Süßes & Snacks':'Löffelbiskuits,Bonbons,Butterkekse,Cashewkerne,Chips,Cracker,Dunkle Schokolade,Erdnüsse,Erdnussflips,Fruchtgummi,Gummibärchen,Haselnüsse,Kaugummi,Kekse,Kürbiskerne,Lakritz,Lebkuchen,Mandeln,Marshmallows,Müsliriegel,Nachos,Nüsse,Paranüsse,Pekannüsse,Pistazien,Popcorn,Pralinen,Proteinriegel,Reiswaffeln,Salzbrezeln,Salzstangen,Schokolade,Schokoriegel,Sonnenblumenkerne,Studentenfutter,Tortilla-Chips,Trockenfrüchte,Vollmilchschokolade,Waffeln,Walnüsse',
 'Getränke':'Amaretto,Alkoholfreies Bier,Apfelsaft,Apfelschorle,Bier,Cola,Cola Zero,Eistee,Energydrink,Fanta,Gin,Ginger Ale,Karottensaft,Limonade,Malzbier,Mineralwasser,Multivitaminsaft,Orangensaft,Prosecco,Radler,Rosé,Rotwein,Rum,Saft,Sekt,Sirup,Smoothie,Spezi,Sprite,Stilles Wasser,Tomatensaft,Tonic Water,Traubensaft,Wasser,Weißwein,Weizenbier,Wein,Whisky,Wodka',
 'Drogerie':'Bodylotion,Binden,Damenrasierer,Deo,Duschgel,Feuchttücher,Gesichtscreme,Handcreme,Handseife,Lippenpflege,Mundspülung,Pflaster,Rasierklingen,Rasierschaum,Seife,Shampoo,Sonnencreme,Spülung,Tampons,Taschentücher,Toilettenpapier,Wattepads,Wattestäbchen,Windeln,Babybrei,Zahnbürste,Zahnpasta,Zahnseide',
@@ -223,11 +224,11 @@ const PICS=Object.entries({
 'tomato':'tomate',
 'canned-food':'dosentomaten passierte tomatenmark tomatensauce suppe$ dosen$ ravioli konserve',
 'bell-pepper':'paprika$ spitzpaprika',
-'hot-pepper':'chili peperoni ajvar currypaste sriracha tabasco harissa kreuzkümmel paprikapulver',
+'hot-pepper':'gochujang gochugaru sambal%oelek chili peperoni ajvar currypaste sriracha tabasco harissa kreuzkümmel paprikapulver',
 'mushroom':'pilze champignon',
 'brown-mushroom':'pfifferlinge seitlinge steinpilz',
 'ear-of-corn':'mais maiskolben polenta',
-'pea-pod':'erbsen zuckerschoten',
+'pea-pod':'edamame erbsen zuckerschoten',
 'beans':'bohnen linsen kichererbsen kidney buschbohnen beans',
 'spargel':'spargel rhabarber',
 'lauch':'lauch$ sellerie fenchel frühlingszwiebeln',
@@ -239,7 +240,7 @@ const PICS=Object.entries({
 'bagel':'bagel',
 'doughnut':'donut berliner',
 'pretzel':'brezel salzstangen laugen',
-'flatbread':'fladenbrot naan pita tortillas wraps flammkuchen blätterteig pizzateig kuchenteig',
+'flatbread':'fladenbrot naan pita tortillas wraps flammkuchen blätterteig pizzateig kuchenteig filoteig yufkateig reispapier',
 'bread':'brot$ toast$ brötchen zwieback sandwichtoast hefezopf paniermehl',
 'hamburger':'burger patties',
 'cupcake':'muffin',
@@ -259,24 +260,24 @@ const PICS=Object.entries({
 'crab':'surimi meeresfrüchte',
 'squid':'tintenfisch calamari',
 'oyster':'auster muscheln',
-'cheese-wedge':'käse käseaufschnitt gouda emmentaler edamer cheddar parmesan brie camembert feta gorgonzola pecorino grana greyerzer halloumi mozzarella obazda',
+'cheese-wedge':'käse käseaufschnitt gouda emmentaler edamer cheddar parmesan brie camembert feta paneer gorgonzola pecorino grana greyerzer halloumi mozzarella obazda',
 'becher':'joghurt quark schmand sahne frischkäse mascarpone ricotta skyr pudding crème tzatziki hummus kefir hüttenkäse cottage grießbrei milchreis grieß',
 'glass-of-milk':'milch milk ayran buttermilch',
 'butter':'schmalz butter margarine',
 'egg':'eier',
-'spaghetti':'nudel spaghetti pasta penne farfalle fusilli linguine makkaroni rigatoni tagliatelle spätzle lasagne lasagneplatten',
-'dumpling':'maultaschen tortellini gnocchi',
-'steaming-bowl':'glasnudeln ramen-nudeln instantnudeln mie-nudeln suppennudeln reisnudeln wokgemüse',
+'spaghetti':'nudel spaghetti cannelloni pasta penne farfalle fusilli linguine makkaroni rigatoni tagliatelle spätzle lasagne lasagneplatten',
+'dumpling':'gyoza germknödel maultaschen tortellini gnocchi',
+'steaming-bowl':'glasnudeln udon-nudeln ramen-nudeln instantnudeln mie-nudeln suppennudeln reisnudeln wokgemüse',
 'cooked-rice':'reis$ sushireis',
 'tofu':'tofu tempeh',
 'bowl-with-spoon':'müsli cornflakes granola haferflocken',
 'sheaf-of-rice':'bulgur couscous quinoa hirse buchweizen grünkern leinsamen chiasamen sesam mohn',
 'mehl':'mehl stärke zucker backmischung puddingpulver streusel natron backpulver sahnesteif hefe gelatine süßstoff',
 'honey-pot':'honig sirup$ agavendicksaft',
-'jar':'marmelade gelee kapern sauerkraut mus$ erdnussbutter pesto rotkohl%im%glas eingelegt getrocknete%tomaten artischockenherzen aioli creme$ tahini senf nuss-nougat-creme brühe babybrei',
+'jar':'preiselbeeren pflaumenmus marmelade gelee kapern sauerkraut mus$ erdnussbutter pesto rotkohl%im%glas eingelegt getrocknete%tomaten artischockenherzen aioli creme$ tahini senf nuss-nougat-creme brühe babybrei',
 'olive':'oliven',
 'flasche':'öl$ essig sauce soße ketchup mayonnaise remoulade dressing balsamico apfelessig weißweinessig',
-'salt':'salz pfeffer gewürz zimt curry muskat kümmel knoblauchpulver flocken$ pulver$',
+'salt':'salz pfeffer gewürz sternanis nelken ras%el-hanout zimt curry muskat kümmel knoblauchpulver flocken$ pulver$',
 'white-flower':'vanilleschote kamille',
 'hot-beverage':'kaffee espresso cappuccino',
 'teacup-without-handle':'tee$',
@@ -421,7 +422,7 @@ function status(){
   const wait=out.size&&Date.now()-since>5000;
   note(!navigator.onLine||wait||failed?(out.size?'Offline: Deine Änderungen sind auf diesem Gerät gesichert und werden übertragen, sobald wieder Verbindung besteht. Lass die Seite solange offen.':'Offline: Du siehst den letzten Stand auf diesem Gerät. Lass die Seite offen.'):'');
 }
-function say(msg,undo){toast.firstChild.textContent=msg;const b=toast.lastChild;b.hidden=!undo;b.onclick=()=>{toast.hidden=true;undo();render()};toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,undo?7000:4000)}
+function say(msg,undo,label){toast.firstChild.textContent=msg;const b=toast.lastChild;b.hidden=!undo;b.textContent=label||'Rückgängig';b.onclick=()=>{toast.hidden=true;undo();render()};toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,label?15000:undo?7000:4000)}
 const knownId=key=>(cur==='main'?'':cur+'~')+(key.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80)||'x');
 let last=0;const stamp=()=>last=Math.max(Date.now(),last+1);
 
@@ -436,7 +437,7 @@ function addOne(p){
   const id=crypto.randomUUID(),now={name,qty,done:false,at:stamp(),list:cur};write('items',id,now);return{id,prev:null,now};
 }
 function submit(t){if(!ready)return;const c=foodList()&&parts(t).length===1&&dishCommand(t);if(c&&(c.asked||!kind().byKey.has(norm(t)))){inp.value='';close();openDish(c);return}
-  parts(t).forEach(x=>addOne(parse(x)));inp.value='';close();render();inp.focus()}
+  const fresh=parts(t).map(x=>addNew(parse(x)));inp.value='';close();render();inp.focus();maybeDish(fresh)}
 
 function pool(){const K=kind(),m=new Map(K.goods.map(g=>[g.key,{...g,n:0}]));for(const k of S.known.values())if(inList(k,cur)){const key=norm(k.name),g=m.get(key);m.set(key,{name:g?.name||k.name,key,cat:g?.cat||catOf(k.name,K),n:k.n||0})}return[...m.values()]}
 function suggest(){
@@ -542,7 +543,7 @@ const WORDS={ein:1,eine:1,einen:1,einem:1,eins:1,zwei:2,zwo:2,drei:3,vier:4,'fü
 const UNITS={kilo:'kg',kilogramm:'kg',gramm:'g',pfund:'Pfund',milliliter:'ml',liter:'l',zentimeter:'cm',millimeter:'mm',meter:'m'};
 const isUnit=new RegExp(`^(${LONG})$`,'i'),shortUnit=/^(kg|g|ml|l|cm|mm|m)$/i,isNum=new RegExp(`^${NUM}$`);
 function spoken(t){
-  const dict=new Set([...Object.values(KIND).flatMap(k=>[...k.byKey.keys()]),...[...S.known.values()].map(k=>norm(k.name))]),res=[];
+  const dict=new Set([...Object.values(KIND).flatMap(k=>[...k.byKey.keys()]),...[...S.known.values()].map(k=>norm(k.name)),...allDishes().flatMap(d=>d.keys)]),res=[];
   t=t.replace(/\b(ich|wir) (brauchen?|möchten?|hätten? gerne?|nehmen?)\b/gi,' ').replace(/(\d)\s*(kg|g|ml|l|cm|mm)\b/gi,'$1 $2');
   for(const chunk of t.split(/,(?!\d)|[;\n!?]|\.(?!\d)|\s(?:und|sowie|dann|danach|außerdem|plus)(?=\s|$)/i)){
     const w=chunk.trim().split(/\s+/).filter(x=>x&&!/^(und|dann|danach|noch|auch|bitte|äh|ähm|öh|also|außerdem|okay|ok|den|die|das|der)$/i.test(x));
@@ -559,7 +560,7 @@ function spoken(t){
         if(k>=w.length&&unit){q=unit===u?String(n)+'×':'';push(u);i=k;continue}
         q=v;i=k;continue}
       if(isUnit.test(x)&&!q&&!pre.length&&i+1<w.length&&!dict.has(lo)){q='1 '+x;i++;continue}
-      let hit=0;for(let k=3;k>0;k--)if(i+k<=w.length&&dict.has(norm(w.slice(i,i+k).join(' ')))){hit=k;break}
+      let hit=0;for(let k=5;k>0;k--)if(i+k<=w.length&&dict.has(norm(w.slice(i,i+k).join(' ')))){hit=k;break}
       if(hit){push(w.slice(i,i+hit).join(' '));i+=hit;continue}
       const next=i+1<w.length;
       if(next&&(/\d/.test(x)||/^bio$/i.test(x)||(x===lo&&!/^(für|mit|ohne|aus|zum|zur|von|in|im)$/.test(lo)))){pre.push(x);i++;continue}
@@ -609,9 +610,9 @@ function showDish(){
     if(have.has(norm(x.name)))nm.append(el('small',{textContent:'steht schon auf der Liste'}));const l=el('label',{},c,pic(iconOf(x.name,KIND.markt)),nm);if(q)l.append(el('span',{className:'qty',textContent:q}));return l});
   const count=()=>{$('gadd').textContent=on.size===1?'Ja, 1 Zutat hinzufügen':`Ja, ${on.size} Zutaten hinzufügen`;$('gadd').disabled=!on.size;$('gadd').style.opacity=on.size?1:.4};
   $('gask').textContent=`Soll ich diese Zutaten auf die Liste „${here()[1].name}“ setzen?`;
-  $('gnum').textContent=base===1?(n===1?'Für 1 Stück':`Für ${n} Stück`):n===1?'Für 1 Person':`Für ${n} Personen`;
+  $('gfor').hidden=!!d.plain;$('gnum').textContent=base===1?(n===1?'Für 1 Stück':`Für ${n} Stück`):n===1?'Für 1 Person':`Für ${n} Personen`;
   $('gbuy').replaceChildren(...rows(d.buy,'b'));$('ghome').replaceChildren(...rows(d.home,'h'));$('gh3').hidden=!d.home.length;
-  const src=$('gsrc');src.hidden=!d.url;if(d.url)src.replaceChildren('Quelle: ',el('a',{href:d.url,target:'_blank',rel:'noopener',textContent:'Wikibooks-Kochbuch'}),d.guess?'. Bitte prüfe die Zutaten kurz.':'');
+  const src=$('gsrc');src.hidden=!d.url;if(d.url)src.replaceChildren('Quelle: ',el('a',{href:d.url,target:'_blank',rel:'noopener',textContent:d.from||'Wikibooks-Kochbuch'}),d.plain?'. Dort stehen keine Mengen. Bitte prüfe, ob die Zutaten passen.':d.guess?'. Bitte prüfe die Zutaten kurz.':'');
   $('gonly').hidden=!KIND.markt.byKey.has(norm(d.name));$('gonly').textContent=`Nur „${d.name}“ als Artikel`;$('gweb2').hidden=!!d.url;
   count();gstep('g2','Zutaten für '+d.name);
 }
@@ -628,32 +629,68 @@ $('gadd').onclick=()=>{
     if(o){const[id,v]=o,t=!qty?v.qty:!v.qty?qty:sum(v.qty,qty);if(t!==null){if(t!==v.qty){undo.push([id,v]);write('items',id,{...v,qty:t})}return}}
     const done=!o&&same[0];if(done){undo.push(done);write('items',done[0],{...done[1],done:false,qty,at:stamp()});return}
     const id=crypto.randomUUID();undo.push([id,null]);write('items',id,{name:x.name,qty,done:false,at:stamp(),list:cur})});
-  if(d.url&&!d.id){let id='g'+crypto.randomUUID().slice(0,8);write('dishes',id,{name:d.name,base:d.base||4,buy:d.buy,home:d.home,url:d.url})}
+  if(d.url&&!d.id){let id='g'+crypto.randomUUID().slice(0,8);write('dishes',id,{name:d.name,base:d.base||4,buy:d.buy,home:d.home,url:d.url,from:d.from||'',plain:!!d.plain})}
   $('dg').close();render();say(`${c} ${c===1?'Zutat':'Zutaten'} für ${d.name} hinzugefügt`,()=>undo.forEach(([id,v])=>write('items',id,v)))};
 let ed=null;
 function editDish(d){ed=d;$('gn').value=d.name;const f=4/(d.base||4);$('gt').value=[...d.buy,...d.home].map(x=>text({...x,qty:d.base===1?x.qty:amount(x.qty,f)})).join('\n');$('gdel').hidden=!d.id;document.querySelector('label[for=gt]').textContent=d.base===1?'Zutaten für 1 Stück, eine pro Zeile':'Zutaten für 4 Personen, eine pro Zeile';gstep('g3',d.name?'Rezept anpassen':'Eigenes Gericht')}
 $('g3').onsubmit=e=>{e.preventDefault();const name=$('gn').value.trim(),all=$('gt').value.split('\n').map(x=>x.replace(/^[\s•*·–-]+/,'').trim()).filter(Boolean).flatMap(ingredient);if(!name){$('gn').focus();return}if(!all.length){$('gt').focus();return}
-  const v={name,base:ed.base===1?1:4,buy:all.filter(x=>!STAPLE.has(norm(x.name))||x.qty),home:all.filter(x=>STAPLE.has(norm(x.name))&&!x.qty)};if(ed.url)v.url=ed.url;
+  const v={name,base:ed.base===1?1:4,buy:all.filter(x=>!STAPLE.has(norm(x.name))||x.qty),home:all.filter(x=>STAPLE.has(norm(x.name))&&!x.qty)};if(ed.url){v.url=ed.url;v.from=ed.from||''}
   const id=ed.id||'g'+crypto.randomUUID().slice(0,8);write('dishes',id,v);openDish({dish:{...v,id},name})};
 $('gdel').onclick=()=>{const v=S.dishes.get(ed.id),id=ed.id;write('dishes',id,null);$('dg').close();say(`Rezept „${v.name}“ gelöscht`,()=>write('dishes',id,v))};
 const STAPLE=new Set('Salz,Pfeffer,Öl,Olivenöl,Sonnenblumenöl,Rapsöl,Butter,Mehl,Zucker,Vanillezucker,Puderzucker,Backpulver,Natron,Essig,Senf,Paprikapulver,Kümmel,Kreuzkümmel,Muskatnuss,Muskat,Lorbeerblätter,Lorbeerblatt,Oregano,Thymian,Majoran,Rosmarin,Knoblauch,Gemüsebrühe,Fleischbrühe,Brühe,Speisestärke,Stärke,Tomatenmark,Sojasauce,Zimt,Currypulver,Curry,Chilipulver,Cayennepfeffer,Pfefferkörner,Honig,Gewürznelken,Nelken,Wacholderbeeren,Piment,Schmalz,Butterschmalz,Margarine,Wasser'.split(',').map(norm));
 
-// Websuche im freien Kochbuch von Wikibooks (deutsch, ohne Konto)
+// Websuche ohne Konto: erst das Kochbuch von Wikibooks (mit Mengen), dann Wikipedia (nur Zutatennamen)
 let search=0;
-const WB='https://de.wikibooks.org/w/api.php?format=json&origin=*&';
+const found=new Map();
+const wiki=async(host,q)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(`https://${host}/w/api.php?format=json&origin=*&`+new URLSearchParams(q),{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}};
+async function cookbook(name,strict){
+  const r=await wiki('de.wikibooks.org',{action:'query',list:'search',srsearch:`intitle:Kochbuch ${name}`,srlimit:'12'}),k=norm(name),clean=x=>norm(x.replace(/^Kochbuch\/\s*/,'').replace(/\(.*\)/,''));
+  const hits=(r.query?.search||[]).map(x=>x.title).filter(x=>/^Kochbuch\//.test(x)).map(x=>{const c=clean(x);return{x,s:c===k?0:c.split(/[ -]/).includes(k)?1:c.includes(k)?2:k.split(' ').every(w=>c.includes(w))?3:9}}).filter(h=>strict?h.s===0:h.s<9).sort((a,b)=>a.s-b.s||a.x.length-b.x.length).slice(0,3);
+  for(const h of hits){const p=await wiki('de.wikibooks.org',{action:'parse',page:h.x,prop:'text',redirects:'1'}),got=readRecipe(p.parse?.text?.['*']||'');
+    if(got.buy.length>1)return{name:h.x.replace(/^Kochbuch\/\s*/,''),...got,guess:true,from:'Wikibooks-Kochbuch',url:'https://de.wikibooks.org/wiki/'+encodeURIComponent(h.x.replace(/ /g,'_'))}}
+  return null}
+const FOODWORD=/(gericht|speise|suppe|eintopf|gebäck|kuchen|torte|dessert|salat|auflauf|teigtasche|pfannkuchen|omelett|nudel|ragout|braten|imbiss|fladen|pastete|spezialität|zubereitung|(?:der|die) \S+ küche)/i;
+async function encyclopedia(name,exact){
+  const r=await wiki('de.wikipedia.org',{action:'query',generator:'search',gsrsearch:name+' Gericht',gsrlimit:'6',prop:'extracts',exintro:'1',explaintext:'1',exlimit:'max'}),k=norm(name);
+  const hits=Object.values(r.query?.pages||{}).map(p=>{const t=norm(p.title.replace(/\(.*\)/,'')),x=p.extract||'';return{p,s:!FOODWORD.test(x.slice(0,350))?9:t===k?0:t.split(/[ -]/).includes(k)?1:norm(x.slice(0,160)).split(/[^a-z0-9]+/).join(' ').includes(k)?2:9}}).filter(h=>exact?h.s===0:h.s<9).sort((a,b)=>a.s-b.s||a.p.index-b.p.index);
+  if(!hits.length)return null;const title=hits[0].p.title;
+  const f=await wiki('de.wikipedia.org',{action:'query',titles:title,prop:'extracts',explaintext:'1',redirects:'1'}),txt=Object.values(f.query?.pages||{})[0]?.extract||'',got=namesIn(txt);
+  return got.buy.length>1?{name,...got,base:4,guess:true,plain:true,from:'Wikipedia',url:'https://de.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_'))}:null}
+// Sucht im Fließtext nach bekannten Lebensmitteln, bevorzugt in Sätzen über Zutaten und Zubereitung
+function namesIn(txt){
+  const skip=/^(haushalt|drogerie|tierbedarf|getranke|kaffee & tee|suses & snacks|brot & backwaren|tiefkuhl)$/,vague=new Set('Fleisch,Fisch,Wurst,Gewürze,Eis,Salat,Pilze,Filet,Leber,Beeren,Brot,Käse,Kräuter'.split(',').map(norm));
+  const goods=new Map();for(const g of KIND.markt.goods)if(!skip.test(norm(g.cat))&&!vague.has(g.key))for(const e of['','n','e','en','s'])if(!goods.has(g.key+e))goods.set(g.key+e,g);
+  for(const g of KIND.markt.goods)for(const e of['en','n','e','s'])if(g.key.endsWith(e)&&g.key.length-e.length>3&&!goods.has(g.key.slice(0,-e.length))&&!skip.test(norm(g.cat))&&!vague.has(g.key))goods.set(g.key.slice(0,-e.length),g);
+  const all=txt.split(/(?<=[.!?])\s+|\n+/),scan=list=>{const m=new Map();for(const l of list){const w=norm(l).split(/[^a-z0-9-]+/).filter(Boolean);for(let i=0;i<w.length;i++)for(let n=3;n>0;n--){const g=goods.get(w.slice(i,i+n).join(' '));if(g){m.set(g.key,{g,c:(m.get(g.key)?.c||0)+1});i+=n-1;break}}}return[...m.values()]};
+  let hits=scan(all.filter(l=>/zutat|besteh|zubereit|gekocht|gebraten|gewürzt|serviert|gefüllt|garnier|enth(?:ä|a)lt|\b(?:aus|mit)\b/i.test(l)));if(hits.length<4)hits=scan(all);
+  hits=hits.sort((a,b)=>b.c-a.c).slice(0,18).map(h=>h.g);const one=g=>({name:g.name,qty:''});
+  return{buy:hits.filter(g=>!STAPLE.has(g.key)).slice(0,12).map(one),home:hits.filter(g=>STAPLE.has(g.key)).map(one)}}
+// strict: nur melden, wenn der Name wirklich passt (für die stille Prüfung im Hintergrund)
+async function lookup(name,strict){
+  const id=norm(name)+(strict||'');if(found.has(id))return found.get(id);
+  let d=null,bad=0;try{d=await cookbook(name,strict)}catch{bad++}
+  if(!d)try{d=await encyclopedia(name,strict==='exact')}catch{bad++}
+  if(!d&&bad)throw 0;found.set(id,d);return d}
 async function webDish(name,people){
   const my=++search,fail=msg=>{if(my===search)pickDish(name,msg)};
   if(!navigator.onLine)return fail(`„${name}“ kenne ich noch nicht, und du bist gerade offline. Du kannst die Zutaten selbst eintragen.`);
-  gstep('g1',`Suche „${name}“ …`);$('gq').value=name;$('gs').replaceChildren(el('p',{textContent:'Ich suche im Internet nach einem Rezept.'}));$('gweb1').hidden=true;
-  const ctl=new AbortController,t=setTimeout(()=>ctl.abort(),12000),get=async q=>(await fetch(WB+new URLSearchParams(q),{signal:ctl.signal})).json();
-  try{
-    const r=await get({action:'query',list:'search',srsearch:`intitle:Kochbuch ${name}`,srlimit:'12'}),k=norm(name),clean=x=>norm(x.replace(/^Kochbuch\/\s*/,'').replace(/\(.*\)/,''));
-    const hits=(r.query?.search||[]).map(x=>x.title).filter(x=>/^Kochbuch\//.test(x)).map(x=>{const c=clean(x);return{x,s:c===k?0:c.split(/[ -]/).includes(k)?1:c.includes(k)?2:k.split(' ').every(w=>c.includes(w))?3:9}}).filter(h=>h.s<9).sort((a,b)=>a.s-b.s||a.x.length-b.x.length).slice(0,4);
-    for(const h of hits){const p=await get({action:'parse',page:h.x,prop:'text',redirects:'1'});if(my!==search)return;const got=readRecipe(p.parse?.text?.['*']||'');
-      if(got&&got.buy.length>1){clearTimeout(t);openDish({dish:{name:h.x.replace(/^Kochbuch\/\s*/,''),...got,guess:true,url:'https://de.wikibooks.org/wiki/'+encodeURIComponent(h.x.replace(/ /g,'_'))},people});return}}
-    fail(`Zu „${name}“ habe ich im Internet kein passendes Rezept gefunden. Du kannst die Zutaten selbst eintragen.`)
-  }catch{fail('Die Suche im Internet hat nicht geklappt. Du kannst es noch einmal versuchen oder die Zutaten selbst eintragen.')}
-  clearTimeout(t);
+  gstep('g1',`Suche „${name}“ …`);$('gq').value=name;$('gs').replaceChildren(el('p',{textContent:'Ich suche im Internet nach den Zutaten.'}));$('gweb1').hidden=true;
+  try{const d=await lookup(name);if(my!==search)return;if(d)openDish({dish:d,people});else fail(`Zu „${name}“ habe ich im Internet keine Zutaten gefunden.`)}
+  catch{fail('Die Suche im Internet hat nicht geklappt. Du kannst es noch einmal versuchen oder die Zutaten selbst eintragen.')}
+}
+// Kennt die App ein neues Wort nicht, prüft sie im Hintergrund, ob es ein Gericht ist, und bietet die Zutaten an
+function addNew(p){const first=p.name&&!S.known.has(knownId(norm(p.name))),a=addOne(p);if(a)a.first=first;return a}
+async function maybeDish(list,voice,phrase=''){
+  list=list.filter(Boolean);if(!foodList()||!navigator.onLine||!list.length)return;
+  const at=cur,n=spokenN,strange=a=>a.first&&!a.prev&&!a.now.qty&&catOf(a.now.name,KIND.markt)===OTHER&&!findDish(a.now.name);
+  if(voice&&n!==list.length||!list.some(strange))return;
+  // Mehrere Wörter können ein einziges Gericht sein ("Himmel und Erde"); dann muss der ganze Name genau passen
+  const whole=list.length>1;if(whole&&(!voice||list.length>3||/[,\d]/.test(phrase)||phrase.split(/\s+/).length>5))return;
+  const name=whole?phrase:list[0].now.name;let d=null;try{d=await lookup(name,whole?'exact':'strict')}catch{return}
+  if(!d||cur!==at||voice&&spokenN!==n||!list.every(a=>S.items.has(a.id)))return;
+  const open=()=>{list.forEach(a=>write('items',a.id,a.prev));render();halt();$('dv').close();openDish({dish:{...d,name:name[0].toUpperCase()+name.slice(1)}})},msg=`„${name}“ ist ein Gericht.`;
+  if($('dv').open){$('got').append(el('button',{type:'button',className:'main',textContent:msg+' Zutaten zeigen',onclick:open}));$('got').scrollTop=1e6}
+  else if(!document.querySelector('dialog[open]'))say(msg,open,'Zutaten zeigen');
 }
 // Liest die Zutatenliste aus einer Rezeptseite; es wird nur reiner Text übernommen
 function readRecipe(html){
@@ -682,9 +719,12 @@ function ingredient(l){
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null,on=false,silent=0,quick=0,watch;
 const HINT='Sag deine Artikel nacheinander, zum Beispiel „Milch, zwei Packungen Nudeln, Eier“. Oder sag ein Gericht, zum Beispiel „Zutaten für Gulasch“.';
+// Wie viele Artikel in dieser Spracheingabe schon notiert sind. Ab dem zweiten wird nur noch mitgeschrieben;
+// ein Gericht gilt dann nur, wenn man es ausdrücklich verlangt ("Zutaten für …").
+let spokenN=0;
 function take(t){
-  if(foodList()){const m=/^(.*?)((?:die )?zutaten (?:für|von|zu) .+)$/i.exec(t),c=dishCommand(m?m[2]:t);if(c){if(m?.[1].trim())spoken(m[1]).forEach(addOne);render();halt();$('dv').close();openDish(c);return}}
-  const add=spoken(t).map(addOne).filter(Boolean);if(!add.length)return;render();
+  if(foodList()){const m=/^(.*?)((?:die )?zutaten (?:für|von|zu) .+)$/i.exec(t),c=dishCommand(m?m[2]:t);if(c&&(c.asked||!spokenN)){if(m?.[1].trim())spoken(m[1]).forEach(addOne);render();halt();$('dv').close();openDish(c);return}}
+  const fresh=spoken(t).map(addNew),add=fresh.filter(Boolean);if(!add.length)return;spokenN+=add.length;render();maybeDish(fresh,true,t.trim());
   for(const a of add){const b=el('button',{type:'button',textContent:text(a.now)+' ×',onclick(){write('items',a.id,a.prev);b.remove();render()}});b.setAttribute('aria-label',text(a.now)+' wieder entfernen');$('got').append(b)}
   $('got').scrollTop=1e6;
 }
@@ -693,13 +733,13 @@ function halt(){on=false;clearTimeout(watch);const r=rec;rec=null;if(r){r.onend=
 function typed(why){halt();mode('text',why+' Tippe ins Feld und nutze das Mikrofon auf deiner Tastatur.')}
 function listen(){
   if(!SR)return typed('Die direkte Spracheingabe gibt es in diesem Browser nicht.');
-  let said='',err='',t0=Date.now();const r=rec=new SR;r.lang='de-DE';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  let said='',alt=[],err='',t0=Date.now();const r=rec=new SR;r.lang='de-DE';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
   clearTimeout(watch);watch=setTimeout(()=>typed('Das Mikrofon reagiert hier nicht.'),12000);
   r.onstart=()=>{clearTimeout(watch);$('vmsg').textContent=HINT};
-  r.onresult=e=>{said=[...e.results].map(x=>x[0].transcript).join(' ');$('heard').textContent=said};
+  r.onresult=e=>{said=[...e.results].map(x=>x[0].transcript).join(' ');$('heard').textContent=said;alt=e.results.length===1?[...e.results[0]].map(x=>x.transcript):[]};
   r.onerror=e=>err=e.error;
   r.onend=()=>{if(rec!==r)return;clearTimeout(watch);rec=null;
-    if(said){silent=quick=0;take(said);$('heard').textContent=''}else{silent++;Date.now()-t0<700?quick++:quick=0}
+    if(said){silent=quick=0;take(foodList()&&!spokenN&&!dishCommand(said)&&alt.find(a=>dishCommand(a)?.dish)||said);$('heard').textContent=''}else{silent++;Date.now()-t0<700?quick++:quick=0}
     if(err==='not-allowed')return typed('Das Mikrofon ist nicht freigegeben.');
     if(err==='network')return typed(navigator.onLine?'Die Spracherkennung ist gerade nicht erreichbar.':'Die Spracherkennung braucht Internet.');
     if(/service-not-allowed|audio-capture|language/.test(err)||quick>3)return typed('Die Spracherkennung funktioniert hier nicht.');
@@ -709,7 +749,7 @@ function listen(){
   try{r.start()}catch{typed('Die Spracherkennung funktioniert hier nicht.')}
 }
 function talk(){silent=quick=0;mode('on','Mikrofon wird gestartet …');listen()}
-$('mic').onclick=()=>{if(!ready)return;$('got').replaceChildren();$('heard').textContent='';$('vtext').value='';$('dv').showModal();talk()};
+$('mic').onclick=()=>{if(!ready)return;spokenN=0;$('got').replaceChildren();$('heard').textContent='';$('vtext').value='';$('dv').showModal();talk()};
 $('vagain').onclick=talk;
 $('vdone').onclick=()=>{if(!$('vtext').hidden&&$('vtext').value.trim()){take($('vtext').value);$('vtext').value=''}else if($('heard').textContent)take($('heard').textContent);$('heard').textContent='';$('dv').close()};
 $('dv').onclose=halt;
