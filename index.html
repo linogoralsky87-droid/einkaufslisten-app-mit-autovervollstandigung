@@ -386,7 +386,7 @@ function write(col,id,v){
   v?S[col].set(id,v):S[col].delete(id);
   if(CLOUD)out.set(col+'/'+id,v);
   if(!local()&&!db)say('Auf diesem Gerät kann nichts gespeichert werden.');
-  if(CLOUD)flush();
+  if(CLOUD)flush();else if(col==='lists')ownManifest();
 }
 // Pro Dokument läuft immer nur ein Schreibvorgang; was scheitert, bleibt in "out" und wird wiederholt.
 function flush(){if(db)for(const p of out.keys())send(p);status()}
@@ -599,8 +599,8 @@ function shortcut(href){
   if(href===lastCut&&Date.now()-cutAt<3000)return;lastCut=href;cutAt=Date.now(); // derselbe Start kann doppelt gemeldet werden
   document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   if(want){ // erst die ursprüngliche Liste, sonst eine gleicher Art oder gleichen Namens (gelöscht und neu angelegt)
-    const kindOf=want==='main'?'markt':want,all=lists(),hit=all.find(l=>l[0]===want&&l[1].kind===kindOf)||all.find(l=>l[1].kind===kindOf)||all.find(l=>norm(l[1].name)===norm(KIND[kindOf]?.label||want))||all.find(l=>l[0]===want);
-    if(hit){go(hit[0]);inp.focus()}else say(`Du hast keine Liste „${KIND[kindOf]?.label||want}“.`)}
+    const kindOf=want==='main'?'markt':want,all=lists(),hit=all.find(l=>l[0]===want)||all.find(l=>l[1].kind===kindOf)||all.find(l=>norm(l[1].name)===norm(KIND[kindOf]?.label||want));
+    if(hit){go(hit[0]);inp.focus()}else say('Diese Liste gibt es nicht mehr.')}
   if(talkNow)$('mic').click();
 }
 function note(t){$('note').textContent=t;$('note').hidden=!t}
@@ -624,10 +624,24 @@ async function boot(){
   flush();
 }
 // Eigenständige Version: Service Worker hält die App offline startbereit
-function pwa(){
+async function pwa(){
   if(!('serviceWorker'in navigator)||!isSecureContext)return;
-  document.head.append(el('link',{rel:'manifest',href:'manifest.webmanifest'}),el('link',{rel:'apple-touch-icon',href:'symbol-180.png'}));
-  navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
+  document.head.append(el('link',{rel:'apple-touch-icon',href:'symbol-180.png'}));
+  navigator.storage?.persist?.().catch(()=>{});
+  try{await navigator.serviceWorker.register('sw.js');
+    if(!navigator.serviceWorker.controller)await new Promise(ok=>{navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true});setTimeout(ok,5000)})}catch{}
+  ownManifest(true);
+}
+// Schnellzugriffe: Die ersten vier Listen kommen ins Manifest. Der Service Worker liefert diese eigene Fassung aus.
+let link=null,wish=0;
+async function ownManifest(first){
+  if(!first&&!link)return;const my=++wish;
+  try{const m=await(await fetch('manifest.webmanifest?basis')).json(),talk=m.shortcuts.find(x=>x.url.includes('sprechen'));
+    const cuts=lists().slice(0,4).map(([id,l])=>({name:l.name,url:'./?liste='+encodeURIComponent(id),icons:[{src:`kurz-${KIND[l.kind]?l.kind:'frei'}.png`,sizes:'192x192',type:'image/png'}]}));
+    if(cuts.length<4&&talk)cuts.push(talk);
+    if(my!==wish)return;
+    const c=await caches.open('eigenes-manifest');await c.put('manifest.webmanifest',new Response(JSON.stringify({...m,shortcuts:cuts}),{headers:{'Content-Type':'application/manifest+json'}}))}catch{}
+  if(my!==wish)return;link?.remove();document.head.append(link=el('link',{rel:'manifest',href:'manifest.webmanifest'}));
 }
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({t:inp.value}));
