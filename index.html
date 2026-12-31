@@ -25,7 +25,7 @@ nav small{font-size:14px;font-weight:500;margin-left:6px;opacity:.8}
 .top{display:flex;align-items:center;gap:10px;margin-top:4px;height:48px}
 .top>div:nth-child(2){flex:1}
 h1{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tabs .duo{width:16px;height:16px;margin-inline-start:6px;vertical-align:-3px}#lshare{width:100%;min-height:48px;margin-bottom:16px;background:var(--line);font-weight:600}#slink{margin-bottom:8px}#sstop{color:var(--red);font-weight:600}
+#tabs .duo{width:16px;height:16px;margin-inline-start:6px;vertical-align:-3px}#lshare{width:100%;min-height:48px;margin-bottom:16px;background:var(--line);font-weight:600}#slink{margin-bottom:8px}#lguest{margin:0 0 16px}#sstop{color:var(--red);font-weight:600}
 #tabs button,.top{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #tabs .lift{position:relative;z-index:2;box-shadow:0 0 0 3px #17171a;cursor:grabbing}#tabs .lift:not([aria-current=true]){background:#fff;color:#17171a}#tabs .lift[aria-current=true]{box-shadow:0 0 0 3px #fff}
 #rename{flex:none;width:44px;padding:0;display:grid;place-items:center;background:#fff6}
@@ -132,9 +132,9 @@ dialog h3{font-size:15px;margin:14px 0 4px;color:var(--mute);font-weight:600}
 <form id="add" autocomplete="off"><input id="new" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" aria-label="Artikel hinzufügen" autocapitalize="sentences" enterkeyhint="done" maxlength="300" disabled><button id="mic" type="button" aria-label="Einsprechen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="plus" class="main" aria-label="Hinzufügen">+</button><ul id="sug" role="listbox" aria-label="Vorschläge" hidden></ul></form>
 <main><p id="note" hidden></p><div id="chips" aria-label="Schnell hinzufügen"></div><div id="list"></div></main>
 <div id="toast" role="status" hidden><span></span><button type="button">Rückgängig</button></div>
-<dialog id="dl" aria-labelledby="dlh"><form id="lform" autocomplete="off"><h2 id="dlh" tabindex="-1" style="outline:0"></h2><div id="lprev" aria-hidden="true"><span id="lpic" style="display:contents"></span><span id="lpname"></span></div><button type="button" id="lshare"></button><label for="lname">Name</label><input type="text" id="lname" maxlength="40" placeholder="z. B. Möbelhaus">
+<dialog id="dl" aria-labelledby="dlh"><form id="lform" autocomplete="off"><h2 id="dlh" tabindex="-1" style="outline:0"></h2><div id="lprev" aria-hidden="true"><span id="lpic" style="display:contents"></span><span id="lpname"></span></div><button type="button" id="lshare"></button><p id="lguest">Diese Liste wurde mit dir geteilt. Name und Aussehen kann nur ändern, wer sie erstellt hat.</p><div id="lown"><label for="lname">Name</label><input type="text" id="lname" maxlength="40" placeholder="z. B. Möbelhaus">
 <fieldset><legend>Art der Liste (bestimmt die Vorschläge)</legend><div id="kinds"></div></fieldset>
-<fieldset><legend>Farbe</legend><div id="colors" class="opts"></div></fieldset><fieldset><legend>Bild</legend><div id="pics" class="opts"></div></fieldset><fieldset><legend>Muster</legend><div id="looks" class="opts"></div></fieldset>
+<fieldset><legend>Farbe</legend><div id="colors" class="opts"></div></fieldset><fieldset><legend>Bild</legend><div id="pics" class="opts"></div></fieldset><fieldset><legend>Muster</legend><div id="looks" class="opts"></div></fieldset></div>
 <div class="acts"><button type="button" id="mempty">Alle Artikel entfernen</button><button type="button" id="ldel" class="del">Liste löschen</button></div><div class="foot"><button type="button" id="lcancel">Abbrechen</button><button class="main" type="submit">Speichern</button></div></form></dialog>
 <dialog id="ds" aria-labelledby="dsh"><h2 id="dsh" tabindex="-1" style="outline:0"></h2><p id="smsg" role="status"></p><input type="text" id="slink" autocomplete="off" placeholder="Link hier einfügen" aria-label="Link der geteilten Liste"><div class="acts"><button type="button" class="main" id="smain"></button><button type="button" id="scopy">Link kopieren</button><button type="button" id="sstop"></button><button type="button" id="sclose">Schließen</button></div></dialog>
 <dialog id="di" aria-labelledby="dih"><form id="iform" autocomplete="off"><h2 id="dih">Artikel bearbeiten</h2><label for="iname">Artikel</label><input type="text" id="iname" maxlength="120">
@@ -562,9 +562,11 @@ $('looks').append(...Object.entries(LOOKS).map(([k,n])=>{const o=option('look',k
 const chosen=()=>{const f=$('lform').elements;return{kind:f.kind.value,color:f.color.value,pic:f.pic.value,look:f.look.value}};
 function preview(){const l=chosen();$('dl').style.setProperty('--c',colorOf(l));$('colors').firstChild.style.setProperty('--k',colorOf({kind:l.kind}));$('autopic').replaceChildren(picOf({kind:l.kind}));$('lpic').replaceChildren(picOf(l));$('lprev').dataset.look=l.look;$('lpname').textContent=$('lname').value.trim()||KIND[l.kind].label}
 $('lform').addEventListener('input',()=>preview());
+// Geteilte Listen: Name und Aussehen gehören dem Gerät, das die Liste erstellt hat
+const guest=id=>{const l=S.lists.get(id);return!!l?.share&&!l.own};
 function listDialog(id){lid=id;const l=id?lists().find(l=>l[0]===id)[1]:{name:'',kind:'frei'},f=$('lform').elements;$('lform').reset();$('dlh').textContent=id?'Liste bearbeiten':'Neue Liste';$('lname').value=l.name;$('k'+(KIND[l.kind]?l.kind:'frei')).checked=true;
   const set=(n,v)=>[...f[n]].forEach(i=>i.checked=i.value===v);set('color',COLORS[l.color]?l.color:'');set('pic',FACES[l.pic]?l.pic:'');set('look',LOOKS[l.look]?l.look:'');preview();
-  $('ldel').hidden=!id||lists().length<2;$('mempty').hidden=!id||![...S.items.values()].some(v=>inList(v,id));$('lshare').hidden=CLOUD;$('lshare').textContent=!id?'Geteilte Liste über einen Link hinzufügen':l.share?'Geteilt: Link und Einstellungen':'Liste teilen';$('dl').showModal();$('pics').scrollTop=0;$('dl').scrollTop=0;(id?$('dlh'):$('lname')).focus()}
+  $('ldel').hidden=!id||lists().length<2;$('mempty').hidden=!id||![...S.items.values()].some(v=>inList(v,id));const g=guest(id);$('lown').hidden=g;$('lguest').hidden=!g;$('lform').querySelector('.foot .main').hidden=g;$('lcancel').textContent=g?'Schließen':'Abbrechen';$('lshare').hidden=CLOUD;$('lshare').textContent=!id?'Geteilte Liste über einen Link hinzufügen':l.share?'Geteilt: Link und Einstellungen':'Liste teilen';$('dl').showModal();$('pics').scrollTop=0;$('dl').scrollTop=0;(id?$('dlh'):$('lname')).focus()}
 $('rename').onclick=()=>ready&&listDialog(cur);
 // Listen sortieren: Reiter gedrückt halten, bis er hervorgehoben ist, dann ziehen
 let held=false;
@@ -596,10 +598,10 @@ $('mempty').onclick=()=>{const old=[...S.items].filter(([,v])=>inList(v,lid));ol
 $('lcancel').onclick=()=>$('dl').close();
 // Passt der getippte Name zu einer Art, wird sie gleich vorgewählt
 $('lname').oninput=()=>{const q=norm($('lname').value),k=Object.keys(KIND).find(k=>q&&norm(KIND[k].label)===q);if(k)$('k'+k).checked=true};
-$('lform').onsubmit=e=>{e.preventDefault();const look=chosen(),k=look.kind,name=$('lname').value.trim()||KIND[k].label;keep();
+$('lform').onsubmit=e=>{e.preventDefault();if(guest(lid))return $('dl').close();const look=chosen(),k=look.kind,name=$('lname').value.trim()||KIND[k].label;keep();
   if(lid)write('lists',lid,{...S.lists.get(lid),name,...look});else{lid='l'+crypto.randomUUID().slice(0,8);write('lists',lid,{name,...look,at:stamp()})}
   $('dl').close();go(lid)};
-$('ldel').onclick=()=>{keep();const id=lid,old=[['lists',id,S.lists.get(id)],...['items','known'].flatMap(c=>[...S[c]].filter(([,v])=>inList(v,id)).map(([k,v])=>[c,k,v]))];
+$('ldel').onclick=()=>{keep();const id=lid,gone=S.lists.get(id);if(gone?.share&&gone.own)rememberOwn(gone.share);const old=[['lists',id,S.lists.get(id)],...['items','known'].flatMap(c=>[...S[c]].filter(([,v])=>inList(v,id)).map(([k,v])=>[c,k,v]))];
   const wait=[...push.keys()].filter(k=>k.startsWith(id+'/'));wait.forEach(k=>push.delete(k));
   old.forEach(([c,k])=>write(c,k,null));$('dl').close();go(id===cur?lists()[0][0]:cur);say(`Liste „${old[0][2].name}“ ${old[0][2].share?'auf diesem Handy ':''}gelöscht`,()=>{quiet=true;old.forEach(a=>write(...a));quiet=false;wait.forEach(k=>push.set(k,++pushN));local();go(id);kick(id)})};
 
@@ -863,6 +865,7 @@ $('dv').onclose=()=>{if($('dv').open)return;halt();if(hand){hand=false;return}
 const HUB='https://firestore.googleapis.com/v1/',DOCS='projects/einkaufsliste-58823/databases/(default)/documents',META=['name','kind','color','pic','look'];
 const busy=new Set(),soon=new Map();let used=Date.now(),blocked=0;
 const shareId=t=>/(?:teilen=|^)([A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/.exec(String(t).trim())?.[1]||null;
+const MINE='einkaufsliste-eigene',ownShares=()=>{try{return JSON.parse(localStorage.getItem(MINE))||[]}catch{return[]}},rememberOwn=s=>{try{localStorage.setItem(MINE,JSON.stringify([...new Set([...ownShares(),s])].slice(-50)))}catch{}};
 const shareLink=id=>location.origin+location.pathname+'#teilen='+id;
 const newId=()=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function hub(path,body){const c=new AbortController,t=setTimeout(()=>c.abort(),12000);try{const q=await fetch(HUB+DOCS+path,{cache:'no-store',signal:c.signal,...body&&{method:'POST',body:JSON.stringify(body)}});return{status:q.status,ok:q.ok,data:await q.json().catch(()=>null)}}finally{clearTimeout(t)}}
@@ -870,7 +873,7 @@ const str=v=>({stringValue:String(v||'')}),packItem=({list,...i})=>({stringValue
 function track(col,id,v,was){
   if(quiet)return;
   if(col==='items'){const l=(v||was)?.list||'main';if(S.lists.get(l)?.share)mark(l,id)}
-  else if(col==='lists'&&v?.share&&was?.share===v.share&&META.some(k=>(v[k]||'')!==(was[k]||'')))mark(id,'*')}
+  else if(col==='lists'&&v?.share&&v.own&&was?.share===v.share&&META.some(k=>(v[k]||'')!==(was[k]||'')))mark(id,'*')}
 function mark(l,k){push.set(l+'/'+k,++pushN);kick(l)}
 function kick(l){clearTimeout(soon.get(l));soon.set(l,setTimeout(()=>sync(l),300))}
 const commit1=w=>hub(':commit',{writes:[w]});
@@ -889,7 +892,7 @@ function merge(id,doc){
   return changed}
 async function sync(id){
   const l=S.lists.get(id);if(!l?.share||busy.has(id)||!navigator.onLine)return;
-  busy.add(id);let again=false,wrote=true;
+  if(!l.own)push.delete(id+'/*');busy.add(id);let again=false,wrote=true;
   try{
     const mine=[...push].filter(([k])=>k.startsWith(id+'/'));
     if(mine.length){const paths=[],fields={},items={};
@@ -919,8 +922,8 @@ function shareDialog(mode,title,msg,main,{copy=false,stop='',link=false}={}){
   $('ds').dataset.mode=mode;$('dsh').textContent=title;$('smsg').textContent=msg;$('smain').textContent=main;$('smain').hidden=!main;$('smain').disabled=false;$('scopy').hidden=!copy;$('sstop').hidden=!stop;$('sstop').textContent=stop;$('slink').hidden=!link;sure=false;
   if(!$('ds').open)$('ds').showModal();if(!link)$('dsh').focus()}
 function shareList(id,note){sid=id;const l=S.lists.get(id)||lists().find(x=>x[0]===id)[1];
-  if(!l.share)return shareDialog('new',`„${l.name}“ teilen`,'Du bekommst einen Link zum Verschicken. Wer ihn hat, sieht diese Liste und kann sie ändern. Die Liste wird dafür im Internet bei Google gespeichert. Deine anderen Listen bleiben nur auf deinem Handy.','Link erstellen');
-  shareDialog('shared',`„${l.name}“ ist geteilt`,note||'Verschicke den Link an alle, die mitmachen sollen. Gib ihn nur Leuten, denen du vertraust: Jeder mit dem Link kann die Liste ändern.','Link verschicken',{copy:true,stop:l.own?'Teilen beenden':'Nicht mehr mitmachen'})}
+  if(!l.share)return shareDialog('new',`„${l.name}“ teilen`,'Du bekommst einen Link zum Verschicken. Wer ihn hat, sieht diese Liste und kann Artikel ändern. Name und Aussehen änderst nur du. Die Liste wird dafür im Internet bei Google gespeichert. Deine anderen Listen bleiben nur auf deinem Handy.','Link erstellen');
+  shareDialog('shared',`„${l.name}“ ist geteilt`,note||'Verschicke den Link an alle, die mitmachen sollen. Gib ihn nur Leuten, denen du vertraust: Jeder mit dem Link kann die Artikel ändern.','Link verschicken',{copy:true,stop:l.own?'Teilen beenden':'Nicht mehr mitmachen'})}
 async function sendLink(){const l=S.lists.get(sid);if(!navigator.share)return copyLink();try{await navigator.share({title:l.name,text:`Unsere Liste „${l.name}“`,url:shareLink(l.share)})}catch(e){if(e.name!=='AbortError'&&e.name!=='NotAllowedError')copyLink()}}
 async function copyLink(){const u=shareLink(S.lists.get(sid).share);try{await navigator.clipboard.writeText(u);$('smsg').textContent='Der Link ist kopiert. Füge ihn zum Beispiel in eine Nachricht ein.'}catch{$('smsg').textContent='Kopiere diesen Link: ';$('slink').hidden=false;$('slink').value=u;$('slink').select()}}
 async function createShare(){
@@ -943,8 +946,8 @@ async function openShared(id){
   if(q?.status===404)return shareDialog('end','Geteilte Liste','Diese Liste gibt es nicht mehr. Bitte lass dir einen neuen Link schicken.','');
   if(!q?.ok){found1={id};return shareDialog('retry','Geteilte Liste',SERR,'Noch einmal versuchen')}
   const d=readDoc(q.data),n=[...d.items.values()].filter(i=>!i.done).length;found1={id,doc:q.data};
-  shareDialog('join',`„${d.meta.name}“ hinzufügen?`,`Jemand teilt diese Liste mit dir (${n===1?'1 offener':n+' offene'} Artikel). Was du änderst, sehen alle, die mitmachen.`,'Ja, hinzufügen')}
-function joinShared(){const{id,doc}=found1,l='l'+crypto.randomUUID().slice(0,8),{meta}=readDoc(doc);keep();quiet=true;write('lists',l,{...meta,share:id,at:stamp()});quiet=false;merge(l,doc);local();$('ds').close();go(l);say(`„${meta.name}“ hinzugefügt`)}
+  shareDialog('join',`„${d.meta.name}“ hinzufügen?`,`Jemand teilt diese Liste mit dir (${n===1?'1 offener':n+' offene'} Artikel). Welche Artikel du änderst, sehen alle, die mitmachen.`,'Ja, hinzufügen')}
+function joinShared(){const{id,doc}=found1,l='l'+crypto.randomUUID().slice(0,8),{meta}=readDoc(doc);keep();quiet=true;write('lists',l,{...meta,share:id,...ownShares().includes(id)&&{own:true},at:stamp()});quiet=false;merge(l,doc);local();$('ds').close();go(l);say(`„${meta.name}“ hinzugefügt`)}
 $('smain').onclick=()=>({new:createShare,shared:sendLink,join:joinShared,retry:()=>openShared(found1.id),paste(){const id=shareId($('slink').value);if(id)openShared(id);else $('smsg').textContent='Das ist kein Link zu einer geteilten Liste. Kopiere bitte den ganzen Link.'}})[$('ds').dataset.mode]();
 $('scopy').onclick=copyLink;$('sstop').onclick=stopShare;$('sclose').onclick=()=>$('ds').close();
 $('lshare').onclick=()=>{const id=lid;if(!id){$('dl').close();$('slink').value='';shareDialog('paste','Geteilte Liste hinzufügen','Füge den Link ein, den du bekommen hast.','Weiter',{link:true});return $('slink').focus()}
