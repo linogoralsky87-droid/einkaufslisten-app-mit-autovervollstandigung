@@ -816,6 +816,16 @@ $('vdone').onclick=()=>{if(step==='ask')return accept();
 $('dv').oncancel=e=>{if(step!=='ask'&&draft.length){e.preventDefault();finish()}};
 $('dv').onclose=()=>{if($('dv').open)return;halt();if(hand){hand=false;return}
   if(draft.length){const d=draft,l=draftList;draft=[];say(`${pieces(d.length)} nicht hinzugefügt`,()=>commit(d,l),'Doch hinzufügen')}};
+// Tippen neben ein Fenster verlässt es. Wurde darin schon etwas geändert, lässt es sich kurz wieder öffnen.
+document.querySelectorAll('dialog').forEach(d=>{
+  let from=false,dirty=false;const form=e=>e.target.closest('form'),outside=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
+  d.addEventListener('input',e=>{if(form(e))dirty=true});
+  d.addEventListener('close',()=>dirty=false);
+  d.addEventListener('pointerdown',e=>{from=outside(e);if(toast.lastChild.textContent==='Weiter bearbeiten')toast.hidden=true});
+  d.addEventListener('click',e=>{
+    if(!from||!outside(e)){if(d===$('di')&&e.target.closest('button'))dirty=true;return}
+    from=false;if(d===$('dv')&&step!=='ask'&&draft.length)return finish();
+    const again=dirty;d.close();if(again)say('Änderung nicht gespeichert',()=>{d.showModal();dirty=true},'Weiter bearbeiten')})});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on){halt();if(draft.length)return ask();mode('off','Pause. Tippe auf „Weiter sprechen“, wenn du noch etwas hast.')}});
 
 // Schnellzugriffe vom Startbildschirm: ?liste=main öffnet eine Liste, ?sprechen=1 die Spracheingabe
