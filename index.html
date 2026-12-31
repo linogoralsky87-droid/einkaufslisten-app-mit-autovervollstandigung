@@ -90,9 +90,12 @@ fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:600;font-size:15px;
 #wave.on i{animation:w .9s ease-in-out infinite alternate}#wave i:nth-child(2n){animation-delay:-.4s!important}#wave i:nth-child(3n){animation-delay:-.7s!important}
 @keyframes w{to{height:54px}}
 #heard{min-height:1.5em;font-size:19px;font-weight:500;color:var(--ink)}
-#got{display:flex;flex-wrap:wrap;gap:8px;max-height:32vh;overflow:auto}
-#got .main{padding:10px 18px;line-height:1.3;background:var(--ink)!important;color:var(--bg)}
-#got button{background:var(--line);border-radius:22px;font-weight:500;font-size:16px}
+#got{max-height:32vh;overflow:auto}#dv.ask #got{max-height:min(48vh,390px)}#dv.ask #vdone{order:-1}
+#got div{display:flex;align-items:center;gap:10px;min-height:52px;border-top:1px solid var(--line)}#got div:first-child{border:0}
+#got label{flex:1;min-width:0;font-weight:400;font-size:14px;color:var(--mute)}
+#got input{width:100%;min-height:44px;padding:4px 6px;border:0;background:none;font-size:17px;font-weight:500;color:var(--ink)}#got small{display:block;padding:0 6px 6px;font-size:14px}
+#got button{flex:none;width:44px;padding:0;font-size:22px;color:var(--mute)}
+#vdish .main{width:100%;min-height:52px;padding:10px 18px;margin-top:12px;line-height:1.3;background:var(--line);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pic{width:30px;height:30px;flex:none}
 #sug .pic{width:28px;height:28px}#sug span{flex:1}
@@ -129,7 +132,7 @@ dialog h3{font-size:15px;margin:14px 0 4px;color:var(--mute);font-weight:600}
 <form id="g3" autocomplete="off"><label for="gn">Gericht</label><input type="text" id="gn" maxlength="60"><label for="gt">Zutaten für 4 Personen, eine pro Zeile</label><textarea id="gt" rows="8" placeholder="800 g Rindergulasch&#10;3 Zwiebeln&#10;Paprikapulver"></textarea><div class="acts"><button type="submit" class="main">Speichern</button><button type="button" class="gx">Abbrechen</button><button type="button" id="gdel" class="del">Löschen</button></div></form></dialog>
 <dialog id="dv" aria-labelledby="dvh"><h2 id="dvh">Einsprechen</h2><div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <p id="vmsg" role="status"></p><p id="heard"></p><textarea id="vtext" rows="3" aria-label="Artikel diktieren" placeholder="z. B. Milch, zwei Packungen Nudeln, Eier" hidden></textarea>
-<div id="got" aria-label="Hinzugefügt"></div><div class="acts"><button type="button" id="vagain">Weiter sprechen</button><button class="main" type="button" id="vdone">Fertig</button></div></dialog>
+<div id="got" role="group" aria-label="Verstandene Artikel"></div><div id="vdish"></div><div class="acts"><button type="button" id="vagain">Weiter sprechen</button><button class="main" type="button" id="vdone">Fertig</button><button type="button" id="vno" hidden>Nein, verwerfen</button></div></dialog>
 <script>
 {
 const PIC={
@@ -590,7 +593,7 @@ function dishCommand(t){
 let G=null;
 const gstep=(k,title)=>{for(const x of['g1','g2','g3'])$(x).hidden=x!==k;$('gh').textContent=title;const d=$('dg');if(!d.open)d.showModal();d.scrollTop=0};
 document.querySelectorAll('.gx').forEach(b=>b.onclick=()=>$('dg').close());
-$('dg').onclose=()=>search++;$('dish').onclick=()=>ready&&pickDish('');
+$('dg').onclose=()=>{search++;if(draft.length&&!$('dg').open)ask()};$('dish').onclick=()=>ready&&pickDish('');
 function pickDish(q,msg){gstep('g1','Was gibt es zu essen?');$('gq').value=q;dishRows(msg);if(!q)$('gh').focus()}
 function dishRows(msg){const q=norm($('gq').value),a=allDishes().filter(d=>d.keys.some(k=>k.includes(q))).sort((x,y)=>x.name.localeCompare(y.name,'de'));
   $('gs').replaceChildren(...a.map(d=>el('button',{type:'button',onclick:()=>openDish({dish:d,name:d.name})},pic('pot-of-food'),d.name)));
@@ -697,9 +700,9 @@ async function maybeDish(list,voice,phrase=''){
   // Mehrere Wörter können ein einziges Gericht sein ("Himmel und Erde"); dann muss der ganze Name genau passen
   const whole=list.length>1;if(whole&&(!voice||list.length>3||/[,\d]/.test(phrase)||phrase.split(/\s+/).length>5))return;
   const name=whole?phrase:list[0].now.name;let d=null;try{d=await lookup(name,whole?'exact':'strict')}catch{return}
-  if(!d||cur!==at||voice&&spokenN!==n||!list.every(a=>S.items.has(a.id)))return;
-  const open=()=>{list.forEach(a=>write('items',a.id,whole?a.prev:null));render();halt();$('dv').close();openDish({dish:{...d,name:name[0].toUpperCase()+name.slice(1)}})},msg=`„${name}“ ist ein Gericht.`;
-  if($('dv').open){$('got').append(el('button',{type:'button',className:'main',textContent:msg+' Zutaten zeigen',onclick:open}));$('got').scrollTop=1e6}
+  if(!d||cur!==at||voice&&spokenN!==n||!list.every(a=>a.d?draft.includes(a.d):S.items.has(a.id)))return;
+  const open=()=>{if(voice)draft=draft.filter(d=>!list.some(a=>a.d===d));else list.forEach(a=>write('items',a.id,null));render();$('vdish').replaceChildren();toDish({dish:{...d,name:name[0].toUpperCase()+name.slice(1)}})},msg=`„${name}“ ist ein Gericht.`;
+  if($('dv').open)$('vdish').replaceChildren(el('button',{type:'button',className:'main',textContent:msg+' Zutaten zeigen',onclick:open}));
   else if(!document.querySelector('dialog[open]'))say(msg,open,'Zutaten zeigen');
 }
 // Liest die Zutatenliste aus einer Rezeptseite; es wird nur reiner Text übernommen
@@ -732,20 +735,43 @@ const HINT='Sag deine Artikel nacheinander, zum Beispiel „Milch, zwei Packunge
 // Wie viele Artikel in dieser Spracheingabe schon notiert sind. Ab dem zweiten wird nur noch mitgeschrieben;
 // ein Gericht gilt dann nur, wenn man es ausdrücklich verlangt ("Zutaten für …").
 let spokenN=0;
-function take(t){
-  if(foodList()){const m=/^(.*?)((?:die )?zutaten (?:für|von|zu) .+)$/i.exec(t),c=dishCommand(m?m[2]:t);if(c&&(c.asked||!spokenN)){if(m?.[1].trim())spoken(m[1]).forEach(addOne);render();halt();$('dv').close();openDish(c);return}}
-  const fresh=spoken(t).map(addOne),add=fresh.filter(Boolean);if(!add.length)return;spokenN+=add.length;render();maybeDish(fresh,true,t.trim());
-  for(const a of add){const b=el('button',{type:'button',textContent:text(a.now)+' ×',onclick(){write('items',a.id,a.prev);b.remove();render()}});b.setAttribute('aria-label',text(a.now)+' wieder entfernen');$('got').append(b)}
-  $('got').scrollTop=1e6;
+// Gesprochenes kommt erst in diesen Entwurf und wird nach der Rückfrage auf die Liste gesetzt
+let draft=[],draftList='',hand=false;
+const vname=n=>kind().byKey.get(norm(n))?.name||n[0].toUpperCase()+n.slice(1);
+const familiar=d=>kind().byKey.has(norm(d.name))||S.known.has(knownId(norm(d.name)))||![OTHER,undefined].includes(catOf(d.name,kind()))&&kind()!==KIND.frei;
+const pieces=n=>`${n} Artikel`;
+function draftAdd(p){if(!p.name)return;const old=draft.find(d=>norm(d.name)===norm(p.name));if(old){if(p.qty)old.qty=p.qty;return old}const d={name:vname(p.name),qty:p.qty};draft.push(d);return d}
+function showDraft(){
+  $('got').replaceChildren(...draft.map(d=>{
+    const i=el('input',{type:'text',value:text(d),maxLength:120,autocomplete:'off',enterKeyHint:'done'}),row=el('div'),lab=el('label'),x=el('button',{type:'button',textContent:'×'}),on=[...S.items.values()].find(v=>inList(v,cur)&&!v.done&&norm(v.name)===norm(d.name));
+    i.setAttribute('aria-label','Artikel ändern');x.setAttribute('aria-label',text(d)+' entfernen');
+    i.onchange=()=>{const p=parse(i.value.trim());if(p.name){d.name=vname(p.name);d.qty=p.qty}i.value=text(d)};
+    i.onkeydown=e=>{if(e.key==='Enter')i.blur()};
+    x.onclick=()=>{draft=draft.filter(o=>o!==d);$('vdish').replaceChildren();showDraft();if(step==='ask')draft.length?ask():$('dv').close()};
+    lab.append(i);if(on)lab.append(el('small',{textContent:'steht schon auf der Liste'}));row.append(pic(iconOf(d.name,kind())),lab,x);return row}));
 }
-function mode(m,msg){on=m==='on';$('wave').className=on?'on':'';$('wave').hidden=m==='text';$('vmsg').textContent=msg;$('vagain').hidden=m!=='off';$('vtext').hidden=m!=='text';$('vdone').textContent=m==='text'?'Übernehmen':'Fertig'}
+function commit(ds,list){
+  const was=cur;cur=list;const add=ds.map(d=>addOne({name:d.name,qty:d.qty})).filter(Boolean);cur=was;render();
+  if(add.length!==1||add[0].prev!==add[0].now)say(ds.length===1?`${text(ds[0])} hinzugefügt`:`${pieces(ds.length)} hinzugefügt`,()=>add.reverse().forEach(a=>write('items',a.id,a.prev)));return add}
+// Ende der Eingabe: Ein einzelner bekannter Artikel kommt direkt auf die Liste, sonst wird nachgefragt
+function finish(){if(!draft.length)return $('dv').close();if(draft.length===1&&familiar(draft[0])&&!$('vdish').firstChild)return accept();ask()}
+function ask(){halt();const l=lists().find(x=>x[0]===draftList)?.[1].name||'';mode('ask',`Soll ich das so auf die Liste „${l}“ setzen? Zum Ändern einen Artikel antippen.`);$('vdone').textContent=draft.length===1?'Ja, hinzufügen':`Ja, ${pieces(draft.length)} hinzufügen`;$('heard').textContent='';showDraft();if(!$('dv').open)$('dv').showModal();$('dv').scrollTop=0}
+function accept(){const d=draft,one=d.length===1&&!$('vdish').firstChild;draft=[];halt();$('dv').close();const add=commit(d,draftList);if(one&&draftList===cur)maybeDish(add)}
+function toDish(c){halt();hand=$('dv').open;$('dv').close();openDish(c)}
+function take(t){
+  if(foodList()){const m=/^(.*?)((?:die )?zutaten (?:für|von|zu) .+)$/i.exec(t),c=dishCommand(m?m[2]:t);if(c&&(c.asked||!spokenN)){if(m?.[1].trim())spoken(m[1]).forEach(draftAdd);toDish(c);return true}}
+  const add=spoken(t).map(draftAdd).filter(Boolean);if(!add.length)return;spokenN+=add.length;$('vdish').replaceChildren();showDraft();$('got').scrollTop=1e6;
+  maybeDish(add.map(d=>({d,now:d})),true,t.trim());
+}
+let step='';
+function mode(m,msg){step=m;on=m==='on';$('dv').className=m==='ask'?'ask':'';$('dvh').textContent=m==='ask'?'Stimmt das so?':'Einsprechen';$('wave').className=on?'on':'';$('wave').hidden=m==='text'||m==='ask';$('heard').hidden=m==='ask';$('vmsg').textContent=msg;$('vagain').hidden=m!=='off'&&m!=='ask';$('vno').hidden=m!=='ask';$('vtext').hidden=m!=='text';$('vdone').textContent=m==='text'?'Übernehmen':'Fertig'}
 function halt(){on=false;clearTimeout(watch);const r=rec;rec=null;if(r){r.onend=r.onerror=r.onresult=null;try{r.abort()}catch{}}}
 function typed(why){halt();mode('text',why+' Tippe ins Feld und nutze das Mikrofon auf deiner Tastatur.')}
 function listen(){
   if(!SR)return typed('Die direkte Spracheingabe gibt es in diesem Browser nicht.');
   let said='',alt=[],err='',t0=Date.now();const r=rec=new SR;r.lang='de-DE';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
   clearTimeout(watch);watch=setTimeout(()=>typed('Das Mikrofon reagiert hier nicht.'),12000);
-  r.onstart=()=>{clearTimeout(watch);$('vmsg').textContent=HINT};
+  r.onstart=()=>{clearTimeout(watch);$('vmsg').textContent=draft.length?'Ich höre weiter zu. Tippe auf „Fertig“, wenn das alles ist.':HINT};
   r.onresult=e=>{said=[...e.results].map(x=>x[0].transcript).join(' ');$('heard').textContent=said;alt=e.results.length===1?[...e.results[0]].map(x=>x.transcript):[]};
   r.onerror=e=>err=e.error;
   r.onend=()=>{if(rec!==r)return;clearTimeout(watch);rec=null;
@@ -754,16 +780,21 @@ function listen(){
     if(err==='network')return typed(navigator.onLine?'Die Spracherkennung ist gerade nicht erreichbar.':'Die Spracherkennung braucht Internet.');
     if(/service-not-allowed|audio-capture|language/.test(err)||quick>3)return typed('Die Spracherkennung funktioniert hier nicht.');
     if(!on)return;
+    if(draft.length&&silent>1)return finish();
     if(silent>3)return mode('off','Pause. Tippe auf „Weiter sprechen“, wenn du noch etwas hast.');
     setTimeout(()=>on&&!rec&&listen(),150)};
   try{r.start()}catch{typed('Die Spracherkennung funktioniert hier nicht.')}
 }
 function talk(){silent=quick=0;mode('on','Mikrofon wird gestartet …');listen()}
-$('mic').onclick=()=>{if(!ready)return;spokenN=0;$('got').replaceChildren();$('heard').textContent='';$('vtext').value='';$('dv').showModal();talk()};
+$('mic').onclick=()=>{if(!ready)return;spokenN=0;draft=[];draftList=cur;showDraft();$('vdish').replaceChildren();$('heard').textContent='';$('vtext').value='';$('dv').showModal();talk()};
 $('vagain').onclick=talk;
-$('vdone').onclick=()=>{if(!$('vtext').hidden&&$('vtext').value.trim()){take($('vtext').value);$('vtext').value=''}else if($('heard').textContent)take($('heard').textContent);$('heard').textContent='';$('dv').close()};
-$('dv').onclose=halt;
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&on){halt();mode('off','Pause. Tippe auf „Weiter sprechen“, wenn du noch etwas hast.')}});
+$('vno').onclick=()=>$('dv').close();
+$('vdone').onclick=()=>{if(step==='ask')return accept();
+  const t=step==='text'?$('vtext').value.trim():$('heard').textContent;$('vtext').value=$('heard').textContent='';halt();if(t&&take(t))return;finish()};
+$('dv').oncancel=e=>{if(step!=='ask'&&draft.length){e.preventDefault();finish()}};
+$('dv').onclose=()=>{if($('dv').open)return;halt();if(hand){hand=false;return}
+  if(draft.length){const d=draft,l=draftList;draft=[];say(`${pieces(d.length)} nicht hinzugefügt`,()=>commit(d,l),'Doch hinzufügen')}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on){halt();if(draft.length)return ask();mode('off','Pause. Tippe auf „Weiter sprechen“, wenn du noch etwas hast.')}});
 
 // Schnellzugriffe vom Startbildschirm: ?liste=main öffnet eine Liste, ?sprechen=1 die Spracheingabe
 function start(){ready=true;inp.disabled=false;render();
