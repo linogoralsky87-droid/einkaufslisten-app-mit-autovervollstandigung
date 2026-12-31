@@ -25,7 +25,8 @@ nav small{font-size:14px;font-weight:500;margin-left:6px;opacity:.8}
 .top{display:flex;align-items:center;gap:10px;margin-top:4px;height:48px}
 .top>div:nth-child(2){flex:1}
 h1{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#rename{flex:none;width:44px;padding:0;display:grid;place-items:center;background:#fff6}
+#tabs button,.top{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#menu{display:grid;margin-top:4px}#menu button{display:flex;align-items:center;min-height:54px;padding:0 4px;border-radius:0;border-top:1px solid var(--line);font-size:17px;font-weight:500;text-align:start}#menu button:first-child{border:0}#menu .del{font-weight:600}
 #dish{flex:none;display:flex;align-items:center;gap:6px;padding:0 13px 0 9px;background:#17171a;color:#fff;font-weight:600;font-size:15px}#dish .pic{width:24px;height:24px}
 #count{white-space:nowrap;margin:0;font-size:14px;line-height:1.25;font-weight:500}
 #pic{flex:none;width:46px;height:46px}#pic svg{display:block;width:100%;height:100%}
@@ -113,14 +114,15 @@ main h2{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink)}
 dialog h3{font-size:15px;margin:14px 0 4px;color:var(--mute);font-weight:600}
 </style></head><body>
 <header><nav id="tabs" aria-label="Listen"></nav>
-<div class="top"><div id="pic" aria-hidden="true"></div><div><h1 id="title">Einkaufsliste</h1><p id="count" aria-live="polite">Liste wird geladen …</p></div><button id="dish" type="button" aria-label="Zutaten für ein Gericht hinzufügen" hidden><svg class="pic" aria-hidden="true"><use href="#b-pot-of-food"/></svg>Gericht</button><button id="rename" type="button" aria-label="Liste bearbeiten"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l1-4.5L13.5 3 17 6.5 7.5 16z"/></svg></button></div>
+<div class="top"><div id="pic" aria-hidden="true"></div><div><h1 id="title">Einkaufsliste</h1><p id="count" aria-live="polite">Liste wird geladen …</p></div><button id="dish" type="button" aria-label="Zutaten für ein Gericht hinzufügen" hidden><svg class="pic" aria-hidden="true"><use href="#b-pot-of-food"/></svg>Gericht</button></div>
 </header>
 <form id="add" autocomplete="off"><input id="new" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" aria-label="Artikel hinzufügen" autocapitalize="sentences" enterkeyhint="done" maxlength="300" disabled><button id="mic" type="button" aria-label="Einsprechen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="plus" class="main" aria-label="Hinzufügen">+</button><ul id="sug" role="listbox" aria-label="Vorschläge" hidden></ul></form>
 <main><p id="note" hidden></p><div id="chips" aria-label="Schnell hinzufügen"></div><div id="list"></div></main>
 <div id="toast" role="status" hidden><span></span><button type="button">Rückgängig</button></div>
+<dialog id="dm" aria-labelledby="dmh"><h2 id="dmh"></h2><div id="menu"><button type="button" id="medit">Name und Art bearbeiten</button><button type="button" id="mleft">Nach links schieben</button><button type="button" id="mright">Nach rechts schieben</button><button type="button" id="mempty">Alle Artikel entfernen</button><button type="button" id="ldel" class="del">Liste löschen</button></div><div class="acts"><button type="button" id="mclose">Schließen</button></div></dialog>
 <dialog id="dl" aria-labelledby="dlh"><form id="lform" autocomplete="off"><h2 id="dlh"></h2><label for="lname">Name</label><input type="text" id="lname" maxlength="40" placeholder="z. B. Möbelhaus">
 <fieldset><legend>Art der Liste (bestimmt Vorschläge und Farbe)</legend><div id="kinds"></div></fieldset>
-<div class="acts"><button class="main" type="submit">Speichern</button><button type="button" id="lcancel">Abbrechen</button><button type="button" id="ldel" class="del">Liste löschen</button></div></form></dialog>
+<div class="acts"><button class="main" type="submit">Speichern</button><button type="button" id="lcancel">Abbrechen</button></div></form></dialog>
 <dialog id="di" aria-labelledby="dih"><form id="iform" autocomplete="off"><h2 id="dih">Artikel bearbeiten</h2><label for="iname">Artikel</label><input type="text" id="iname" maxlength="120">
 <fieldset><legend>Menge</legend><div id="step"><button type="button" id="iminus" aria-label="Weniger">−</button><input type="text" id="inum" inputmode="decimal" maxlength="7" placeholder="–" aria-label="Anzahl"><button type="button" id="iplus" aria-label="Mehr">+</button></div><div id="iunits" class="pick" role="group" aria-label="Einheit"></div></fieldset>
 <label for="inote">Marke oder Notiz</label><input type="text" id="inote" maxlength="80" placeholder="z. B. eine bestimmte Marke"><div id="inotes" class="pick" role="group" aria-label="Zuletzt benutzt"></div>
@@ -392,7 +394,9 @@ const $=id=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign
 const inp=$('new'),sug=$('sug'),toast=$('toast');
 const COLS=['items','known','lists','dishes'],S={items:new Map(),known:new Map(),lists:new Map(),dishes:new Map()},out=new Map(),sending=new Set(),CLOUD=!!window.claude?.use;
 // Die erste Liste heißt intern "main": Einträge aus der Zeit vor mehreren Listen haben kein Feld "list" und gehören dorthin.
-const DEF=[['main',{name:'Supermarkt',kind:'markt',at:1}],['bau',{name:'Baumarkt',kind:'bau',at:2}]];
+const DEF=[['main',{name:'Supermarkt',kind:'markt',at:1}]];
+// Frühere Fassungen hatten zusätzlich den Baumarkt vorgegeben; wer die App schon benutzt, behält ihn
+const OLD=[...DEF,['bau',{name:'Baumarkt',kind:'bau',at:2}]];
 const lists=()=>(S.lists.size?[...S.lists]:DEF).sort((a,b)=>a[1].at-b[1].at);
 const inList=(v,id)=>(v.list||'main')===id;
 let db=null,ready=false,sel=-1,opts=[],timer,cur='main';
@@ -400,7 +404,7 @@ const here=()=>(lists().find(l=>l[0]===cur)||lists()[0]);
 const kind=()=>KIND[here()[1].kind]||KIND.frei;
 
 const KEY='einkaufsliste';
-const local=()=>{try{localStorage.setItem(KEY,JSON.stringify({items:[...S.items],known:[...S.known],lists:[...S.lists],dishes:[...S.dishes],out:[...out]}));return true}catch{return false}};
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:2,items:[...S.items],known:[...S.known],lists:[...S.lists],dishes:[...S.dishes],out:[...out]}));return true}catch{return false}};
 // v = Dokumentinhalt, null = löschen. Alles landet zuerst auf dem Gerät; "out" merkt sich, was noch online übertragen werden muss.
 function write(col,id,v){
   v?S[col].set(id,v):S[col].delete(id);
@@ -510,7 +514,7 @@ function render(){
   if(!ready)return;
   const focus=document.activeElement?.id,[id,L]=here(),K=kind();cur=id;
   const all=[...S.items].filter(([,i])=>inList(i,cur)),open=all.filter(([,i])=>!i.done).sort((a,b)=>a[1].at-b[1].at),done=all.filter(([,i])=>i.done).sort((a,b)=>b[1].at-a[1].at);
-  $('tabs').replaceChildren(...lists().map(([lid,l])=>{const n=[...S.items.values()].filter(i=>inList(i,lid)&&!i.done).length,b=el('button',{type:'button',id:'t'+lid,onclick:()=>go(lid)},l.name);if(n){const s=el('small',{textContent:n});s.setAttribute('aria-label',n+' offen');b.append(s)}b.setAttribute('aria-current',String(lid===cur));return b}),el('button',{type:'button',id:'tnew',textContent:'+ Neue Liste',onclick:()=>listDialog(null)}));
+  $('tabs').replaceChildren(...lists().map(([lid,l])=>{const n=[...S.items.values()].filter(i=>inList(i,lid)&&!i.done).length,b=el('button',{type:'button',id:'t'+lid,onclick:()=>{if(!held)lid===cur?listMenu(lid):go(lid)}},l.name);if(n){const s=el('small',{textContent:n});s.setAttribute('aria-label',n+' offen');b.append(s)}b.setAttribute('aria-current',String(lid===cur));return b}),el('button',{type:'button',id:'tnew',textContent:'+ Neue Liste',onclick:()=>listDialog(null)}));
   $('title').textContent=L.name;
   if(shown!==cur+L.kind){shown=cur+L.kind;document.documentElement.style.setProperty('--c',K.color);document.querySelector('meta[name=theme-color]').content=K.color;$('pic').innerHTML=PIC[L.kind]||PIC.frei;inp.placeholder=`z. B. ${K.eg}`;const t=$('t'+cur),n=$('tabs');n.scrollLeft=t.offsetLeft-n.offsetLeft-16}
   $('count').textContent=open.length?`Noch ${open.length} offen`:all.length?'Alles erledigt':'Noch nichts notiert';
@@ -530,16 +534,34 @@ function go(id){cur=id;inp.value='';close();try{localStorage.setItem(KEY+'-aktiv
 let lid=null;
 const keep=()=>{if(!S.lists.size)DEF.forEach(([id,l])=>write('lists',id,l))};
 $('kinds').append(...Object.entries(KIND).map(([k,v])=>{const l=el('label',{},el('input',{type:'radio',name:'kind',value:k,id:'k'+k}),v.label);l.style.setProperty('--k',v.color);return l}));
-function listDialog(id){lid=id;const l=id?here()[1]:{name:'',kind:'frei'};$('dlh').textContent=id?'Liste bearbeiten':'Neue Liste';$('lname').value=l.name;$('k'+(KIND[l.kind]?l.kind:'frei')).checked=true;$('ldel').hidden=!id||lists().length<2;$('dl').showModal();$('lname').focus()}
-$('rename').onclick=()=>ready&&listDialog(cur);
+function listDialog(id){lid=id;const l=id?lists().find(l=>l[0]===id)[1]:{name:'',kind:'frei'};$('dlh').textContent=id?'Liste bearbeiten':'Neue Liste';$('lname').value=l.name;$('k'+(KIND[l.kind]?l.kind:'frei')).checked=true;$('dl').showModal();$('lname').focus()}
+// Menü einer Liste: lange auf den Reiter (oder den Titel) drücken oder den schon offenen Reiter antippen
+let held=false,mid=null;
+function listMenu(id){
+  if(!ready)return;mid=id;const all=lists(),i=all.findIndex(l=>l[0]===id);if(i<0)return;
+  $('dmh').textContent=`Liste „${all[i][1].name}“`;$('mleft').hidden=$('mright').hidden=$('ldel').hidden=all.length<2;$('mleft').disabled=!i;$('mright').disabled=i===all.length-1;
+  $('mempty').disabled=![...S.items.values()].some(v=>inList(v,id));if(!$('dm').open)$('dm').showModal()}
+function longPress(box,idOf){
+  let t=0,x=0,y=0;const stop=()=>clearTimeout(t),fire=e=>{const id=idOf(e);if(!id)return;stop();held=true;if(!document.querySelector('dialog[open]'))listMenu(id)};
+  box.addEventListener('pointerdown',e=>{held=false;stop();if(e.button)return;x=e.clientX;y=e.clientY;t=setTimeout(()=>fire(e),500)});
+  box.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>10)stop()});
+  for(const n of['pointerup','pointercancel','pointerleave'])box.addEventListener(n,stop);
+  box.addEventListener('contextmenu',e=>{if(!idOf(e))return;e.preventDefault();fire(e);if(e.pointerType!=='touch')held=false})}
+longPress($('tabs'),e=>{const b=e.target.closest?.('button');return b&&b.id!=='tnew'?b.id.slice(1):null});
+longPress(document.querySelector('.top'),e=>e.target.closest?.('button')?null:cur);
+$('mclose').onclick=()=>$('dm').close();
+$('medit').onclick=()=>{$('dm').close();listDialog(mid)};
+const shift=d=>{keep();const all=lists(),i=all.findIndex(l=>l[0]===mid),j=i+d;if(!all[j])return;[all[i],all[j]]=[all[j],all[i]];all.forEach(([id,l],n)=>{if(l.at!==n+1)write('lists',id,{...l,at:n+1})});render();$('t'+mid)?.scrollIntoView({block:'nearest',inline:'nearest'});listMenu(mid)};
+$('mleft').onclick=()=>shift(-1);$('mright').onclick=()=>shift(1);
+$('mempty').onclick=()=>{const old=[...S.items].filter(([,v])=>inList(v,mid));old.forEach(([k])=>write('items',k,null));$('dm').close();render();say(old.length===1?'1 Artikel entfernt':`${old.length} Artikel entfernt`,()=>old.forEach(([k,v])=>write('items',k,v)))};
 $('lcancel').onclick=()=>$('dl').close();
 // Passt der getippte Name zu einer Art, wird sie gleich vorgewählt
 $('lname').oninput=()=>{const q=norm($('lname').value),k=Object.keys(KIND).find(k=>q&&norm(KIND[k].label)===q);if(k)$('k'+k).checked=true};
 $('lform').onsubmit=e=>{e.preventDefault();const k=$('lform').elements.kind.value,name=$('lname').value.trim()||KIND[k].label;keep();
   if(lid)write('lists',lid,{...S.lists.get(lid),name,kind:k});else{lid='l'+crypto.randomUUID().slice(0,8);write('lists',lid,{name,kind:k,at:stamp()})}
   $('dl').close();go(lid)};
-$('ldel').onclick=()=>{keep();const id=lid,old=[['lists',id,S.lists.get(id)],...['items','known'].flatMap(c=>[...S[c]].filter(([,v])=>inList(v,id)).map(([k,v])=>[c,k,v]))];
-  old.forEach(([c,k])=>write(c,k,null));$('dl').close();go(lists()[0][0]);say(`Liste „${old[0][2].name}“ gelöscht`,()=>{old.forEach(a=>write(...a));go(id)})};
+$('ldel').onclick=()=>{keep();const id=mid,old=[['lists',id,S.lists.get(id)],...['items','known'].flatMap(c=>[...S[c]].filter(([,v])=>inList(v,id)).map(([k,v])=>[c,k,v]))];
+  old.forEach(([c,k])=>write(c,k,null));$('dm').close();go(id===cur?lists()[0][0]:cur);say(`Liste „${old[0][2].name}“ gelöscht`,()=>{old.forEach(a=>write(...a));go(id)})};
 
 // Gesprochenes in einzelne Artikel zerlegen. Die Erkennung liefert meist keine Kommas, schreibt Hauptwörter aber groß.
 const WORDS={ein:1,eine:1,einen:1,einem:1,eins:1,zwei:2,zwo:2,drei:3,vier:4,'fünf':5,sechs:6,sieben:7,acht:8,neun:9,zehn:10,elf:11,'zwölf':12,zwanzig:20,halbes:'0,5',halber:'0,5',halben:'0,5',halbe:'0,5',anderthalb:'1,5',hundert:100};
@@ -814,7 +836,7 @@ function shortcut(href){
   if(talkNow)$('mic').click();
 }
 function note(t){$('note').textContent=t;$('note').hidden=!t}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return false;S.items=new Map(d.items);S.known=new Map(d.known);S.lists=new Map(d.lists||[]);S.dishes=new Map(d.dishes||[]);cur=localStorage.getItem(KEY+'-aktiv')||'main';for(const[k,v]of d.out||[])out.set(k,v);return true}catch{return false}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return false;S.items=new Map(d.items);S.known=new Map(d.known);S.lists=new Map(d.lists?.length||d.v?d.lists:OLD);S.dishes=new Map(d.dishes||[]);cur=localStorage.getItem(KEY+'-aktiv')||'main';for(const[k,v]of d.out||[])out.set(k,v);return true}catch{return false}}
 async function boot(){
   const had=load();
   if(!CLOUD){start();pwa();return}
