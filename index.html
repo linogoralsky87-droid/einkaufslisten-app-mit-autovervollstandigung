@@ -26,6 +26,7 @@ nav small{font-size:14px;font-weight:500;margin-left:6px;opacity:.8}
 .top>div:nth-child(2){flex:1}
 h1{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tabs button,.top{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#tabs .lift{position:relative;z-index:2;box-shadow:0 0 0 3px #17171a;cursor:grabbing}#tabs .lift:not([aria-current=true]){background:#fff;color:#17171a}#tabs .lift[aria-current=true]{box-shadow:0 0 0 3px #fff}
 #menu{display:grid;margin-top:4px}#menu button{display:flex;align-items:center;min-height:54px;padding:0 4px;border-radius:0;border-top:1px solid var(--line);font-size:17px;font-weight:500;text-align:start}#menu button:first-child{border:0}#menu .del{font-weight:600}
 #dish{flex:none;display:flex;align-items:center;gap:6px;padding:0 13px 0 9px;background:#17171a;color:#fff;font-weight:600;font-size:15px}#dish .pic{width:24px;height:24px}
 #count{white-space:nowrap;margin:0;font-size:14px;line-height:1.25;font-weight:500}
@@ -119,7 +120,7 @@ dialog h3{font-size:15px;margin:14px 0 4px;color:var(--mute);font-weight:600}
 <form id="add" autocomplete="off"><input id="new" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" aria-label="Artikel hinzufügen" autocapitalize="sentences" enterkeyhint="done" maxlength="300" disabled><button id="mic" type="button" aria-label="Einsprechen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="plus" class="main" aria-label="Hinzufügen">+</button><ul id="sug" role="listbox" aria-label="Vorschläge" hidden></ul></form>
 <main><p id="note" hidden></p><div id="chips" aria-label="Schnell hinzufügen"></div><div id="list"></div></main>
 <div id="toast" role="status" hidden><span></span><button type="button">Rückgängig</button></div>
-<dialog id="dm" aria-labelledby="dmh"><h2 id="dmh"></h2><div id="menu"><button type="button" id="medit">Name und Art bearbeiten</button><button type="button" id="mleft">Nach links schieben</button><button type="button" id="mright">Nach rechts schieben</button><button type="button" id="mempty">Alle Artikel entfernen</button><button type="button" id="ldel" class="del">Liste löschen</button></div><div class="acts"><button type="button" id="mclose">Schließen</button></div></dialog>
+<dialog id="dm" aria-labelledby="dmh"><h2 id="dmh"></h2><div id="menu"><button type="button" id="medit">Name und Art bearbeiten</button><button type="button" id="mempty">Alle Artikel entfernen</button><button type="button" id="ldel" class="del">Liste löschen</button></div><div class="acts"><button type="button" id="mclose">Schließen</button></div></dialog>
 <dialog id="dl" aria-labelledby="dlh"><form id="lform" autocomplete="off"><h2 id="dlh"></h2><label for="lname">Name</label><input type="text" id="lname" maxlength="40" placeholder="z. B. Möbelhaus">
 <fieldset><legend>Art der Liste (bestimmt Vorschläge und Farbe)</legend><div id="kinds"></div></fieldset>
 <div class="acts"><button class="main" type="submit">Speichern</button><button type="button" id="lcancel">Abbrechen</button></div></form></dialog>
@@ -535,11 +536,12 @@ let lid=null;
 const keep=()=>{if(!S.lists.size)DEF.forEach(([id,l])=>write('lists',id,l))};
 $('kinds').append(...Object.entries(KIND).map(([k,v])=>{const l=el('label',{},el('input',{type:'radio',name:'kind',value:k,id:'k'+k}),v.label);l.style.setProperty('--k',v.color);return l}));
 function listDialog(id){lid=id;const l=id?lists().find(l=>l[0]===id)[1]:{name:'',kind:'frei'};$('dlh').textContent=id?'Liste bearbeiten':'Neue Liste';$('lname').value=l.name;$('k'+(KIND[l.kind]?l.kind:'frei')).checked=true;$('dl').showModal();$('lname').focus()}
-// Menü einer Liste: lange auf den Reiter (oder den Titel) drücken oder den schon offenen Reiter antippen
+// Menü einer Liste: lange auf den Reiter (oder den Titel) drücken oder den schon offenen Reiter antippen.
+// Bleibt der Finger nach dem langen Drücken unten und bewegt sich, wird der Reiter stattdessen verschoben.
 let held=false,mid=null;
 function listMenu(id){
   if(!ready)return;mid=id;const all=lists(),i=all.findIndex(l=>l[0]===id);if(i<0)return;
-  $('dmh').textContent=`Liste „${all[i][1].name}“`;$('mleft').hidden=$('mright').hidden=$('ldel').hidden=all.length<2;$('mleft').disabled=!i;$('mright').disabled=i===all.length-1;
+  $('dmh').textContent=`Liste „${all[i][1].name}“`;$('ldel').hidden=all.length<2;
   $('mempty').disabled=![...S.items.values()].some(v=>inList(v,id));if(!$('dm').open)$('dm').showModal()}
 function longPress(box,idOf){
   let t=0,x=0,y=0;const stop=()=>clearTimeout(t),fire=e=>{const id=idOf(e);if(!id)return;stop();held=true;if(!document.querySelector('dialog[open]'))listMenu(id)};
@@ -547,12 +549,33 @@ function longPress(box,idOf){
   box.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>10)stop()});
   for(const n of['pointerup','pointercancel','pointerleave'])box.addEventListener(n,stop);
   box.addEventListener('contextmenu',e=>{if(!idOf(e))return;e.preventDefault();fire(e);if(e.pointerType!=='touch')held=false})}
-longPress($('tabs'),e=>{const b=e.target.closest?.('button');return b&&b.id!=='tnew'?b.id.slice(1):null});
+{
+  const box=$('tabs');let t=0,x0=0,y0=0,x=0,tab=null,lifted=false,moved=false,grab=0,raf=0;
+  const tabOf=e=>{const b=e.target.closest?.('button');return b&&b.id!=='tnew'?b:null};
+  const lift=()=>{clearTimeout(t);if(lifted||!ready||!tab||document.querySelector('dialog[open]'))return;lifted=held=true;moved=false;grab=x0-tab.getBoundingClientRect().left;tab.classList.add('lift');navigator.vibrate?.(15)};
+  // Die Nachbarn wechseln die Seite, der gezogene Reiter selbst bleibt im Dokument (sonst bricht die Berührung ab)
+  const place=()=>{
+    const w=tab.offsetWidth;tab.style.transform='';
+    for(;;){const want=x-grab,l=tab.previousElementSibling,n=tab.nextElementSibling;
+      if(l){const b=l.getBoundingClientRect();if(want<b.left+b.width/2){tab.after(l);continue}}
+      if(n&&n.id!=='tnew'){const b=n.getBoundingClientRect();if(want+w>b.left+b.width/2&&want>tab.getBoundingClientRect().left){tab.before(n);continue}}
+      break}
+    tab.style.transform=`translateX(${x-grab-tab.getBoundingClientRect().left}px)`};
+  // Am Rand weiterblättern, solange der Finger dort liegt
+  const edge=()=>{raf=0;if(!lifted||!moved)return;const b=box.getBoundingClientRect(),d=x<b.left+44?-6:x>b.right-44?6:0;if(d){const was=box.scrollLeft;box.scrollLeft+=d;if(box.scrollLeft!==was){place();raf=requestAnimationFrame(edge)}}};
+  const end=ok=>{clearTimeout(t);cancelAnimationFrame(raf);raf=0;const b=tab;tab=null;if(!lifted)return;lifted=false;b.classList.remove('lift');b.style.transform='';const id=b.id.slice(1);
+    if(!moved)return ok&&listMenu(id);
+    if(ok){keep();const all=new Map(lists());[...box.children].filter(c=>c.id!=='tnew').forEach((c,n)=>{const k=c.id.slice(1),l=all.get(k);if(l&&l.at!==n+1)write('lists',k,{...l,at:n+1})})}
+    const at=box.scrollLeft;render();box.scrollLeft=at};
+  box.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;held=false;clearTimeout(t);tab=e.button?null:tabOf(e);if(!tab)return;x=x0=e.clientX;y0=e.clientY;t=setTimeout(lift,450)});
+  addEventListener('pointermove',e=>{if(!tab||!e.isPrimary)return;x=e.clientX;const far=Math.hypot(x-x0,e.clientY-y0);if(!lifted){if(far>10){clearTimeout(t);tab=null}return}if(!moved&&Math.abs(x-x0)<12)return;moved=true;place();if(!raf)raf=requestAnimationFrame(edge)});
+  addEventListener('pointerup',e=>{if(tab&&e.isPrimary)end(true)});addEventListener('pointercancel',e=>{if(tab&&e.isPrimary)end(false)});
+  box.addEventListener('touchmove',e=>{if(lifted&&e.cancelable)e.preventDefault()},{passive:false});
+  box.addEventListener('contextmenu',e=>{const b=tabOf(e);if(!b)return;e.preventDefault();if(e.pointerType==='touch')return lift();held=false;listMenu(b.id.slice(1))});
+}
 longPress(document.querySelector('.top'),e=>e.target.closest?.('button')?null:cur);
 $('mclose').onclick=()=>$('dm').close();
 $('medit').onclick=()=>{$('dm').close();listDialog(mid)};
-const shift=d=>{keep();const all=lists(),i=all.findIndex(l=>l[0]===mid),j=i+d;if(!all[j])return;[all[i],all[j]]=[all[j],all[i]];all.forEach(([id,l],n)=>{if(l.at!==n+1)write('lists',id,{...l,at:n+1})});render();$('t'+mid)?.scrollIntoView({block:'nearest',inline:'nearest'});listMenu(mid)};
-$('mleft').onclick=()=>shift(-1);$('mright').onclick=()=>shift(1);
 $('mempty').onclick=()=>{const old=[...S.items].filter(([,v])=>inList(v,mid));old.forEach(([k])=>write('items',k,null));$('dm').close();render();say(old.length===1?'1 Artikel entfernt':`${old.length} Artikel entfernt`,()=>old.forEach(([k,v])=>write('items',k,v)))};
 $('lcancel').onclick=()=>$('dl').close();
 // Passt der getippte Name zu einer Art, wird sie gleich vorgewählt
