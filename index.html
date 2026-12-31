@@ -27,14 +27,14 @@ nav small{font-size:14px;font-weight:500;margin-left:6px;opacity:.8}
 h1{font-size:clamp(32px,8.5vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
 #rename{display:inline-flex;align-items:center;gap:6px;padding:0;font-size:15px;font-weight:500}
 #count{margin:6px 0 0;font-weight:500}
-#pic{flex:none;width:clamp(100px,28vw,150px)}#pic svg{display:block;width:100%}
+#pic{flex:none;width:clamp(100px,28vw,150px)}#pic svg{display:block;width:100%;height:124px}
 #add{position:sticky;top:8px;z-index:4;display:flex;align-items:center;width:min(680px,100% - 32px);margin:-32px auto 0;padding:7px;background:var(--card);border-radius:22px;box-shadow:0 8px 28px #0000002b}
 #add input{flex:1;border:0;background:none;padding:10px 12px;font-size:18px;outline:0;min-height:50px}
 #add:focus-within{outline:3px solid var(--c)}
 input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .main{background:light-dark(#17171a,#f5f5f3);color:light-dark(#fff,#17171a);font-weight:600}
 #plus{width:50px;height:50px;padding:0;border-radius:16px;font-size:28px;line-height:1}
-#sug{position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;padding:8px;list-style:none;background:var(--card);border-radius:22px;box-shadow:0 14px 40px #0005}
+#sug{max-height:50vh;overflow:auto;position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;padding:8px;list-style:none;background:var(--card);border-radius:22px;box-shadow:0 14px 40px #0005}
 #sug li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:6px 14px;border-radius:14px;cursor:pointer}
 #sug li[aria-selected=true],#sug li:hover{background:var(--line)}
 #sug small{color:var(--mute);font-size:14px;text-align:right}
@@ -42,19 +42,25 @@ main{padding-top:16px;padding-bottom:120px}
 #chips{display:flex;flex-wrap:wrap;gap:8px}
 #chips button{background:var(--card);border-radius:22px;font-size:15px;font-weight:500;padding:0 14px}
 h2{font-size:15px;font-weight:600;color:var(--mute);margin:22px 0 8px 6px}
-main ul{list-style:none;margin:0;padding:0 8px 0 16px;background:var(--card);border-radius:20px}
+main ul{list-style:none;margin:0;padding:0 6px 0 4px;background:var(--card);border-radius:20px}
 main li{display:flex;align-items:center}
 main li+li{border-top:1px solid var(--line)}
-label.row{flex:1;display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 0;cursor:pointer;font-size:18px}
+.tick{display:grid;place-items:center;width:52px;min-height:60px;flex:none;cursor:pointer}
+.open{flex:1;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 10px 8px 4px;font-size:18px;text-align:start;border-radius:12px}
+.open small{display:block;font-size:15px;color:var(--mute)}
 .name{flex:1;overflow-wrap:anywhere}
 .qty{font-weight:600;font-size:15px;background:var(--line);border-radius:10px;padding:3px 10px;white-space:nowrap}
-.row input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--mute);border-radius:50%;display:grid;place-items:center;cursor:pointer}
-.row input:checked{background:var(--c);border-color:var(--c)}
-.row input:checked::after{content:"";width:7px;height:13px;border:solid #17171a;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.tick input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--mute);border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.tick input:checked{background:var(--c);border-color:var(--c)}
+.tick input:checked::after{content:"";width:7px;height:13px;border:solid #17171a;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 .done .name{text-decoration:line-through;color:var(--mute)}
-.icon{width:44px;padding:0;color:var(--mute);display:grid;place-items:center}
-.edit{flex:1;display:flex;flex-wrap:wrap;gap:8px;padding:10px 8px 10px 0}
-.edit input,dialog input[type=text],textarea{flex:1 1 180px;width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-size:17px}
+dialog input[type=text]{width:100%;min-height:50px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-size:17px}
+textarea{width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-size:17px}
+#step{display:flex;gap:8px;margin-bottom:10px}#step input{text-align:center;font-size:22px;font-weight:600}
+#step button{flex:none;width:58px;padding:0;font-size:26px;background:var(--line)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{background:var(--line);border-radius:22px;font-size:16px;font-weight:500}
+.pick button[aria-pressed=true]{background:var(--c);color:#17171a;font-weight:600}
+#inote{margin-bottom:10px}
 .del,#clear{color:var(--red);font-weight:600}
 .bar{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
 .bar h2{margin:0 0 0 6px}
@@ -76,7 +82,7 @@ fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:600;font-size:15px;
 #kinds input{position:absolute;opacity:0}
 #kinds label:has(:checked){box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}
 #kinds label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:8px}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.acts .main{flex:1;min-height:52px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.acts .main{flex:1 0 100%;min-height:52px}
 #wave{display:flex;align-items:center;justify-content:center;gap:7px;height:96px;margin-bottom:16px;border-radius:20px;background:var(--c)}
 #wave i{width:8px;height:14px;border-radius:4px;background:#17171a}
 #wave.on i{animation:w .9s ease-in-out infinite alternate}#wave i:nth-child(2n){animation-delay:-.4s!important}#wave i:nth-child(3n){animation-delay:-.7s!important}
@@ -96,29 +102,44 @@ fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:600;font-size:15px;
 <dialog id="dl" aria-labelledby="dlh"><form id="lform" autocomplete="off"><h2 id="dlh"></h2><label for="lname">Name</label><input type="text" id="lname" maxlength="40" placeholder="z. B. Möbelhaus">
 <fieldset><legend>Art der Liste (bestimmt Vorschläge und Farbe)</legend><div id="kinds"></div></fieldset>
 <div class="acts"><button class="main" type="submit">Speichern</button><button type="button" id="lcancel">Abbrechen</button><button type="button" id="ldel" class="del">Liste löschen</button></div></form></dialog>
+<dialog id="di" aria-labelledby="dih"><form id="iform" autocomplete="off"><h2 id="dih">Artikel bearbeiten</h2><label for="iname">Artikel</label><input type="text" id="iname" maxlength="120">
+<fieldset><legend>Menge</legend><div id="step"><button type="button" id="iminus" aria-label="Weniger">−</button><input type="text" id="inum" inputmode="decimal" maxlength="7" placeholder="–" aria-label="Anzahl"><button type="button" id="iplus" aria-label="Mehr">+</button></div><div id="iunits" class="pick" role="group" aria-label="Einheit"></div></fieldset>
+<label for="inote">Marke oder Notiz</label><input type="text" id="inote" maxlength="80" placeholder="z. B. eine bestimmte Marke"><div id="inotes" class="pick" role="group" aria-label="Zuletzt benutzt"></div>
+<div class="acts"><button class="main" type="submit">Speichern</button><button type="button" id="icancel">Abbrechen</button><button type="button" id="idel" class="del">Löschen</button></div></form></dialog>
 <dialog id="dv" aria-labelledby="dvh"><h2 id="dvh">Einsprechen</h2><div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <p id="vmsg" role="status"></p><p id="heard"></p><textarea id="vtext" rows="3" aria-label="Artikel diktieren" placeholder="z. B. Milch, zwei Packungen Nudeln, Eier" hidden></textarea>
 <div id="got" aria-label="Hinzugefügt"></div><div class="acts"><button type="button" id="vagain">Weiter sprechen</button><button class="main" type="button" id="vdone">Fertig</button></div></dialog>
 <script>
 {
 const PIC={
-markt:`<svg viewBox="0 0 150 112"><path d="M92 58 106 12q4-9 12-5t3 13L108 60z" fill="#e8a54b"/><path d="m100 38 13 5m-10-16 13 5" stroke="#a9651d" stroke-width="3" stroke-linecap="round"/><path d="M27 18h22v11l6 9v26H21V38l6-9z" fill="#fff"/><path d="M43 18h6v11l6 9v26H43z" fill="#d9e3ea"/><path d="M27 12h22v8H27z" fill="#2167b3"/><path d="M21 43h34v13H21z" fill="#2167b3"/><circle cx="76" cy="47" r="19" fill="#d3222a"/><path d="M84 30a19 19 0 0 1-10 36 24 24 0 0 0 10-36" fill="#a3141d"/><path d="M76 31q0-9 7-12" stroke="#1d1b16" stroke-width="3" fill="none"/><path d="M78 26q-12-1-13-10 12 0 13 10" fill="#3f8f3a"/><path d="M12 60h126l-13 46q-2 6-8 6H33q-6 0-8-6z" fill="#1d1b16"/><path d="M36 72l4 30m18-30 2 30m15-30v30m17-30-2 30m24-30-4 30" stroke="#ffd21f" stroke-width="5" stroke-linecap="round"/><rect x="5" y="55" width="140" height="11" rx="5.5" fill="#d3222a"/></svg>`,
+markt:`<svg viewBox="88 74 336 354"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d3efff"/><stop offset="1" stop-color="#83cdfa"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf5fc"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7d6b"/><stop offset="1" stop-color="#e63f4b"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f6c27a"/><stop offset="1" stop-color="#e09a4a"/></linearGradient></defs>
+<g transform="rotate(16 330 180)"><rect x="296" y="84" width="66" height="200" rx="33" fill="url(#g)"/><path d="M311 126l36-16M311 164l36-16M311 202l36-16" stroke="#fff3dc" stroke-width="10" stroke-linecap="round"/></g>
+<path d="M196 240C140 214 128 150 158 104c42 24 60 80 38 136z" fill="#3dae6b"/><path d="M190 240c-14-60 8-112 56-132 24 52 2 110-56 132z" fill="#5cca85"/><path d="M192 236c2-40 16-76 42-104M190 236c-4-40-14-72-28-100" stroke="#2b8c52" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M258 170c-14-10-54-6-54 38 0 40 30 64 54 58 24 6 54-18 54-58 0-44-40-48-54-38z" fill="url(#r)"/><path d="M258 172c0-16 6-26 16-32" stroke="#7a4a2b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M224 190c-6 6-8 14-7 22" stroke="#fff" stroke-opacity=".65" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M136 228h240l16 170q2 26-24 26H144q-26 0-24-26z" fill="url(#b)"/><path d="M344 228h32l16 170q2 26-24 26h-20z" fill="#cfe3f3"/><path d="M136 228h240l2 22H134z" fill="#d9e9f6"/>
+<path d="M194 334l42 42 78-86" fill="none" stroke="#1689e0" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 bau:`<svg viewBox="0 0 150 112"><path d="M66 40h16l5 66q0 5-6 5H67q-6 0-6-5z" fill="#b5682a"/><path d="M75 40h7l5 66q0 5-6 5h-5z" fill="#8c4c1a"/><path d="M50 12h46q6 0 6 6v20q0 6-6 6H50z" fill="#3a3d45"/><path d="M50 12Q26 10 14 32q20-8 36 6z" fill="#565b66"/><path d="M96 12h10q6 0 6 6v20q0 6-6 6H96z" fill="#fff"/><path d="M50 34h52v4q0 6-6 6H50z" fill="#23252b"/><path d="M118 74h20v9h-6v25l-4 4-4-4V83h-6z" fill="#fff"/><path d="m124 90 8-4m-8 12 8-4m-8 12 8-4" stroke="#3a3d45" stroke-width="2.500"/></svg>`,
 drogerie:`<svg viewBox="0 0 150 112"><path d="M34 36h34q8 0 8 8v60q0 8-8 8H34q-8 0-8-8V44q0-8 8-8z" fill="#fff"/><path d="M62 36h6q8 0 8 8v60q0 8-8 8h-6z" fill="#dbe5f2"/><path d="M42 24h18v12H42zM47 10h8v14h-8zM30 6h25v8H36q-6 0-6-8z" fill="#17171a"/><path d="M26 58h50v28H26z" fill="#e8476a"/><path d="M90 50h40l-5 56q0 6-6 6h-18q-6 0-6-6z" fill="#1f5fc4"/><path d="M116 50h14l-5 56q0 6-6 6h-5z" fill="#174a9b"/><path d="M99 50 92 16l6-1 8 35zM112 50l6-38 6 1-5 37z" fill="#fff"/><path d="m90 6 9-2 2 14-8 2zM117 2l9 2-2 13-9-1z" fill="#e8476a"/></svg>`,
 garten:`<svg viewBox="0 0 150 112"><path d="M74 72V30" stroke="#17512c" stroke-width="5"/><path d="M74 54Q40 54 32 22q36-2 42 32z" fill="#1f7a40"/><path d="M75 44q2-34 42-38 0 36-42 38z" fill="#17512c"/><path d="M44 66h62v12H44z" fill="#e2683c"/><path d="M49 78h52l-7 30q-1 4-6 4H62q-5 0-6-4z" fill="#c9502a"/><path d="M86 78h15l-7 30q-1 4-6 4h-8z" fill="#a83d1c"/></svg>`,
 frei:`<svg viewBox="0 0 150 112"><path d="M36 10h70q8 0 8 8v86q0 8-8 8H36q-8 0-8-8V18q0-8 8-8z" fill="#fff"/><path d="M52 3h38q5 0 5 5v12H47V8q0-5 5-5z" fill="#17171a"/><path d="m40 40 5 5 9-10M40 62l5 5 9-10" fill="none" stroke="#6a3fd1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 41h36M64 63h30M64 86h36M42 86h8" stroke="#c5c5cf" stroke-width="6" stroke-linecap="round"/><path d="m104 84 26-32 10 8-26 32-13 5z" fill="#e8476a"/></svg>`};
 const KIND={
-markt:{label:'Supermarkt',color:'#ffd84d',eg:'2 l Milch',top:'Milch,Brot,Eier,Butter,Bananen,Tomaten,Käse,Nudeln',cat:{'Obst & Gemüse':'Äpfel,Ananas,Auberginen,Avocado,Bananen,Basilikum,Beeren,Birnen,Blumenkohl,Brokkoli,Champignons,Chilischoten,Eisbergsalat,Erdbeeren,Feldsalat,Frühlingszwiebeln,Gurke,Heidelbeeren,Himbeeren,Ingwer,Karotten,Kartoffeln,Kiwis,Knoblauch,Kohlrabi,Kürbis,Lauch,Limetten,Mandarinen,Mango,Melone,Möhren,Orangen,Paprika,Petersilie,Pfirsiche,Pflaumen,Radieschen,Rosenkohl,Rote Bete,Rotkohl,Rucola,Salat,Schnittlauch,Sellerie,Spargel,Spinat,Süßkartoffeln,Tomaten,Kirschtomaten,Trauben,Weißkohl,Zitronen,Zucchini,Zwiebeln',
-'Brot & Backwaren':'Baguette,Brot,Brötchen,Brezeln,Croissants,Knäckebrot,Kuchen,Toast,Toastbrot,Vollkornbrot,Wraps',
-'Kühlregal':'Butter,Margarine,Buttermilch,Crème fraîche,Eier,Feta,Fleischsalat,Frischkäse,Hafermilch,Hefe,Joghurt,Käse,Camembert,Gouda,Mozzarella,Parmesan,Reibekäse,Mascarpone,Milch,Pizzateig,Blätterteig,Pudding,Quark,Sahne,Schmand,Skyr,Tofu,Hummus',
-'Fleisch & Fisch':'Aufschnitt,Bratwurst,Garnelen,Hackfleisch,Hähnchenbrust,Lachs,Leberwurst,Putenbrust,Rindfleisch,Salami,Schinken,Schnitzel,Speck,Steak,Wiener Würstchen',
-'Vorräte':'Apfelmus,Backpulver,Bohnen,Cornflakes,Couscous,Dosentomaten,Tomatenmark,Passierte Tomaten,Erdnussbutter,Essig,Gemüsebrühe,Gewürze,Haferflocken,Honig,Kaffee,Kakao,Ketchup,Kichererbsen,Kidneybohnen,Kokosmilch,Linsen,Mais,Marmelade,Mayonnaise,Mehl,Müsli,Nudeln,Spaghetti,Lasagneplatten,Nutella,Oliven,Olivenöl,Sonnenblumenöl,Paniermehl,Pesto,Pfeffer,Reis,Salz,Senf,Sojasauce,Tee,Thunfisch,Vanillezucker,Zucker,Puderzucker',
-'Tiefkühl':'Eis,Eiswürfel,Fischstäbchen,Pommes,TK-Beeren,TK-Erbsen,TK-Gemüse,TK-Kräuter,TK-Pizza,TK-Spinat',
-'Süßes & Snacks':'Chips,Cracker,Erdnüsse,Gummibärchen,Kekse,Mandeln,Müsliriegel,Nüsse,Salzstangen,Schokolade,Walnüsse',
-'Getränke':'Apfelsaft,Bier,Cola,Eistee,Limonade,Mineralwasser,Orangensaft,Rotwein,Saft,Sekt,Wasser,Weißwein,Wein',
-'Drogerie':'Deo,Duschgel,Feuchttücher,Handcreme,Pflaster,Rasierklingen,Seife,Shampoo,Sonnencreme,Tampons,Taschentücher,Toilettenpapier,Wattestäbchen,Windeln,Zahnbürste,Zahnpasta',
-'Haushalt':'Alufolie,Backpapier,Batterien,Frischhaltefolie,Geschirrtabs,Glühbirnen,Kerzen,Küchenrolle,Müllbeutel,Putzmittel,Schwämme,Servietten,Spülmittel,Waschmittel,Weichspüler',
-'Tierbedarf':'Hundefutter,Katzenfutter,Katzenstreu'}},
+markt:{label:'Supermarkt',color:'#ffd84d',eg:'2 l Milch',tags:'Bio,Im Angebot',top:'Milch,Brot,Eier,Butter,Bananen,Tomaten,Käse,Nudeln',cat:{'Obst & Gemüse':'Äpfel,Ananas,Aprikosen,Artischocken,Auberginen,Avocado,Bananen,Bärlauch,Basilikum,Beeren,Birnen,Blumenkohl,Bohnensprossen,Brokkoli,Brombeeren,Brunnenkresse,Buschbohnen,Champignons,Chicorée,Chilischoten,Chinakohl,Clementinen,Cranberries,Datteln,Dill,Drachenfrucht,Eisbergsalat,Endiviensalat,Erdbeeren,Feigen,Feldsalat,Fenchel,Frühkartoffeln,Frühlingszwiebeln,Granatapfel,Grapefruit,Grünkohl,Gurke,Heidelbeeren,Himbeeren,Honigmelone,Ingwer,Johannisbeeren,Karotten,Kartoffeln,Kirschen,Kirschtomaten,Kiwis,Knoblauch,Knollensellerie,Kohlrabi,Kopfsalat,Koriander,Kräuterseitlinge,Kresse,Kürbis,Hokkaido-Kürbis,Butternut-Kürbis,Lauch,Limetten,Litschis,Lollo Rosso,Maiskolben,Mandarinen,Mango,Mangold,Maracuja,Melone,Minze,Möhren,Nektarinen,Orangen,Pak Choi,Papaya,Paprika,Rote Paprika,Spitzpaprika,Pastinaken,Petersilie,Pfifferlinge,Pfirsiche,Pflaumen,Physalis,Pilze,Radicchio,Radieschen,Rettich,Rhabarber,Romanasalat,Romanesco,Rosenkohl,Rosmarin,Rispentomaten,Rote Bete,Rote Zwiebeln,Rotkohl,Rucola,Salat,Salbei,Salatgurke,Schalotten,Schnittlauch,Schwarzwurzeln,Sellerie,Spargel,Spinat,Babyspinat,Spitzkohl,Stachelbeeren,Staudensellerie,Steckrübe,Suppengemüse,Süßkartoffeln,Thymian,Tomaten,Topinambur,Trauben,Wassermelone,Weintrauben,Weißkohl,Wirsing,Zitronen,Zitronengras,Zucchini,Zuckerschoten,Zwetschgen,Zwiebeln',
+'Brot & Backwaren':'Aufbackbrötchen,Bagels,Baguette,Kräuterbaguette,Berliner,Brot,Brötchen,Brezeln,Burgerbrötchen,Ciabatta,Croissants,Donuts,Eiweißbrot,Fladenbrot,Hefezopf,Hot-Dog-Brötchen,Knäckebrot,Körnerbrötchen,Kuchen,Laugenstangen,Milchbrötchen,Mischbrot,Muffins,Naan,Pita,Pumpernickel,Roggenbrot,Rosinenbrötchen,Sandwichtoast,Sauerteigbrot,Schwarzbrot,Toast,Toastbrot,Tortillas,Vollkornbrot,Vollkorntoast,Weißbrot,Wraps,Zwieback',
+'Fleisch & Geflügel':'Fleisch,Bacon,Bauchspeck,Beinscheibe,Bratenfleisch,Burgerpatties,Chicken Nuggets,Chicken Wings,Cordon bleu,Entenbrust,Entenkeule,Ente,Entrecôte,Filet,Filetsteak,Fleischspieße,Frikadellen,Gans,Gänsekeulen,Geflügelleber,Geschnetzeltes,Grillfleisch,Gulasch,Hackfleisch,Gemischtes Hackfleisch,Geflügelhackfleisch,Lammhackfleisch,Rinderhackfleisch,Schweinehackfleisch,Hähnchen,Hähnchenbrust,Hähnchenbrustfilet,Hähnchenflügel,Hähnchengeschnetzeltes,Hähnchenherzen,Hähnchenkeulen,Hähnchenschenkel,Hähnchenschnitzel,Hähnchen-Innenfilets,Hähnchenunterschenkel,Hirschgulasch,Hüftsteak,Kalbfleisch,Kalbsleber,Kalbsschnitzel,Kaninchen,Kasseler,Kassler Nacken,Kotelett,Schweinekotelett,Krustenbraten,Lammfleisch,Lammfilet,Lammkeule,Lammkoteletts,Lammlachse,Leber,Minutensteaks,Nackensteaks,Ossobuco,Pulled Pork,Putenbrust,Putengeschnetzeltes,Putenkeule,Putenoberkeule,Putenschnitzel,Putensteaks,Rehrücken,Rinderbraten,Rinderfilet,Rindergulasch,Rinderhüfte,Rinderleber,Rinderrouladen,Rindersteak,Rinderbrust,Rindfleisch,Roastbeef,Rouladen,Rumpsteak,Sauerbraten,Schaschlik,Schnitzel,Schweinebauch,Schweinebraten,Schweinefilet,Schweinefleisch,Schweinegeschnetzeltes,Schweinegulasch,Schweinehaxe,Schweinelende,Schweinenacken,Schweineschnitzel,Schweineschulter,Spanferkel,Spareribs,Steak,Suppenfleisch,Suppenhuhn,Suppenknochen,Tafelspitz,Tatar,T-Bone-Steak,Rib-Eye-Steak,Flanksteak,Wildfleisch,Wildschwein',
+'Wurst & Aufschnitt':'Aufschnitt,Bierschinken,Bierwurst,Blutwurst,Bockwurst,Bratwurst,Nürnberger Rostbratwürstchen,Thüringer Bratwurst,Bresaola,Cabanossi,Chorizo,Corned Beef,Currywurst,Debreziner,Fleischkäse,Fleischsalat,Fleischwurst,Frühstücksfleisch,Geflügelwurst,Gelbwurst,Grillwürstchen,Grützwurst,Hähnchenbrustaufschnitt,Jagdwurst,Käsekrainer,Knacker,Kochschinken,Krakauer,Lachsschinken,Landjäger,Leberkäse,Leberpastete,Leberwurst,Lyoner,Merguez,Mettenden,Mett,Mettwurst,Minisalami,Mortadella,Pancetta,Parmaschinken,Pastrami,Pfefferbeißer,Prosciutto,Putenbrustaufschnitt,Rohschinken,Rostbratwurst,Salami,Putensalami,Schinken,Schinkenspeck,Schinkenwürfel,Schinkenwurst,Schwarzwälder Schinken,Serranoschinken,Speck,Speckwürfel,Sülze,Teewurst,Truthahnaufschnitt,Weißwurst,Wiener Würstchen,Geflügelwürstchen,Wurst,Zwiebelmett',
+'Fisch & Meeresfrüchte':'Fisch,Aal,Austern,Bismarckhering,Calamari,Dorade,Fischfilet,Forelle,Garnelen,Heilbutt,Hering,Heringssalat,Jakobsmuscheln,Kabeljau,Karpfen,Kaviar,Krabben,Lachs,Lachsfilet,Makrele,Matjes,Meeresfrüchte,Miesmuscheln,Pangasius,Räucherforelle,Räucherlachs,Rollmops,Rotbarsch,Scampi,Schellfisch,Scholle,Seelachs,Surimi,Thunfischsteak,Tintenfisch,Wolfsbarsch,Zander',
+'Kühlregal':'Ayran,Bergkäse,Blauschimmelkäse,Blätterteig,Brie,Butter,Kräuterbutter,Buttermilch,Camembert,Cheddar,Cottage Cheese,Crème fraîche,Crème légère,Edamer,Eier,Eiersalat,Emmentaler,Feta,Flammkuchenteig,Frischkäse,Fruchtjoghurt,Gnocchi,Gorgonzola,Gouda,Grana Padano,Greyerzer,Grießbrei,Grillkäse,Griechischer Joghurt,Hafermilch,Halloumi,Harzer Käse,Hefe,Hirtenkäse,Hummus,Hüttenkäse,Joghurt,Naturjoghurt,Kartoffelsalat,Käse,Käseaufschnitt,Kefir,Kochsahne,Kondensmilch,Körniger Frischkäse,Kuchenteig,Mandelmilch,Margarine,Mascarpone,Maultaschen,Milch,Frische Vollmilch,Laktosefreie Milch,H-Milch,Milchreis,Mozzarella,Büffelmozzarella,Nudelsalat,Obazda,Parmesan,Pecorino,Pizzateig,Pudding,Quark,Kräuterquark,Magerquark,Raclettekäse,Reibekäse,Ricotta,Sahne,Saure Sahne,Schafskäse,Schlagsahne,Schmand,Schmelzkäse,Schokopudding,Skyr,Sojajoghurt,Sojamilch,Spätzle,Tempeh,Tofu,Räuchertofu,Tortellini,Tzatziki,Vegane Butter,Veganer Aufschnitt,Vegetarisches Hack,Ziegenkäse',
+'Vorräte & Konserven':'Ajvar,Ananas in Dosen,Apfelmus,Artischockenherzen,Bohnen,Baked Beans,Buchweizen,Bulgur,Cashewmus,Chiasamen,Cornflakes,Couscous,Crunchy Müsli,Dosentomaten,Dosensuppe,Eingelegte Paprika,Erbsen,Erdnussbutter,Fertigsuppe,Gewürzgurken,Gelee,Grieß,Grünkern,Haferflocken,Hirse,Honig,Kapern,Kartoffelpüree,Kichererbsen,Kidneybohnen,Klöße,Knödel,Kokosmilch,Leinsamen,Linsen,Rote Linsen,Mais,Mandelmus,Marmelade,Müsli,Granola,Nutella,Nuss-Nougat-Creme,Oliven,Passierte Tomaten,Getrocknete Tomaten,Peperoni,Pesto,Polenta,Quinoa,Ravioli,Rotkohl im Glas,Sardellen,Sardinen,Sauerkraut,Silberzwiebeln,Thunfisch,Tomatenmark,Tomatensauce,Weiße Bohnen',
+'Nudeln & Reis':'Nudeln,Bandnudeln,Farfalle,Fusilli,Glasnudeln,Instantnudeln,Lasagneplatten,Linguine,Makkaroni,Mie-Nudeln,Penne,Reis,Basmatireis,Jasminreis,Naturreis,Risottoreis,Sushireis,Reisnudeln,Rigatoni,Spaghetti,Suppennudeln,Tagliatelle,Vollkornnudeln',
+'Soßen, Öl & Gewürze':'Aioli,Apfelessig,Balsamico,Barbecuesauce,Bratensoße,Chiliflocken,Chilisauce,Cocktailsauce,Currypaste,Currypulver,Currysauce,Essig,Fischsauce,Gemüsebrühe,Gewürze,Hühnerbrühe,Rinderbrühe,Italienische Kräuter,Ketchup,Knoblauchpulver,Kokosöl,Kreuzkümmel,Kümmel,Kurkuma,Lorbeerblätter,Mayonnaise,Meerrettich,Muskatnuss,Olivenöl,Oregano,Paprikapulver,Pfeffer,Pfefferkörner,Rapsöl,Remoulade,Salatdressing,Salz,Meersalz,Sauce Hollandaise,Senf,Sesamöl,Sojasauce,Sonnenblumenöl,Sriracha,Tabasco,Tahini,Teriyakisauce,Weißweinessig,Worcestersauce,Zimt',
+'Backzutaten':'Agavendicksaft,Ahornsirup,Backmischung,Backpulver,Brauner Zucker,Dinkelmehl,Gelatine,Gemahlene Mandeln,Gemahlene Haselnüsse,Kakao,Kokosraspeln,Kuvertüre,Marzipan,Mehl,Mohn,Natron,Paniermehl,Puddingpulver,Puderzucker,Rosinen,Sahnesteif,Schokostreusel,Sesam,Speisestärke,Streusel,Süßstoff,Tortenguss,Trockenhefe,Vanilleschote,Vanillezucker,Vollkornmehl,Zitronat,Zucker',
+'Kaffee & Tee':'Cappuccino,Espresso,Früchtetee,Grüner Tee,Kaffee,Kaffeebohnen,Kaffeefilter,Kaffeekapseln,Kaffeepads,Instantkaffee,Kamillentee,Kakaopulver,Pfefferminztee,Schwarzer Tee,Tee',
+'Tiefkühl':'Eis,Eiswürfel,Fischstäbchen,Flammkuchen,Frühlingsrollen,Kartoffelpuffer,Kroketten,Pommes,Rösti,Speiseeis,TK-Beeren,TK-Brokkoli,TK-Brötchen,TK-Erbsen,TK-Garnelen,TK-Gemüse,TK-Himbeeren,TK-Kräuter,TK-Kuchen,TK-Lachs,TK-Lasagne,TK-Pizza,TK-Spinat,Rahmspinat,Vanilleeis,Schokoeis,Wedges,Wokgemüse',
+'Süßes & Snacks':'Bonbons,Butterkekse,Cashewkerne,Chips,Cracker,Dunkle Schokolade,Erdnüsse,Erdnussflips,Fruchtgummi,Gummibärchen,Haselnüsse,Kaugummi,Kekse,Kürbiskerne,Lakritz,Lebkuchen,Mandeln,Marshmallows,Müsliriegel,Nachos,Nüsse,Paranüsse,Pekannüsse,Pistazien,Popcorn,Pralinen,Proteinriegel,Reiswaffeln,Salzbrezeln,Salzstangen,Schokolade,Schokoriegel,Sonnenblumenkerne,Studentenfutter,Tortilla-Chips,Trockenfrüchte,Vollmilchschokolade,Waffeln,Walnüsse',
+'Getränke':'Alkoholfreies Bier,Apfelsaft,Apfelschorle,Bier,Cola,Cola Zero,Eistee,Energydrink,Fanta,Gin,Ginger Ale,Karottensaft,Limonade,Malzbier,Mineralwasser,Multivitaminsaft,Orangensaft,Prosecco,Radler,Rosé,Rotwein,Rum,Saft,Sekt,Sirup,Smoothie,Spezi,Sprite,Stilles Wasser,Tomatensaft,Tonic Water,Traubensaft,Wasser,Weißwein,Weizenbier,Wein,Whisky,Wodka',
+'Drogerie':'Bodylotion,Binden,Damenrasierer,Deo,Duschgel,Feuchttücher,Gesichtscreme,Handcreme,Handseife,Lippenpflege,Mundspülung,Pflaster,Rasierklingen,Rasierschaum,Seife,Shampoo,Sonnencreme,Spülung,Tampons,Taschentücher,Toilettenpapier,Wattepads,Wattestäbchen,Windeln,Babybrei,Zahnbürste,Zahnpasta,Zahnseide',
+'Haushalt':'Allzweckreiniger,Alufolie,Backpapier,Badreiniger,Batterien,Entkalker,Feuerzeug,Frischhaltefolie,Gefrierbeutel,Geschirrtabs,Glasreiniger,Glühbirnen,Grillkohle,Kerzen,Klarspüler,Küchenrolle,Müllbeutel,Putzmittel,Schwämme,Servietten,Spülmaschinensalz,Spülmittel,Staubsaugerbeutel,Streichhölzer,Teelichter,Waschmittel,WC-Reiniger,Weichspüler',
+'Tierbedarf':'Hundefutter,Hundeleckerli,Katzenfutter,Katzenleckerli,Katzenstreu,Vogelfutter'}},
 bau:{label:'Baumarkt',color:'#ff8a4c',eg:'10 Dübel',top:'Schrauben,Dübel,Wandfarbe,Malerkrepp,Bohrer,Silikon',cat:{
 'Schrauben & Befestigung':'Schrauben,Holzschrauben,Spax-Schrauben,Dübel,Nägel,Muttern,Unterlegscheiben,Haken,Winkel,Scharniere,Kabelbinder,Montagekleber,Holzleim,Sekundenkleber,Klebeband,Gewebeband,Ketten,Seil',
 'Farben & Tapeten':'Wandfarbe,Lack,Holzlasur,Grundierung,Farbrolle,Pinsel,Malerkrepp,Malervlies,Abdeckfolie,Abstreifgitter,Farbeimer,Tapete,Tapetenkleister,Spachtelmasse,Spachtel,Verdünner',
@@ -157,7 +178,7 @@ const COLS=['items','known','lists'],S={items:new Map(),known:new Map(),lists:ne
 const DEF=[['main',{name:'Supermarkt',kind:'markt',at:1}],['bau',{name:'Baumarkt',kind:'bau',at:2}]];
 const lists=()=>(S.lists.size?[...S.lists]:DEF).sort((a,b)=>a[1].at-b[1].at);
 const inList=(v,id)=>(v.list||'main')===id;
-let db=null,ready=false,editing=null,draft='',sel=-1,opts=[],timer,cur='main';
+let db=null,ready=false,sel=-1,opts=[],timer,cur='main';
 const here=()=>(lists().find(l=>l[0]===cur)||lists()[0]);
 const kind=()=>KIND[here()[1].kind]||KIND.frei;
 
@@ -194,7 +215,7 @@ let last=0;const stamp=()=>last=Math.max(Date.now(),last+1);
 function addOne(p){
   const{name:n,qty}=p;if(!n)return;
   const key=norm(n),name=kind().byKey.get(key)?.name||n[0].toUpperCase()+n.slice(1);
-  const s=knownId(key),k=S.known.get(s);write('known',s,{name,n:(k?.n||0)+1,list:cur});
+  const s=knownId(key),k=S.known.get(s);write('known',s,{...k,name,n:(k?.n||0)+1,list:cur});
   const old=[...S.items].find(([,i])=>inList(i,cur)&&norm(i.name)===key);
   if(old){const[id,i]=old;
     if(!i.done&&(!qty||qty===i.qty)){say(`${i.name} steht schon auf der Liste.`);return{id,prev:i,now:i}}
@@ -206,7 +227,7 @@ function submit(t){if(!ready)return;parts(t).forEach(x=>addOne(parse(x)));inp.va
 function pool(){const K=kind(),m=new Map(K.goods.map(g=>[g.key,{...g,n:0}]));for(const k of S.known.values())if(inList(k,cur)){const key=norm(k.name),g=m.get(key);m.set(key,{name:g?.name||k.name,key,cat:g?.cat||catOf(k.name,K),n:k.n||0})}return[...m.values()]}
 function suggest(){
   const q=norm(parse(parts(inp.value).pop()).name);sel=-1;
-  opts=!q||/^\d/.test(q)?[]:pool().map(g=>({g,r:g.key.startsWith(q)?0:g.key.split(/[ -]/).some(w=>w.startsWith(q))?1:q.length>1&&g.key.includes(q)?2:9})).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||b.g.n-a.g.n||a.g.name.length-b.g.name.length||a.g.name.localeCompare(b.g.name,'de')).slice(0,6).map(o=>o.g);
+  opts=!q||/^\d/.test(q)?[]:pool().map(g=>({g,r:g.key.startsWith(q)?0:g.key.split(/[ -]/).some(w=>w.startsWith(q))?1:q.length>1&&g.key.includes(q)?2:9})).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||b.g.n-a.g.n||a.g.name.length-b.g.name.length||a.g.name.localeCompare(b.g.name,'de')).slice(0,16).map(o=>o.g);
   const open=new Set([...S.items.values()].filter(i=>inList(i,cur)&&!i.done).map(i=>norm(i.name)));
   sug.replaceChildren(...opts.map((g,i)=>{const li=el('li',{id:'o'+i,onclick:()=>pick(i)},el('span',{textContent:g.name}),el('small',{textContent:open.has(g.key)?'schon auf der Liste':g.cat===OTHER?'':g.cat}));li.setAttribute('role','option');li.setAttribute('aria-selected','false');return li}));
   sug.hidden=!opts.length;inp.setAttribute('aria-expanded',String(!!opts.length));inp.removeAttribute('aria-activedescendant');
@@ -227,23 +248,43 @@ $('add').onsubmit=e=>{e.preventDefault();submit(inp.value)};
 
 function toggle(id){const i=S.items.get(id);if(i)write('items',id,{...i,done:!i.done,at:stamp()});render()}
 function remove(ids,msg){const old=ids.map(id=>[id,S.items.get(id)]).filter(o=>o[1]);old.forEach(([id])=>write('items',id,null));say(msg,()=>old.forEach(([id,v])=>write('items',id,v)))}
-function save(id,t){
-  const i=S.items.get(id),p=parse(t);editing=null;
-  if(i&&p.name&&(p.name!==i.name||p.qty!==i.qty)){
-    if(norm(p.name)!==norm(i.name)){ // Tippfehler nicht als Vorschlag behalten
-      const o=knownId(norm(i.name)),n=knownId(norm(p.name));if(S.known.get(o)?.n===1)write('known',o,null);
-      write('known',n,{name:p.name,n:(S.known.get(n)?.n||0)+1,list:cur})}
-    write('items',id,{...i,...p})}
-  render();$('e'+id)?.focus()}
 function row([id,i]){
-  if(editing===id){
-    const f=el('input',{id:'edit',value:draft,maxLength:120,oninput(){draft=this.value},onkeydown(e){if(e.key==='Escape'){editing=null;render();$('e'+id)?.focus()}}});f.setAttribute('aria-label','Artikel und Menge ändern');
-    return el('li',{},el('form',{className:'edit',onsubmit(e){e.preventDefault();save(id,f.value)}},f,el('button',{type:'submit',className:'main',textContent:'Speichern'}),el('button',{type:'button',className:'del',textContent:'Löschen',onclick(){editing=null;remove([id],`${i.name} gelöscht`);render()}})))}
-  const c=el('input',{type:'checkbox',id:'c'+id,checked:!!i.done,onchange:()=>toggle(id)});
-  const b=el('button',{type:'button',id:'e'+id,className:'icon',onclick(){editing=id;draft=text(i);render();$('edit').focus()}});b.setAttribute('aria-label',i.name+' bearbeiten');
-  b.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l1-4.5L13.5 3 17 6.5 7.5 16z"/></svg>';
-  const l=el('label',{className:'row'},c,el('span',{className:'name',textContent:i.name}));if(i.qty)l.append(el('span',{className:'qty',textContent:i.qty}));
-  return el('li',{className:i.done?'done':''},l,b)}
+  const c=el('input',{type:'checkbox',id:'c'+id,checked:!!i.done,onchange:()=>toggle(id)});c.setAttribute('aria-label',i.name+' abhaken');
+  const n=el('span',{className:'name',textContent:i.name}),b=el('button',{type:'button',id:'e'+id,className:'open',onclick:()=>itemDialog(id)},n);
+  if(i.note)n.append(el('small',{textContent:i.note}));if(i.qty)b.append(el('span',{className:'qty',textContent:i.qty}));
+  return el('li',{className:i.done?'done':''},el('label',{className:'tick'},c),b)}
+
+// Menü für einen Artikel: Menge, Einheit, Marke oder Notiz. Einheit als [Einzahl, Mehrzahl, Schrittweite]
+const FOODU=[['×','×',1,'Stück'],['g','g',50],['kg','kg',.5],['ml','ml',50],['l','l',.5],['Packung','Packungen',1],['Dose','Dosen',1],['Flasche','Flaschen',1],['Glas','Gläser',1],['Becher','Becher',1],['Bund','Bund',1],['Beutel','Beutel',1],['Scheibe','Scheiben',1],['Kiste','Kisten',1]];
+const WORKU=[['×','×',1,'Stück'],['Packung','Packungen',1],['m','m',.5],['cm','cm',10],['kg','kg',.5],['l','l',.5],['Rolle','Rollen',1],['Eimer','Eimer',1],['Sack','Säcke',1],['Dose','Dosen',1],['Tube','Tuben',1]];
+const num=t=>{const m=/^(\d+)\/(\d+)$/.exec(t.trim());return m&&+m[2]?m[1]/m[2]:parseFloat(t.replace(',','.'))||0},show=n=>String(Math.round(n*100)/100).replace('.',',');
+let iid=null,unit=null,units=[];
+const pressed=(box,f)=>[...box.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(f(j,b))));
+function setUnit(u){unit=u;pressed($('iunits'),j=>units[j]===u)}
+function itemDialog(id){
+  const i=S.items.get(id);if(!i)return;iid=id;
+  const m=/^([\d.,/]+)\s*(.*)$/.exec(i.qty||''),u=m?.[2]||'×',same=x=>x[0]===u||[x[0],x[1]].some(v=>v.length>2&&v.toLowerCase()===u.toLowerCase())||/^(stück|stk)$/i.test(u)&&x[0]==='×';
+  units=[...(/^(bau|garten)$/.test(here()[1].kind)?WORKU:FOODU)];if(!units.some(same))units.push([u,u,1]);
+  $('iname').value=i.name;$('inum').value=m?m[1]:'';$('inote').value=i.note||'';
+  $('iunits').replaceChildren(...units.map(x=>el('button',{type:'button',textContent:x[3]||x[0],onclick(){setUnit(x);if(!num($('inum').value))$('inum').value={g:'500',ml:'500',cm:'50'}[x[0]]||'1'}})));setUnit(units.find(same));
+  const notes=[...new Set([...(S.known.get(knownId(norm(i.name)))?.notes||[]),...(kind().tags||'').split(',')])].filter(Boolean);
+  $('inotes').replaceChildren(...notes.map(t=>el('button',{type:'button',textContent:t,onclick(){$('inote').value=$('inote').value.trim()===t?'':t;mark2()}})));mark2();
+  $('di').showModal();$('dih').tabIndex=-1;$('dih').style.outline='0';$('dih').focus();$('di').scrollTop=0;
+}
+const mark2=()=>pressed($('inotes'),(j,b)=>b.textContent===$('inote').value.trim());
+$('inote').oninput=mark2;
+const bump=d=>{const n=num($('inum').value),st=unit[2],v=d>0?Math.floor(n/st+1e-9)*st+st:Math.ceil(n/st-1e-9)*st-st;$('inum').value=v>0?show(v):''};
+$('iplus').onclick=()=>bump(1);$('iminus').onclick=()=>bump(-1);
+$('icancel').onclick=()=>$('di').close();
+$('idel').onclick=()=>{const i=S.items.get(iid);$('di').close();if(i){remove([iid],`${i.name} gelöscht`);render()}};
+$('iform').onsubmit=e=>{e.preventDefault();const i=S.items.get(iid);$('di').close();if(!i)return;
+  const name=$('iname').value.trim()||i.name,t=$('inum').value.trim(),n=num(t),qty=n>0?(/^\d+\/\d+$/.test(t)?t:show(n))+(unit[0]==='×'?'×':' '+(n>1?unit[1]:unit[0])):'',note=$('inote').value.trim();
+  const o=knownId(norm(i.name)),k=knownId(norm(name)),renamed=o!==k;
+  if(renamed&&S.known.get(o)?.n===1)write('known',o,null); // Tippfehler nicht als Vorschlag behalten
+  const was=S.known.get(k),notes=note?[note,...(was?.notes||[]).filter(x=>x!==note)].slice(0,6):was?.notes||[];
+  if(renamed||note&&was?.notes?.[0]!==note)write('known',k,{...was,name,n:(was?.n||0)+(renamed||!was?1:0),list:cur,notes});
+  if(name!==i.name||qty!==i.qty||note!==(i.note||''))write('items',iid,{...i,name,qty,note});
+  render();$('e'+iid)?.focus({preventScroll:true})};
 let shown='';
 function render(){
   if(!ready)return;
@@ -262,7 +303,7 @@ function render(){
   $('chips').replaceChildren(...[...new Set([...fav,...K.top.split(',')])].filter(n=>n&&!on.has(norm(n))).slice(0,5).map(n=>el('button',{type:'button',textContent:'+ '+n,onclick(){addOne({name:n,qty:''});render()}})));
   if(focus&&document.activeElement?.id!==focus)$(focus)?.focus({preventScroll:true});
 }
-function go(id){cur=id;editing=null;inp.value='';close();try{localStorage.setItem(KEY+'-aktiv',id)}catch{}render();scrollTo(0,0)}
+function go(id){cur=id;inp.value='';close();try{localStorage.setItem(KEY+'-aktiv',id)}catch{}render();scrollTo(0,0)}
 
 // Listen anlegen, umbenennen, löschen
 let lid=null;
@@ -365,19 +406,19 @@ async function boot(){
     const m=new Map(s.docs.map(x=>[x.id,x.data()]).filter(x=>typeof x[1]?.name==='string'));
     for(const[p,v]of out){const[c,id]=p.split('/');if(c===col)v?m.set(id,v):m.delete(id)}
     S[col]=m;got.add(col);
-    if(got.size===COLS.length){clearTimeout(slow);failed=false;local();if(!ready)start();else if(!editing)render();status()}
+    if(got.size===COLS.length){clearTimeout(slow);failed=false;local();if(!ready)start();else render();status()}
   },()=>{clearTimeout(slow);failed=true;if(!ready)start();status()});
   flush();
 }
 // Eigenständige Version: Service Worker hält die App offline startbereit
 function pwa(){
   if(!('serviceWorker'in navigator)||!isSecureContext)return;
-  document.head.append(el('link',{rel:'manifest',href:'manifest.webmanifest'}),el('link',{rel:'apple-touch-icon',href:'icon-180.png'}));
+  document.head.append(el('link',{rel:'manifest',href:'manifest.webmanifest'}),el('link',{rel:'apple-touch-icon',href:'symbol-180.png'}));
   navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
 }
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({t:inp.value,editing,draft}));
-const begin=(d={})=>{inp.value=d?.t||'';editing=d?.editing||null;draft=d?.draft||'';boot()};
+hot?.snapshot?.(()=>({t:inp.value}));
+const begin=(d={})=>{inp.value=d?.t||'';boot()};
 hot?.ready?hot.ready(begin):begin(hot?.data??{});
 }
 </script></body></html>
