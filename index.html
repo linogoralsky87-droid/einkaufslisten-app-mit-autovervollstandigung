@@ -15,38 +15,38 @@ header,main{padding-inline:max(16px,calc((100% - 680px)/2))}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:14px;padding:0 16px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-header{background:var(--c);color:#17171a;padding-top:14px;padding-bottom:52px;border-radius:0 0 32px 32px;transition:background .25s}
+header{background:var(--c);color:#17171a;padding-top:6px;padding-bottom:36px;border-radius:0 0 24px 24px;transition:background .25s}
 header :focus-visible{outline-color:#17171a}
-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:4px 16px}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}
 nav::-webkit-scrollbar{display:none}
-nav button{flex:none;border-radius:22px;background:#fff6;font-weight:600;font-size:16px;white-space:nowrap}
+nav button{flex:none;border-radius:22px;background:#fff6;font-weight:600;font-size:15px;white-space:nowrap;padding:0 14px}
 nav button[aria-current=true]{background:#17171a;color:#fff}
 nav small{font-size:14px;font-weight:500;margin-left:6px;opacity:.8}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;min-height:112px}
-.top>div:first-child{flex:1}
-h1{font-size:clamp(32px,8.5vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
-#rename{display:inline-flex;align-items:center;gap:6px;padding:0;font-size:15px;font-weight:500}
-#count{margin:6px 0 0;font-weight:500}
-#pic{flex:none;width:clamp(100px,28vw,150px)}#pic svg{display:block;width:100%;height:124px}
-#add{position:sticky;top:8px;z-index:4;display:flex;align-items:center;width:min(680px,100% - 32px);margin:-32px auto 0;padding:7px;background:var(--card);border-radius:22px;box-shadow:0 8px 28px #0000002b}
-#add input{flex:1;border:0;background:none;padding:10px 12px;font-size:18px;outline:0;min-height:50px}
+.top{display:flex;align-items:center;gap:10px;margin-top:4px;height:48px}
+.top>div:nth-child(2){flex:1}
+h1{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rename{flex:none;width:44px;padding:0;display:grid;place-items:center;background:#fff6}
+#count{margin:0;font-size:14px;line-height:1.25;font-weight:500}
+#pic{flex:none;width:46px;height:46px}#pic svg{display:block;width:100%;height:100%}
+#add{position:sticky;top:8px;z-index:4;display:flex;align-items:center;width:min(680px,100% - 32px);margin:-30px auto 0;padding:5px;background:var(--card);border-radius:22px;box-shadow:0 8px 28px #0000002b}
+#add input{flex:1;border:0;background:none;padding:10px 12px;font-size:18px;outline:0;min-height:46px}
 #add:focus-within{outline:3px solid var(--c)}
 input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .main{background:light-dark(#17171a,#f5f5f3);color:light-dark(#fff,#17171a);font-weight:600}
-#plus{width:50px;height:50px;padding:0;border-radius:16px;font-size:28px;line-height:1}
+#plus,#mic{flex:none;width:46px;height:46px;padding:0;border-radius:16px;display:grid;place-items:center}#plus{font-size:26px;line-height:1}#mic{background:var(--c);color:#17171a;margin-right:6px}
 #sug{max-height:50vh;overflow:auto;position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;padding:8px;list-style:none;background:var(--card);border-radius:22px;box-shadow:0 14px 40px #0005}
 #sug li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:6px 14px;border-radius:14px;cursor:pointer}
 #sug li[aria-selected=true],#sug li:hover{background:var(--line)}
 #sug small{color:var(--mute);font-size:14px;text-align:right}
-main{padding-top:16px;padding-bottom:120px}
-#chips{display:flex;flex-wrap:wrap;gap:8px}
-#chips button{background:var(--card);border-radius:22px;font-size:15px;font-weight:500;padding:0 14px}
-h2{font-size:15px;font-weight:600;color:var(--mute);margin:22px 0 8px 6px}
+main{padding-top:10px;padding-bottom:40px}
+#chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}#chips::-webkit-scrollbar{display:none}
+#chips button{flex:none;white-space:nowrap;background:var(--card);border-radius:22px;font-size:15px;font-weight:500;padding:0 14px}
+h2{font-size:15px;font-weight:600;color:var(--mute);margin:14px 0 6px 6px}
 main ul{list-style:none;margin:0;padding:0 6px 0 4px;background:var(--card);border-radius:20px}
 main li{display:flex;align-items:center}
 main li+li{border-top:1px solid var(--line)}
-.tick{display:grid;place-items:center;width:52px;min-height:60px;flex:none;cursor:pointer}
-.open{flex:1;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 10px 8px 4px;font-size:18px;text-align:start;border-radius:12px}
+.tick{display:grid;place-items:center;width:50px;min-height:54px;flex:none;cursor:pointer}
+.open{flex:1;display:flex;align-items:center;gap:12px;min-height:54px;padding:5px 10px 5px 2px;font-size:18px;text-align:start;border-radius:12px}
 .open small{display:block;font-size:15px;color:var(--mute)}
 .name{flex:1;overflow-wrap:anywhere}
 .qty{font-weight:600;font-size:15px;background:var(--line);border-radius:10px;padding:3px 10px;white-space:nowrap}
@@ -62,13 +62,13 @@ textarea{width:100%;padding:10px 14px;border:2px solid var(--line);border-radius
 .pick button[aria-pressed=true]{background:var(--c);color:#17171a;font-weight:600}
 #inote{margin-bottom:10px}
 .del,#clear{color:var(--red);font-weight:600}
-.bar{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
 .bar h2{margin:0 0 0 6px}
 #empty{padding:34px 24px;margin-top:20px;background:var(--card);border-radius:20px}
 #empty strong{display:block;font-size:21px;margin-bottom:4px}
 #note{color:var(--mute);font-size:15px;margin:0 0 14px}
-#mic{position:fixed;z-index:6;right:max(20px,calc((100% - 680px)/2));bottom:22px;height:62px;padding:0 24px 0 20px;border-radius:31px;display:flex;align-items:center;gap:10px;background:var(--c);color:#17171a;font-weight:600;box-shadow:0 8px 24px #0004}
-#toast{position:fixed;z-index:9;bottom:98px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:4px 6px 4px 18px;min-height:54px;border-radius:18px}
+
+#toast{position:fixed;z-index:9;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:4px 6px 4px 18px;min-height:54px;border-radius:18px}
 #toast button{font-weight:600;text-decoration:underline}
 dialog{width:min(520px,100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:28px;padding:24px;background:var(--card);color:var(--ink);margin:auto auto 12px}
 @media(min-width:640px){dialog{margin:auto}}
@@ -91,13 +91,17 @@ fieldset{border:0;padding:0;margin:18px 0}legend{font-weight:600;font-size:15px;
 #got{display:flex;flex-wrap:wrap;gap:8px;max-height:32vh;overflow:auto}
 #got button{background:var(--line);border-radius:22px;font-weight:500;font-size:16px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pic{width:30px;height:30px;flex:none}
+#sug .pic{width:28px;height:28px}#sug span{flex:1}
+main h2{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--ink)}main h2 .pic{width:26px;height:26px}
+#chips button{display:flex;align-items:center;gap:7px;padding:0 14px 0 10px}#chips .pic{width:24px;height:24px}
+.done .pic{opacity:.45;filter:grayscale(1)}
 </style></head><body>
 <header><nav id="tabs" aria-label="Listen"></nav>
-<div class="top"><div><h1 id="title">Einkaufsliste</h1><p id="count" aria-live="polite">Liste wird geladen …</p><button id="rename" type="button"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l1-4.5L13.5 3 17 6.5 7.5 16z"/></svg>Liste bearbeiten</button></div><div id="pic" aria-hidden="true"></div></div>
+<div class="top"><div id="pic" aria-hidden="true"></div><div><h1 id="title">Einkaufsliste</h1><p id="count" aria-live="polite">Liste wird geladen …</p></div><button id="rename" type="button" aria-label="Liste bearbeiten"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l1-4.5L13.5 3 17 6.5 7.5 16z"/></svg></button></div>
 </header>
-<form id="add" autocomplete="off"><input id="new" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" aria-label="Artikel hinzufügen" autocapitalize="sentences" enterkeyhint="done" maxlength="300" disabled><button id="plus" class="main" aria-label="Hinzufügen">+</button><ul id="sug" role="listbox" aria-label="Vorschläge" hidden></ul></form>
+<form id="add" autocomplete="off"><input id="new" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" aria-label="Artikel hinzufügen" autocapitalize="sentences" enterkeyhint="done" maxlength="300" disabled><button id="mic" type="button" aria-label="Einsprechen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="plus" class="main" aria-label="Hinzufügen">+</button><ul id="sug" role="listbox" aria-label="Vorschläge" hidden></ul></form>
 <main><p id="note" hidden></p><div id="chips" aria-label="Schnell hinzufügen"></div><div id="list"></div></main>
-<button id="mic" type="button"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Einsprechen</button>
 <div id="toast" role="status" hidden><span></span><button type="button">Rückgängig</button></div>
 <dialog id="dl" aria-labelledby="dlh"><form id="lform" autocomplete="off"><h2 id="dlh"></h2><label for="lname">Name</label><input type="text" id="lname" maxlength="40" placeholder="z. B. Möbelhaus">
 <fieldset><legend>Art der Liste (bestimmt Vorschläge und Farbe)</legend><div id="kinds"></div></fieldset>
@@ -164,6 +168,199 @@ const OTHER='Sonstiges';
 const norm=s=>s.toLowerCase().replace(/ä|ae/g,'a').replace(/ö|oe/g,'o').replace(/ü|ue/g,'u').replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();
 for(const k of Object.values(KIND)){k.goods=Object.entries(k.cat).flatMap(([cat,s])=>s.split(',').map(name=>({name,cat,key:norm(name)})));k.byKey=new Map(k.goods.map(g=>[g.key,g]));k.byLen=[...k.goods].sort((a,b)=>b.key.length-a.key.length)}
 const catOf=(name,K)=>{const k=norm(name);return(K.byKey.get(k)||K.byLen.find(g=>g.key.length>3&&(k.endsWith(g.key)||k.startsWith(g.key+' ')))||{cat:OTHER}).cat};
+// BILDER: Kürzel in bilder.svg und Wortteile, zu denen sie passen. "=wort" ganz, "teil$" am Ende, % steht für ein Leerzeichen.
+const CATPIC={'Obst & Gemüse':'red-apple','Brot & Backwaren':'bread','Fleisch & Geflügel':'cut-of-meat','Wurst & Aufschnitt':'wurst','Fisch & Meeresfrüchte':'fish','Kühlregal':'kuhlschrank','Vorräte & Konserven':'canned-food','Nudeln & Reis':'spaghetti','Soßen, Öl & Gewürze':'flasche','Backzutaten':'mehl','Kaffee & Tee':'hot-beverage','Tiefkühl':'snowflake','Süßes & Snacks':'chocolate-bar','Getränke':'cup-with-straw','Drogerie':'lotion-bottle','Haushalt':'broom','Tierbedarf':'paw-prints','Schrauben & Befestigung':'nut-and-bolt','Farben & Tapeten':'walze','Werkzeug':'toolbox','Elektro & Licht':'light-bulb','Sanitär':'shower','Holz & Baustoffe':'wood','Arbeitsschutz':'goggles','Garten':'potted-plant','Körperpflege':'soap','Zähne':'toothbrush','Make-up':'lipstick','Gesundheit':'adhesive-bandage','Baby':'baby-bottle','Pflanzen & Samen':'seedling','Erde & Dünger':'sack','Töpfe & Beete':'potted-plant','Geräte & Bewässerung':'schaufel','Grill & Terrasse':'fire','Sonstiges':'shopping-bags'};
+const PICS=Object.entries({
+'red-apple':'apfel$ äpfel apfelmus',
+'pineapple':'ananas',
+'tangerine':'orangen clementinen mandarinen grapefruit satsuma',
+'peach':'aprikosen pfirsich nektarinen papaya',
+'eggplant':'auberginen',
+'avocado':'avocado',
+'banana':'banane',
+'pear':'birnen',
+'lemon':'zitrone zitronat',
+'lime':'limette',
+'mango':'mango maracuja',
+'melon':'melone',
+'watermelon':'wassermelone',
+'kiwi-fruit':'kiwi stachelbeeren',
+'cherries':'kirschen johannisbeeren',
+'strawberry':'erdbeer',
+'blueberries':'heidelbeer blaubeer',
+'beere':'beeren himbeer brombeer cranberries granatapfel',
+'pflaume':'pflaumen zwetschgen feigen datteln physalis litschi drachenfrucht',
+'grapes':'trauben rosinen',
+'coconut':'kokos',
+'broccoli':'brokkoli',
+'blumenkohl':'blumenkohl romanesco',
+'leafy-green':'kohl$ salat$ grünkohl mangold wirsing chicorée radicchio spinat rucola lollo pakchoi pak babyspinat kresse',
+'green-salad':'nudelsalat kartoffelsalat eiersalat',
+'herb':'basilikum petersilie dill koriander minze rosmarin salbei schnittlauch thymian bärlauch kräuter lorbeer oregano zitronengras lavendel',
+'carrot':'karotte möhre pastinake suppengemüse',
+'potato':'kartoffel püree klöße knödel puffer rösti kroketten',
+'roasted-sweet-potato':'süßkartoffel',
+'onion':'zwiebel schalotte silberzwiebeln',
+'garlic':'knoblauch',
+'ginger-root':'ingwer kurkuma topinambur',
+'cucumber':'gurke zucchini gewürzgurken',
+'tomato':'tomate',
+'canned-food':'dosentomaten passierte tomatenmark tomatensauce suppe$ dosen$ ravioli konserve',
+'bell-pepper':'paprika$ spitzpaprika',
+'hot-pepper':'chili peperoni ajvar currypaste sriracha tabasco harissa kreuzkümmel paprikapulver',
+'mushroom':'pilze champignon',
+'brown-mushroom':'pfifferlinge seitlinge steinpilz',
+'ear-of-corn':'mais maiskolben polenta',
+'pea-pod':'erbsen zuckerschoten',
+'beans':'bohnen linsen kichererbsen kidney buschbohnen beans',
+'spargel':'spargel rhabarber',
+'lauch':'lauch$ sellerie fenchel frühlingszwiebeln',
+'radieschen':'radieschen rettich rote%bete kohlrabi steckrübe schwarzwurzel meerrettich knollensellerie artischocke',
+'kurbis':'kürbis',
+'seedling':'sprossen pflanzen samen pflanzerde',
+'baguette-bread':'baguette ciabatta laugenstangen',
+'croissant':'croissant',
+'bagel':'bagel',
+'doughnut':'donut berliner',
+'pretzel':'brezel salzstangen laugen',
+'flatbread':'fladenbrot naan pita tortillas wraps flammkuchen blätterteig pizzateig kuchenteig',
+'bread':'brot$ toast$ brötchen zwieback sandwichtoast hefezopf paniermehl',
+'hamburger':'burger patties',
+'cupcake':'muffin',
+'shortcake':'kuchen torte tortenguss',
+'cut-of-meat':'steak rind hüfte roast filet kalb lamm wild reh hirsch entrecôte roulade braten tatar beinscheibe ossobuco tafelspitz suppenfleisch rindfleisch pulled geschnetzelt lammlachse grillfleisch leber kaninchen fleisch$ hack',
+'meat-on-bone':'haxe keule gans kotelett rippchen spareribs suppenknochen kasseler kassler spanferkel krustenbraten',
+'schwein':'schwein nacken',
+'poultry-leg':'hähnchen pute =ente chicken huhn geflügel truthahn gänse entenkeule entenbrust gänsekeule hähnchenkeule putenkeule putenoberkeule',
+'oden':'spieß schaschlik',
+'schnitzel':'schnitzel cordon frikadelle nuggets fischstäbchen',
+'bacon':'speck bacon pancetta schinken prosciutto bresaola pastrami schweinebauch serrano parmaschinken',
+'wurst':'wurst würstchen würste krakauer knacker debreziner merguez cabanossi landjäger käsekrainer mettenden pfefferbeißer currywurst',
+'salami':'salami chorizo aufschnitt lyoner mortadella fleischkäse leberkäse corned fleischwurst jagdwurst gelbwurst schinkenwurst bierwurst mett$ zwiebelmett sülze fleischsalat pastete teewurst leberwurst mettwurst frühstücksfleisch',
+'fish':'fisch dorade forelle hering karpfen makrele matjes zander barsch aal$ kabeljau scholle sardinen sardellen thunfisch rollmops kaviar heringssalat pangasius schellfisch seelachs fischsauce heilbutt',
+'lachs':'lachs fischfilet',
+'shrimp':'garnelen scampi krabben',
+'crab':'surimi meeresfrüchte',
+'squid':'tintenfisch calamari',
+'oyster':'auster muscheln',
+'cheese-wedge':'käse käseaufschnitt gouda emmentaler edamer cheddar parmesan brie camembert feta gorgonzola pecorino grana greyerzer halloumi mozzarella obazda',
+'becher':'joghurt quark schmand sahne frischkäse mascarpone ricotta skyr pudding crème tzatziki hummus kefir hüttenkäse cottage grießbrei milchreis grieß',
+'glass-of-milk':'milch milk ayran buttermilch',
+'butter':'butter margarine',
+'egg':'eier',
+'spaghetti':'nudel spaghetti pasta penne farfalle fusilli linguine makkaroni rigatoni tagliatelle spätzle lasagne lasagneplatten',
+'dumpling':'maultaschen tortellini gnocchi',
+'steaming-bowl':'glasnudeln instantnudeln mie-nudeln suppennudeln reisnudeln wokgemüse',
+'cooked-rice':'reis$ sushireis',
+'tofu':'tofu tempeh',
+'bowl-with-spoon':'müsli cornflakes granola haferflocken',
+'sheaf-of-rice':'bulgur couscous quinoa hirse buchweizen grünkern leinsamen chiasamen sesam mohn',
+'mehl':'mehl stärke zucker backmischung puddingpulver streusel natron backpulver sahnesteif hefe gelatine süßstoff',
+'honey-pot':'honig sirup$ agavendicksaft',
+'jar':'marmelade gelee kapern sauerkraut mus$ erdnussbutter pesto rotkohl%im%glas eingelegt getrocknete%tomaten artischockenherzen aioli creme$ tahini senf nuss-nougat-creme brühe babybrei',
+'olive':'oliven',
+'flasche':'öl$ essig sauce soße ketchup mayonnaise remoulade dressing balsamico apfelessig weißweinessig',
+'salt':'salz pfeffer gewürz zimt curry muskat kümmel knoblauchpulver flocken$ pulver$',
+'white-flower':'vanilleschote kamille',
+'hot-beverage':'kaffee espresso cappuccino',
+'teacup-without-handle':'tee$',
+'chocolate-bar':'schoko kakao kakaopulver kuvertüre nutella müsliriegel riegel pralinen marzipan',
+'soft-ice-cream':'=eis vanilleeis schokoeis speiseeis',
+'ice':'eiswürfel',
+'french-fries':'pommes wedges',
+'burrito':'frühlingsrollen',
+'pizza':'pizza',
+'candy':'bonbon gummi kaugummi lakritz marshmallow',
+'cookie':'kekse lebkuchen cracker butterkekse',
+'rice-cracker':'reiswaffeln',
+'waffle':'waffeln',
+'popcorn':'popcorn chips flips nachos',
+'peanuts':'erdnuss erdnüsse cashewkerne pistazien',
+'chestnut':'nüsse walnüsse haselnuss haselnüsse mandeln studentenfutter kerne$ pekan trockenfrüchte',
+'beer-mug':'bier malzbier radler weizenbier',
+'wine-glass':'wein$ rosé rotwein',
+'bottle-with-popping-cork':'sekt prosecco',
+'tumbler-glass':'whisky rum$ wodka =gin',
+'cup-with-straw':'cola limonade fanta sprite spezi energydrink eistee ginger tonic',
+'beverage-box':'saft$ schorle smoothie',
+'droplet':'wasser$ stilles',
+'lotion-bottle':'shampoo duschgel spülung lotion creme$ sonnencreme handcreme gesichtscreme haargel mundspülung desinfektionsmittel handseife bodylotion entferner puder flüssigkeit',
+'spray':'deo spray reiniger putzmittel entkalker haarfarbe nasenspray',
+'soap':'seife',
+'tube':'zahnpasta silikon acryl kleber leim fugenmasse dichtmasse',
+'toothbrush':'zahnbürste zahnseide interdental',
+'roll-of-paper':'papier$ küchenrolle taschentücher servietten feuchttücher schleif',
+'razor':'rasier',
+'adhesive-bandage':'pflaster',
+'pill':'vitamin magnesium hustenbonbons tabletten',
+'lipstick':'lippenstift lippenpflege make-up concealer',
+'nail-polish':'nagellack',
+'eye':'mascara kajal',
+'baby-bottle':'baby windel schnuller milchpulver babybrei babypuder',
+'watte':'watte tampons binden slipeinlagen',
+'bubbles':'waschmittel weichspüler spülmittel geschirrtabs klarspüler',
+'sponge':'schwämme schwamm',
+'wastebasket':'müllbeutel laubsäcke staubsaugerbeutel gefrierbeutel',
+'folie':'folie backpapier',
+'candle':'kerze teelicht',
+'fire':'feuerzeug streichhölzer grillanzünder fackeln grillkohle gasflasche',
+'battery':'batterie',
+'light-bulb':'glühbirne lampe',
+'dog-face':'hund',
+'cat-face':'katze',
+'bird':'vogel',
+'nut-and-bolt':'schrauben muttern unterlegscheiben dübel nägel spax',
+'hook':'haken winkel scharnier',
+'chains':'ketten',
+'link':'kabelbinder seil bindedraht',
+'band':'band$ krepp vlies',
+'walze':'farbe$ farbrolle abstreifgitter tapete kleister grundierung lack$ lasur verdünner',
+'paintbrush':'pinsel',
+'bucket':'eimer spachtelmasse mörtel gips zement beton fliesenkleber dünger kalk',
+'hammer':'hammer meißel',
+'screwdriver':'schraubendreher schrauber bits bitset inbus',
+'wrench':'zange schlüssel$',
+'carpentry-saw':'säge',
+'bohrer':'bohr',
+'straight-ruler':'wasserwaage maßband zollstock',
+'kitchen-knife':'messer spachtel',
+'toolbox':'werkzeug',
+'ladder':'leiter',
+'electric-plug':'steckdose stecker kabel schalter lüsterklemmen sicherung',
+'bell':'rauchmelder',
+'flashlight':'taschenlampe',
+'shower':'dusch',
+'potable-water':'wasserhahn siphon abfluss dichtung schlauch gießkanne sprenger rohr',
+'toilet':'wc-',
+'wood':'brett leisten platten holz latten laminat sperrholz pflanzstäbe rankhilfe hochbeet',
+'brick':'fliesen ziegel stein$ gipskarton dämmwolle',
+'gloves':'handschuh',
+'goggles':'brille',
+'face-with-medical-mask':'maske',
+'headphone':'gehörschutz',
+'potted-plant':'blumentopf übertopf untersetzer blumenkasten topf$ pflanze$',
+'rose':'rosen',
+'hibiscus':'geranien hortensien stauden',
+'tulip':'blumen blumenzwiebeln',
+'deciduous-tree':'baum$ hecke',
+'fallen-leaf':'rindenmulch kompost',
+'sack':'erde$ dünger',
+'snail':'schneckenkorn',
+'scissors':'schere',
+'schaufel':'spaten schaufel harke rechen schubkarre'}).flatMap(([p,w])=>w.split(' ').map(x=>{const all=x[0]==='=',end=x.endsWith('$');return{p,all,end,k:norm(x.replace(/[=$]/g,'').replace(/%/g,' '))}}));
+// Im Deutschen steht das Wichtige hinten (Apfelsaft ist Saft): Es zählt der Treffer, der am weitesten hinten endet, dann der längste.
+const seen=new Map();
+function iconOf(name,K){
+  const k=norm(name),id=K.label+k;if(seen.has(id))return seen.get(id);
+  let best=null,e0=-1;
+  for(const r of PICS){if(r.all?k!==r.k:r.end?!k.endsWith(r.k):!k.includes(r.k))continue;
+    let e=k.lastIndexOf(r.k)+r.k.length;if(e<k.length&&k.length-e<3)e=k.length-.5; // Mehrzahl-Endungen
+    if(e>e0||e===e0&&r.k.length>best.k.length){best=r;e0=e}}
+  const p=best?.p||CATPIC[catOf(name,K)];seen.set(id,p);return p}
+const NS='http://www.w3.org/2000/svg';
+function pic(id){const s=document.createElementNS(NS,'svg'),u=document.createElementNS(NS,'use');s.setAttribute('class','pic');s.setAttribute('aria-hidden','true');u.setAttribute('href','#b-'+id);s.append(u);return s}
+fetch('bilder.svg').then(r=>r.ok?r.text():'').then(t=>{const d=document.createElement('div');d.innerHTML=t.replace(/<symbol id="/g,'$&b-');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';document.body.append(d)}).catch(()=>{});
+// ENDE BILDER
 const NUM='\\d+(?:[.,/]\\d+)?',LONG='liter|stk|stück|packungen|packung|päckchen|paket|pakete|pack|pck|dosen|dose|flaschen|flasche|gläser|glas|bund|becher|kisten|kiste|kästen|kasten|tüten|tüte|beutel|tafeln|tafel|netz|rollen|rolle|eimer|säcke|sack|tuben|tube|meter',UNIT=LONG+'|kg|g|ml|l|x|cm|mm|m';
 const PRE=new RegExp(`^(${NUM})\\s*(${UNIT})?\\.?\\s+(.+)$`,'i'),POST=new RegExp(`^(.+?)\\s+(${NUM})\\s*(${UNIT})?\\.?$`,'i');
 const parse=t=>{t=t.trim().replace(/\s+/g,' ');let m=PRE.exec(t),n,u,name;if(m)[,n,u,name]=m;else if(m=POST.exec(t))[,name,n,u]=m;else return{name:t,qty:''};
@@ -229,7 +426,7 @@ function suggest(){
   const q=norm(parse(parts(inp.value).pop()).name);sel=-1;
   opts=!q||/^\d/.test(q)?[]:pool().map(g=>({g,r:g.key.startsWith(q)?0:g.key.split(/[ -]/).some(w=>w.startsWith(q))?1:q.length>1&&g.key.includes(q)?2:9})).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||b.g.n-a.g.n||a.g.name.length-b.g.name.length||a.g.name.localeCompare(b.g.name,'de')).slice(0,16).map(o=>o.g);
   const open=new Set([...S.items.values()].filter(i=>inList(i,cur)&&!i.done).map(i=>norm(i.name)));
-  sug.replaceChildren(...opts.map((g,i)=>{const li=el('li',{id:'o'+i,onclick:()=>pick(i)},el('span',{textContent:g.name}),el('small',{textContent:open.has(g.key)?'schon auf der Liste':g.cat===OTHER?'':g.cat}));li.setAttribute('role','option');li.setAttribute('aria-selected','false');return li}));
+  const K=kind();sug.replaceChildren(...opts.map((g,i)=>{const li=el('li',{id:'o'+i,onclick:()=>pick(i)},pic(iconOf(g.name,K)),el('span',{textContent:g.name}),el('small',{textContent:open.has(g.key)?'schon auf der Liste':g.cat===OTHER?'':g.cat}));li.setAttribute('role','option');li.setAttribute('aria-selected','false');return li}));
   sug.hidden=!opts.length;inp.setAttribute('aria-expanded',String(!!opts.length));inp.removeAttribute('aria-activedescendant');
 }
 function close(){opts=[];sel=-1;sug.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant')}
@@ -250,7 +447,7 @@ function toggle(id){const i=S.items.get(id);if(i)write('items',id,{...i,done:!i.
 function remove(ids,msg){const old=ids.map(id=>[id,S.items.get(id)]).filter(o=>o[1]);old.forEach(([id])=>write('items',id,null));say(msg,()=>old.forEach(([id,v])=>write('items',id,v)))}
 function row([id,i]){
   const c=el('input',{type:'checkbox',id:'c'+id,checked:!!i.done,onchange:()=>toggle(id)});c.setAttribute('aria-label',i.name+' abhaken');
-  const n=el('span',{className:'name',textContent:i.name}),b=el('button',{type:'button',id:'e'+id,className:'open',onclick:()=>itemDialog(id)},n);
+  const n=el('span',{className:'name',textContent:i.name}),b=el('button',{type:'button',id:'e'+id,className:'open',onclick:()=>itemDialog(id)},pic(iconOf(i.name,kind())),n);
   if(i.note)n.append(el('small',{textContent:i.note}));if(i.qty)b.append(el('span',{className:'qty',textContent:i.qty}));
   return el('li',{className:i.done?'done':''},el('label',{className:'tick'},c),b)}
 
@@ -295,12 +492,12 @@ function render(){
   if(shown!==cur+L.kind){shown=cur+L.kind;document.documentElement.style.setProperty('--c',K.color);document.querySelector('meta[name=theme-color]').content=K.color;$('pic').innerHTML=PIC[L.kind]||PIC.frei;inp.placeholder=`z. B. ${K.eg}`;const t=$('t'+cur),n=$('tabs');n.scrollLeft=t.offsetLeft-n.offsetLeft-16}
   $('count').textContent=open.length?`Noch ${open.length} Artikel zu besorgen`:all.length?'Alles erledigt':'Noch nichts notiert';
   const o=[];
-  for(const c of[...Object.keys(K.cat),OTHER]){const r=open.filter(([,i])=>catOf(i.name,K)===c);if(r.length)o.push(el('h2',{textContent:c===OTHER&&r.length===open.length?'Zu besorgen':c}),el('ul',{},...r.map(row)))}
-  if(!open.length)o.push(el('div',{id:'empty'},el('strong',{textContent:done.length?'Alles erledigt.':'Die Liste ist leer.'}),done.length?'Du kannst die abgehakten Artikel entfernen oder neue notieren.':'Tippe oben etwas ein oder sprich deine Artikel nacheinander ein.'));
+  for(const c of[...Object.keys(K.cat),OTHER]){const r=open.filter(([,i])=>catOf(i.name,K)===c);if(r.length)o.push(el('h2',{},pic(CATPIC[c]),c===OTHER&&r.length===open.length?'Zu besorgen':c),el('ul',{},...r.map(row)))}
+  if(!open.length)o.push(el('div',{id:'empty'},el('strong',{textContent:done.length?'Alles erledigt.':'Die Liste ist leer.'}),done.length?'Du kannst die abgehakten Artikel entfernen oder neue notieren.':'Tippe oben etwas ein oder tippe auf das Mikrofon und sprich deine Artikel nacheinander ein.'));
   if(done.length)o.push(el('div',{className:'bar'},el('h2',{textContent:`Abgehakt (${done.length})`}),el('button',{id:'clear',type:'button',textContent:'Alle entfernen',onclick(){remove(done.map(d=>d[0]),done.length+' Artikel entfernt');render()}})),el('ul',{},...done.map(row)));
   $('list').replaceChildren(...o);
   const on=new Set(all.map(([,i])=>norm(i.name))),fav=[...S.known.values()].filter(k=>inList(k,cur)).sort((a,b)=>b.n-a.n).map(k=>k.name);
-  $('chips').replaceChildren(...[...new Set([...fav,...K.top.split(',')])].filter(n=>n&&!on.has(norm(n))).slice(0,5).map(n=>el('button',{type:'button',textContent:'+ '+n,onclick(){addOne({name:n,qty:''});render()}})));
+  $('chips').replaceChildren(...[...new Set([...fav,...K.top.split(',')])].filter(n=>n&&!on.has(norm(n))).slice(0,6).map(n=>{const b=el('button',{type:'button',onclick(){addOne({name:n,qty:''});render()}},pic(iconOf(n,K)),n);b.setAttribute('aria-label',n+' hinzufügen');return b}));
   if(focus&&document.activeElement?.id!==focus)$(focus)?.focus({preventScroll:true});
 }
 function go(id){cur=id;inp.value='';close();try{localStorage.setItem(KEY+'-aktiv',id)}catch{}render();scrollTo(0,0)}
@@ -389,7 +586,12 @@ $('vdone').onclick=()=>{if(!$('vtext').hidden&&$('vtext').value.trim()){take($('
 $('dv').onclose=halt;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on){halt();mode('off','Pause. Tippe auf „Weiter sprechen“, wenn du noch etwas hast.')}});
 
-function start(){ready=true;inp.disabled=false;render()}
+// Schnellzugriffe vom Startbildschirm: ?liste=main öffnet eine Liste, ?sprechen=1 die Spracheingabe
+function start(){ready=true;inp.disabled=false;
+  const q=new URLSearchParams(location.search),l=q.get('liste');
+  if(l||q.has('sprechen'))history.replaceState(null,'',location.pathname);
+  if(l&&lists().some(x=>x[0]===l))go(l);else render();
+  if(l)inp.focus();if(q.has('sprechen'))$('mic').click()}
 function note(t){$('note').textContent=t;$('note').hidden=!t}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return false;S.items=new Map(d.items);S.known=new Map(d.known);S.lists=new Map(d.lists||[]);cur=localStorage.getItem(KEY+'-aktiv')||'main';for(const[k,v]of d.out||[])out.set(k,v);return true}catch{return false}}
 async function boot(){
