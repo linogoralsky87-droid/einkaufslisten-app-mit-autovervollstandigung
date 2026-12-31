@@ -164,3 +164,6 @@ Labskaus: 500 g Corned Beef, 1 kg Kartoffeln, 1 Glas Rote Bete, 1 Glas Gewürzgu
 Leberkäse mit Ei/Leberkäse mit Kartoffelsalat: 4 Scheiben Leberkäse, 4 Eier, 1 Kartoffelsalat ; Senf, Butter
 Germknödel/Dampfnudeln: 1 Packung Germknödel, 250 g Pflaumenmus, 500 ml Vanillesauce ; Butter, Mohn, Puderzucker
 Zwetschgenknödel: 1 kg Kartoffeln, 500 g Zwetschgen, 1 Eier, 150 g Paniermehl ; Mehl, Butter, Zucker, Zimt, Salz
+Okroschka/Okroshka/Kalte russische Suppe: 1 l Kefir, 500 g Kartoffeln, 4 Eier, 2 Gurke, 1 Bund Radieschen, 300 g Fleischwurst, 1 Bund Frühlingszwiebeln, 1 Dill, 200 g Saure Sahne ; Senf, Essig, Salz, Pfeffer
+Pelmeni: 1 kg Pelmeni, 200 g Saure Sahne, 1 Dill ; Butter, Lorbeerblätter, Essig, Salz, Pfeffer
+Blini: 500 ml Milch, 3 Eier, 1 Trockenhefe, 200 g Buchweizenmehl, 200 g Saure Sahne, 200 g Räucherlachs ; Mehl, Butter, Zucker, Salz
