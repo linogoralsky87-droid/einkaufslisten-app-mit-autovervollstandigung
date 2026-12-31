@@ -684,8 +684,11 @@ const gstep=(k,title)=>{for(const x of['g1','g2','g3'])$(x).hidden=x!==k;if(k===
 document.querySelectorAll('.gx').forEach(b=>b.onclick=()=>$('dg').close());
 $('dg').onclose=()=>{search++;if(draft.length&&!$('dg').open)ask()};$('dish').onclick=()=>ready&&pickDish('');
 function pickDish(q,msg){if(!msg)setWord('');gstep('g1','Was gibt es zu essen?');$('gq').value=q;dishRows(msg);if(!q)$('gh').focus()}
-function dishRows(msg){const q=norm($('gq').value),a=allDishes().filter(d=>d.keys.some(k=>k.includes(q))).sort((x,y)=>x.name.localeCompare(y.name,'de'));
-  $('gs').replaceChildren(...a.map(d=>el('button',{type:'button',onclick:()=>openDish({dish:d,name:d.name})},pic('pot-of-food'),d.name)));
+// Zuletzt gewählte Gerichte, neueste zuerst; stehen im Gericht-Fenster oben
+const USED=KEY+'-gerichte',usedDishes=()=>{try{const a=JSON.parse(localStorage.getItem(USED));return Array.isArray(a)?a:[]}catch{return[]}},saveUsed=a=>{try{localStorage.setItem(USED,JSON.stringify(a.slice(0,8)))}catch{}};
+function dishRows(msg){const q=norm($('gq').value),row=d=>el('button',{type:'button',onclick:()=>openDish({dish:d,name:d.name})},pic('pot-of-food'),d.name),used=usedDishes(),pos=d=>used.indexOf(norm(d.name)),a=allDishes().filter(d=>d.keys.some(k=>k.includes(q))).sort((x,y)=>x.name.localeCompare(y.name,'de'));
+  const top=a.filter(d=>pos(d)>=0).sort((x,y)=>pos(x)-pos(y)),rest=a.filter(d=>pos(d)<0),heads=!q&&top.length;
+  $('gs').replaceChildren(...heads?[el('h3',{textContent:'Zuletzt gewählt'})]:[],...top.map(row),...heads&&rest.length?[el('h3',{textContent:'Alle Gerichte'})]:[],...rest.map(row));$('gs').scrollTop=0;
   if(!a.length||msg)$('gs').prepend(el('p',{textContent:msg||'Dieses Gericht kenne ich noch nicht. Du kannst im Internet danach suchen oder die Zutaten selbst eintragen.'}));$('gweb1').hidden=!q;
   if(msg&&q)$('gs').append(el('a',{href:'https://www.google.com/search?q='+encodeURIComponent($('gq').value.trim()+' Rezept Zutaten'),target:'_blank',rel:'noopener',textContent:'Rezept bei Google suchen'}),el('p',{textContent:'Tipp: Zutatenliste dort kopieren und hier unter „Selbst eintragen“ einfügen.'}))}
 $('gq').oninput=()=>{setWord('');dishRows()};$('gq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const d=findDish($('gq').value);if(d)openDish({dish:d,name:d.name});else if($('gq').value.trim())webDish($('gq').value.trim())}};
@@ -722,7 +725,8 @@ $('gadd').onclick=()=>{
     const done=!o&&same[0];if(done){undo.push(done);write('items',done[0],{...done[1],done:false,qty,at:stamp()});return}
     const id=crypto.randomUUID();undo.push([id,null]);write('items',id,{name:x.name,qty,done:false,at:stamp(),list:cur})});
   if(d.url&&!d.id){let id='g'+crypto.randomUUID().slice(0,8);write('dishes',id,{name:d.name,base:d.base||4,buy:d.buy,home:d.home,url:d.url,from:d.from||'',plain:!!d.plain})}
-  $('dg').close();render();say(`${c} ${c===1?'Zutat':'Zutaten'} für ${d.name} hinzugefügt`,()=>undo.forEach(([id,v])=>write('items',id,v)))};
+  const before=usedDishes(),key=norm(d.name);saveUsed([key,...before.filter(k=>k!==key)]);
+  $('dg').close();render();say(`${c} ${c===1?'Zutat':'Zutaten'} für ${d.name} hinzugefügt`,()=>{undo.forEach(([id,v])=>write('items',id,v));saveUsed(before)})};
 let ed=null;
 function editDish(d){ed=d;$('gn').value=d.name;const f=4/(d.base||4);$('gt').value=[...d.buy,...d.home].map(x=>text({...x,qty:d.base===1?x.qty:amount(x.qty,f)})).join('\n');$('gdel').hidden=!d.id;document.querySelector('label[for=gt]').textContent=d.base===1?'Zutaten für 1 Stück, eine pro Zeile':'Zutaten für 4 Personen, eine pro Zeile';gstep('g3',d.name?'Rezept anpassen':'Eigenes Gericht')}
 $('g3').onsubmit=e=>{e.preventDefault();const name=$('gn').value.trim(),all=$('gt').value.split('\n').map(x=>x.replace(/^[\s•*·–-]+/,'').trim()).filter(Boolean).flatMap(ingredient);if(!name){$('gn').focus();return}if(!all.length){$('gt').focus();return}
