@@ -587,11 +587,22 @@ $('dv').onclose=halt;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on){halt();mode('off','Pause. Tippe auf „Weiter sprechen“, wenn du noch etwas hast.')}});
 
 // Schnellzugriffe vom Startbildschirm: ?liste=main öffnet eine Liste, ?sprechen=1 die Spracheingabe
-function start(){ready=true;inp.disabled=false;
-  const q=new URLSearchParams(location.search),l=q.get('liste');
-  if(l||q.has('sprechen'))history.replaceState(null,'',location.pathname);
-  if(l&&lists().some(x=>x[0]===l))go(l);else render();
-  if(l)inp.focus();if(q.has('sprechen'))$('mic').click()}
+function start(){ready=true;inp.disabled=false;render();
+  shortcut(location.href);
+  // Läuft die App schon, meldet Android den Schnellzugriff hierüber statt über ein neues Laden
+  window.launchQueue?.setConsumer(p=>{if(p.targetURL)shortcut(p.targetURL)})}
+let lastCut='',cutAt=0;
+function shortcut(href){
+  const u=new URL(href),want=u.searchParams.get('liste'),talkNow=u.searchParams.has('sprechen');
+  if(!want&&!talkNow)return;
+  if(location.search)history.replaceState(null,'',location.pathname);
+  if(href===lastCut&&Date.now()-cutAt<3000)return;lastCut=href;cutAt=Date.now(); // derselbe Start kann doppelt gemeldet werden
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  if(want){ // erst die ursprüngliche Liste, sonst eine gleicher Art oder gleichen Namens (gelöscht und neu angelegt)
+    const kindOf=want==='main'?'markt':want,all=lists(),hit=all.find(l=>l[0]===want&&l[1].kind===kindOf)||all.find(l=>l[1].kind===kindOf)||all.find(l=>norm(l[1].name)===norm(KIND[kindOf]?.label||want))||all.find(l=>l[0]===want);
+    if(hit){go(hit[0]);inp.focus()}else say(`Du hast keine Liste „${KIND[kindOf]?.label||want}“.`)}
+  if(talkNow)$('mic').click();
+}
 function note(t){$('note').textContent=t;$('note').hidden=!t}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return false;S.items=new Map(d.items);S.known=new Map(d.known);S.lists=new Map(d.lists||[]);cur=localStorage.getItem(KEY+'-aktiv')||'main';for(const[k,v]of d.out||[])out.set(k,v);return true}catch{return false}}
 async function boot(){
