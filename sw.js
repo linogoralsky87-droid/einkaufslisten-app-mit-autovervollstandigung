@@ -1,5 +1,5 @@
 // Sofort aus dem Zwischenspeicher starten, im Hintergrund aktualisieren.
-const C='einkaufsliste-v19',FILES=['./','manifest.webmanifest','bilder.svg','gerichte.txt','symbol-180.png','symbol-192.png','symbol-512.png'];
+const C='einkaufsliste-v20',FILES=['./','manifest.webmanifest','bilder.svg','gerichte.txt','symbol-180.png','symbol-192.png','symbol-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('einkaufsliste-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
