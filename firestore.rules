@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /listen/{id} {
+      function gueltig() {
+        let d = request.resource.data;
+        return id.matches('^[A-Za-z0-9_-]{22}$')
+          && d.keys().hasOnly(['name', 'kind', 'color', 'pic', 'look', 'items'])
+          && d.keys().hasAll(['name', 'items'])
+          && d.name is string && d.name.size() <= 60
+          && d.items is map && d.items.size() <= 1000;
+      }
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if gueltig();
+      allow delete: if true;
+    }
+  }
+}

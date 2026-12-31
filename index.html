@@ -25,6 +25,7 @@ nav small{font-size:14px;font-weight:500;margin-left:6px;opacity:.8}
 .top{display:flex;align-items:center;gap:10px;margin-top:4px;height:48px}
 .top>div:nth-child(2){flex:1}
 h1{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tabs .duo{width:16px;height:16px;margin-inline-start:6px;vertical-align:-3px}#lshare{width:100%;min-height:48px;margin-bottom:16px;background:var(--line);font-weight:600}#slink{margin-bottom:8px}#sstop{color:var(--red);font-weight:600}
 #tabs button,.top{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #tabs .lift{position:relative;z-index:2;box-shadow:0 0 0 3px #17171a;cursor:grabbing}#tabs .lift:not([aria-current=true]){background:#fff;color:#17171a}#tabs .lift[aria-current=true]{box-shadow:0 0 0 3px #fff}
 #rename{flex:none;width:44px;padding:0;display:grid;place-items:center;background:#fff6}
@@ -130,10 +131,11 @@ dialog h3{font-size:15px;margin:14px 0 4px;color:var(--mute);font-weight:600}
 <form id="add" autocomplete="off"><input id="new" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" aria-label="Artikel hinzufügen" autocapitalize="sentences" enterkeyhint="done" maxlength="300" disabled><button id="mic" type="button" aria-label="Einsprechen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button id="plus" class="main" aria-label="Hinzufügen">+</button><ul id="sug" role="listbox" aria-label="Vorschläge" hidden></ul></form>
 <main><p id="note" hidden></p><div id="chips" aria-label="Schnell hinzufügen"></div><div id="list"></div></main>
 <div id="toast" role="status" hidden><span></span><button type="button">Rückgängig</button></div>
-<dialog id="dl" aria-labelledby="dlh"><form id="lform" autocomplete="off"><h2 id="dlh" tabindex="-1" style="outline:0"></h2><div id="lprev" aria-hidden="true"><span id="lpic" style="display:contents"></span><span id="lpname"></span></div><label for="lname">Name</label><input type="text" id="lname" maxlength="40" placeholder="z. B. Möbelhaus">
+<dialog id="dl" aria-labelledby="dlh"><form id="lform" autocomplete="off"><h2 id="dlh" tabindex="-1" style="outline:0"></h2><div id="lprev" aria-hidden="true"><span id="lpic" style="display:contents"></span><span id="lpname"></span></div><button type="button" id="lshare"></button><label for="lname">Name</label><input type="text" id="lname" maxlength="40" placeholder="z. B. Möbelhaus">
 <fieldset><legend>Art der Liste (bestimmt die Vorschläge)</legend><div id="kinds"></div></fieldset>
 <fieldset><legend>Farbe</legend><div id="colors" class="opts"></div></fieldset><fieldset><legend>Bild</legend><div id="pics" class="opts"></div></fieldset><fieldset><legend>Muster</legend><div id="looks" class="opts"></div></fieldset>
 <div class="acts"><button class="main" type="submit">Speichern</button><button type="button" id="lcancel">Abbrechen</button><button type="button" id="mempty">Alle Artikel entfernen</button><button type="button" id="ldel" class="del">Liste löschen</button></div></form></dialog>
+<dialog id="ds" aria-labelledby="dsh"><h2 id="dsh" tabindex="-1" style="outline:0"></h2><p id="smsg" role="status"></p><input type="text" id="slink" autocomplete="off" placeholder="Link hier einfügen" aria-label="Link der geteilten Liste"><div class="acts"><button type="button" class="main" id="smain"></button><button type="button" id="scopy">Link kopieren</button><button type="button" id="sstop"></button><button type="button" id="sclose">Schließen</button></div></dialog>
 <dialog id="di" aria-labelledby="dih"><form id="iform" autocomplete="off"><h2 id="dih">Artikel bearbeiten</h2><label for="iname">Artikel</label><input type="text" id="iname" maxlength="120">
 <fieldset><legend>Menge</legend><div id="step"><button type="button" id="iminus" aria-label="Weniger">−</button><input type="text" id="inum" inputmode="decimal" maxlength="7" placeholder="–" aria-label="Anzahl"><button type="button" id="iplus" aria-label="Mehr">+</button></div><div id="iunits" class="pick" role="group" aria-label="Einheit"></div></fieldset>
 <label for="inote">Marke oder Notiz</label><input type="text" id="inote" maxlength="80" placeholder="z. B. eine bestimmte Marke"><div id="inotes" class="pick" role="group" aria-label="Zuletzt benutzt"></div>
@@ -403,21 +405,22 @@ const text=i=>(i.qty?i.qty.replace('×','x')+' ':'')+i.name;
 
 const $=id=>document.getElementById(id),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 const inp=$('new'),sug=$('sug'),toast=$('toast');
-const COLS=['items','known','lists','dishes'],S={items:new Map(),known:new Map(),lists:new Map(),dishes:new Map()},out=new Map(),sending=new Set(),CLOUD=!!window.claude?.use;
+const COLS=['items','known','lists','dishes'],S={items:new Map(),known:new Map(),lists:new Map(),dishes:new Map()},out=new Map(),push=new Map(),sending=new Set(),CLOUD=!!window.claude?.use;
 // Die erste Liste heißt intern "main": Einträge aus der Zeit vor mehreren Listen haben kein Feld "list" und gehören dorthin.
 const DEF=[['main',{name:'Supermarkt',kind:'markt',at:1}]];
 // Frühere Fassungen hatten zusätzlich den Baumarkt vorgegeben; wer die App schon benutzt, behält ihn
 const OLD=[...DEF,['bau',{name:'Baumarkt',kind:'bau',at:2}]];
 const lists=()=>(S.lists.size?[...S.lists]:DEF).sort((a,b)=>a[1].at-b[1].at);
 const inList=(v,id)=>(v.list||'main')===id;
-let db=null,ready=false,sel=-1,opts=[],timer,cur='main';
+let pushN=0,quiet=false,db=null,ready=false,sel=-1,opts=[],timer,cur='main';
 const here=()=>(lists().find(l=>l[0]===cur)||lists()[0]);
 const kind=()=>KIND[here()[1].kind]||KIND.frei;
 
 const KEY='einkaufsliste';
-const local=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:2,items:[...S.items],known:[...S.known],lists:[...S.lists],dishes:[...S.dishes],out:[...out]}));return true}catch{return false}};
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:2,items:[...S.items],known:[...S.known],lists:[...S.lists],dishes:[...S.dishes],push:[...push.keys()],out:[...out]}));return true}catch{return false}};
 // v = Dokumentinhalt, null = löschen. Alles landet zuerst auf dem Gerät; "out" merkt sich, was noch online übertragen werden muss.
 function write(col,id,v){
+  track(col,id,v,S[col].get(id));
   v?S[col].set(id,v):S[col].delete(id);
   if(CLOUD)out.set(col+'/'+id,v);
   if(!local()&&!db)say('Auf diesem Gerät kann nichts gespeichert werden.');
@@ -525,7 +528,7 @@ function render(){
   if(!ready)return;
   const focus=document.activeElement?.id,[id,L]=here(),K=kind();cur=id;
   const all=[...S.items].filter(([,i])=>inList(i,cur)),open=all.filter(([,i])=>!i.done).sort((a,b)=>a[1].at-b[1].at),done=all.filter(([,i])=>i.done).sort((a,b)=>b[1].at-a[1].at);
-  $('tabs').replaceChildren(...lists().map(([lid,l])=>{const n=[...S.items.values()].filter(i=>inList(i,lid)&&!i.done).length,b=el('button',{type:'button',id:'t'+lid,onclick:()=>{if(!held)go(lid)}},l.name);if(n){const s=el('small',{textContent:n});s.setAttribute('aria-label',n+' offen');b.append(s)}b.setAttribute('aria-current',String(lid===cur));return b}),el('button',{type:'button',id:'tnew',textContent:'+ Neue Liste',onclick:()=>listDialog(null)}));
+  $('tabs').replaceChildren(...lists().map(([lid,l])=>{const n=[...S.items.values()].filter(i=>inList(i,lid)&&!i.done).length,b=el('button',{type:'button',id:'t'+lid,onclick:()=>{if(!held)go(lid)}},l.name);if(n){const s=el('small',{textContent:n});s.setAttribute('aria-label',n+' offen');b.append(s)}if(l.share){const s=el('span');s.innerHTML='<svg class="duo" viewBox="0 0 20 20" fill="currentColor" role="img" aria-label="geteilt"><circle cx="7" cy="6.500" r="3.200"/><path d="M1 17c0-4 2.500-6 6-6s6 2 6 6z"/><circle cx="14" cy="7.500" r="2.600"/><path d="M14.500 17H19c0-3.500-1.800-5.300-4.800-5.300q-.8 0-1.400.2 1.700 1.900 1.700 5.100z"/></svg>';b.append(s.firstChild)}b.setAttribute('aria-current',String(lid===cur));return b}),el('button',{type:'button',id:'tnew',textContent:'+ Neue Liste',onclick:()=>listDialog(null)}));
   $('title').textContent=L.name;
   const face=[cur,L.kind,L.color,L.pic,L.look].join();if(shown!==face){shown=face;const c=colorOf(L);document.documentElement.style.setProperty('--c',c);document.querySelector('meta[name=theme-color]').content=c;$('pic').replaceChildren(picOf(L));document.querySelector('header').dataset.look=LOOKS[L.look]?L.look:'';inp.placeholder=`z. B. ${K.eg}`;const t=$('t'+cur),n=$('tabs');n.scrollLeft=t.offsetLeft-n.offsetLeft-16}
   $('count').textContent=open.length?`Noch ${open.length} offen`:all.length?'Alles erledigt':'Noch nichts notiert';
@@ -560,7 +563,7 @@ function preview(){const l=chosen();$('dl').style.setProperty('--c',colorOf(l));
 $('lform').addEventListener('input',()=>preview());
 function listDialog(id){lid=id;const l=id?lists().find(l=>l[0]===id)[1]:{name:'',kind:'frei'},f=$('lform').elements;$('lform').reset();$('dlh').textContent=id?'Liste bearbeiten':'Neue Liste';$('lname').value=l.name;$('k'+(KIND[l.kind]?l.kind:'frei')).checked=true;
   const set=(n,v)=>[...f[n]].forEach(i=>i.checked=i.value===v);set('color',COLORS[l.color]?l.color:'');set('pic',FACES[l.pic]?l.pic:'');set('look',LOOKS[l.look]?l.look:'');preview();
-  $('ldel').hidden=!id||lists().length<2;$('mempty').hidden=!id||![...S.items.values()].some(v=>inList(v,id));$('dl').showModal();$('pics').scrollTop=0;$('dl').scrollTop=0;(id?$('dlh'):$('lname')).focus()}
+  $('ldel').hidden=!id||lists().length<2;$('mempty').hidden=!id||![...S.items.values()].some(v=>inList(v,id));$('lshare').hidden=CLOUD;$('lshare').textContent=!id?'Geteilte Liste über einen Link hinzufügen':l.share?'Geteilt: Link und Einstellungen':'Liste teilen';$('dl').showModal();$('pics').scrollTop=0;$('dl').scrollTop=0;(id?$('dlh'):$('lname')).focus()}
 $('rename').onclick=()=>ready&&listDialog(cur);
 // Listen sortieren: Reiter gedrückt halten, bis er hervorgehoben ist, dann ziehen
 let held=false;
@@ -596,7 +599,8 @@ $('lform').onsubmit=e=>{e.preventDefault();const look=chosen(),k=look.kind,name=
   if(lid)write('lists',lid,{...S.lists.get(lid),name,...look});else{lid='l'+crypto.randomUUID().slice(0,8);write('lists',lid,{name,...look,at:stamp()})}
   $('dl').close();go(lid)};
 $('ldel').onclick=()=>{keep();const id=lid,old=[['lists',id,S.lists.get(id)],...['items','known'].flatMap(c=>[...S[c]].filter(([,v])=>inList(v,id)).map(([k,v])=>[c,k,v]))];
-  old.forEach(([c,k])=>write(c,k,null));$('dl').close();go(id===cur?lists()[0][0]:cur);say(`Liste „${old[0][2].name}“ gelöscht`,()=>{old.forEach(a=>write(...a));go(id)})};
+  const wait=[...push.keys()].filter(k=>k.startsWith(id+'/'));wait.forEach(k=>push.delete(k));
+  old.forEach(([c,k])=>write(c,k,null));$('dl').close();go(id===cur?lists()[0][0]:cur);say(`Liste „${old[0][2].name}“ ${old[0][2].share?'auf diesem Handy ':''}gelöscht`,()=>{quiet=true;old.forEach(a=>write(...a));quiet=false;wait.forEach(k=>push.set(k,++pushN));local();go(id);kick(id)})};
 
 // Gesprochenes in einzelne Artikel zerlegen. Die Erkennung liefert meist keine Kommas, schreibt Hauptwörter aber groß.
 const WORDS={ein:1,eine:1,einen:1,einem:1,eins:1,zwei:2,zwo:2,drei:3,vier:4,'fünf':5,sechs:6,sieben:7,acht:8,neun:9,zehn:10,elf:11,'zwölf':12,zwanzig:20,halbes:'0,5',halber:'0,5',halben:'0,5',halbe:'0,5',anderthalb:'1,5',hundert:100};
@@ -851,6 +855,100 @@ $('vdone').onclick=()=>{if(step==='ask')return accept();
 $('dv').oncancel=e=>{if(step!=='ask'&&draft.length){e.preventDefault();finish()}};
 $('dv').onclose=()=>{if($('dv').open)return;halt();if(hand){hand=false;return}
   if(draft.length){const d=draft,l=draftList;draft=[];say(`${pieces(d.length)} nicht hinzugefügt`,()=>commit(d,l),'Doch hinzufügen')}};
+// ---- Geteilte Listen ----
+// Jede geteilte Liste ist ein Dokument in Firestore: listen/<zufällige Kennung>. Wer die Kennung (den Link) hat, darf sie lesen und ändern.
+// Jeder Artikel ist ein eigenes Feld, daher überschreiben sich zwei Handys nur, wenn sie denselben Artikel ändern.
+// "push" merkt sich, was noch hinauf muss, auch über einen Neustart und ohne Internet.
+const HUB='https://firestore.googleapis.com/v1/',DOCS='projects/einkaufsliste-58823/databases/(default)/documents',META=['name','kind','color','pic','look'];
+const busy=new Set(),soon=new Map();let used=Date.now(),blocked=0;
+const shareId=t=>/(?:teilen=|^)([A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/.exec(String(t).trim())?.[1]||null;
+const shareLink=id=>location.origin+location.pathname+'#teilen='+id;
+const newId=()=>btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function hub(path,body){const c=new AbortController,t=setTimeout(()=>c.abort(),12000);try{const q=await fetch(HUB+DOCS+path,{cache:'no-store',signal:c.signal,...body&&{method:'POST',body:JSON.stringify(body)}});return{status:q.status,ok:q.ok,data:await q.json().catch(()=>null)}}finally{clearTimeout(t)}}
+const str=v=>({stringValue:String(v||'')}),packItem=({list,...i})=>({stringValue:JSON.stringify(i)});
+function track(col,id,v,was){
+  if(quiet)return;
+  if(col==='items'){const l=(v||was)?.list||'main';if(S.lists.get(l)?.share)mark(l,id)}
+  else if(col==='lists'&&v?.share&&was?.share===v.share&&META.some(k=>(v[k]||'')!==(was[k]||'')))mark(id,'*')}
+function mark(l,k){push.set(l+'/'+k,++pushN);kick(l)}
+function kick(l){clearTimeout(soon.get(l));soon.set(l,setTimeout(()=>sync(l),300))}
+const commit1=w=>hub(':commit',{writes:[w]});
+// Nimmt nur an, was die App kennt; der Inhalt kommt von anderen Geräten
+function readDoc(d){
+  const f=d?.fields||{},t=(k,n)=>String(f[k]?.stringValue||'').slice(0,n),kind=Object.hasOwn(KIND,t('kind',20))?t('kind',20):'frei',items=new Map();
+  for(const[id,v]of Object.entries(f.items?.mapValue?.fields||{})){if(!/^[\w-]{1,64}$/.test(id))continue;try{const i=JSON.parse(v.stringValue),name=String(i.name||'').trim().slice(0,120);if(!name)continue;const o={name,qty:String(i.qty||'').slice(0,40),done:!!i.done,at:Number(i.at)||0};if(i.note)o.note=String(i.note).slice(0,80);items.set(id,o)}catch{}}
+  const own=(set,k)=>Object.hasOwn(set,t(k,30))?t(k,30):'';
+  return{meta:{name:t('name',40)||KIND[kind].label,kind,color:own(COLORS,'color'),pic:own(FACES,'pic'),look:own(LOOKS,'look')},items}}
+const same=(a,b)=>a.name===b.name&&(a.qty||'')===b.qty&&!!a.done===b.done&&a.at===b.at&&(a.note||'')===(b.note||'');
+function merge(id,doc){
+  const{meta,items}=readDoc(doc);let changed=false;const l=S.lists.get(id);
+  if(!push.has(id+'/*')&&META.some(k=>(l[k]||'')!==(meta[k]||''))){S.lists.set(id,{...l,...meta});changed=true;ownManifest()}
+  for(const[k,i]of items){if(push.has(id+'/'+k))continue;const o=S.items.get(k);if(o&&!inList(o,id))continue;if(!o||!same(o,i)){S.items.set(k,{...i,list:id});changed=true}}
+  for(const[k,o]of S.items)if(inList(o,id)&&!items.has(k)&&!push.has(id+'/'+k)){S.items.delete(k);changed=true}
+  return changed}
+async function sync(id){
+  const l=S.lists.get(id);if(!l?.share||busy.has(id)||!navigator.onLine)return;
+  busy.add(id);let again=false,wrote=true;
+  try{
+    const mine=[...push].filter(([k])=>k.startsWith(id+'/'));
+    if(mine.length){const paths=[],fields={},items={};
+      for(const[k]of mine){const x=k.slice(id.length+1);if(x==='*')for(const m of META){paths.push(m);fields[m]=str(l[m])}else{paths.push('items.`'+x+'`');const i=S.items.get(x);if(i)items[x]=packItem(i)}}
+      if(Object.keys(items).length)fields.items={mapValue:{fields:items}};
+      const w=await commit1({update:{name:`${DOCS}/listen/${l.share}`,fields},updateMask:{fieldPaths:paths},currentDocument:{exists:true}});
+      if(w.ok){for(const[k,n]of mine)if(push.get(k)===n)push.delete(k);local()}else{wrote=false;if(w.status!==404)blocked=Date.now()+15000}}
+    const g=await hub('/listen/'+l.share),now=S.lists.get(id);
+    if(now?.share!==l.share)return;
+    if(g.status===404){unshare(id);render();say(`„${now.name}“ wird nicht mehr geteilt. Du behältst deine Kopie.`);return}
+    if(!g.ok){blocked=Date.now()+(g.status===429?60000:15000);return}
+    if(document.querySelector('#tabs .lift'))return;
+    if(merge(id,g.data)){local();render()}
+    again=wrote&&[...push.keys()].some(k=>k.startsWith(id+'/')); // während des Abgleichs kam noch etwas dazu
+  }catch{}finally{busy.delete(id);if(again)kick(id)}
+}
+function unshare(id){const{share,own,...l}=S.lists.get(id);for(const k of[...push.keys()])if(k.startsWith(id+'/'))push.delete(k);S.lists.set(id,l);local()}
+// Offene Liste alle 3 Sekunden abgleichen, andere seltener; bei Untätigkeit langsamer, im Hintergrund gar nicht
+function shareLoop(){
+  let n=0;const all=()=>{blocked=0;for(const[id,l]of S.lists)if(l.share)sync(id)};
+  setInterval(()=>{n++;if(document.hidden||Date.now()<blocked)return;const slow=Date.now()-used>180000;for(const[id,l]of S.lists)if(l.share&&(id===cur?!slow||n%5===0:n%10===0))sync(id)},3000);
+  for(const e of['pointerdown','keydown'])addEventListener(e,()=>used=Date.now(),{passive:true});
+  addEventListener('online',all);document.addEventListener('visibilitychange',()=>{if(!document.hidden){used=Date.now();all()}});all()}
+let sid=null,found1=null,sure=false;
+const SERR='Das hat gerade nicht geklappt. Prüfe deine Internetverbindung und versuche es noch einmal.';
+function shareDialog(mode,title,msg,main,{copy=false,stop='',link=false}={}){
+  $('ds').dataset.mode=mode;$('dsh').textContent=title;$('smsg').textContent=msg;$('smain').textContent=main;$('smain').hidden=!main;$('smain').disabled=false;$('scopy').hidden=!copy;$('sstop').hidden=!stop;$('sstop').textContent=stop;$('slink').hidden=!link;sure=false;
+  if(!$('ds').open)$('ds').showModal();if(!link)$('dsh').focus()}
+function shareList(id,note){sid=id;const l=S.lists.get(id)||lists().find(x=>x[0]===id)[1];
+  if(!l.share)return shareDialog('new',`„${l.name}“ teilen`,'Du bekommst einen Link zum Verschicken. Wer ihn hat, sieht diese Liste und kann sie ändern. Die Liste wird dafür im Internet bei Google gespeichert. Deine anderen Listen bleiben nur auf deinem Handy.','Link erstellen');
+  shareDialog('shared',`„${l.name}“ ist geteilt`,note||'Verschicke den Link an alle, die mitmachen sollen. Gib ihn nur Leuten, denen du vertraust: Jeder mit dem Link kann die Liste ändern.','Link verschicken',{copy:true,stop:l.own?'Teilen beenden':'Nicht mehr mitmachen'})}
+async function sendLink(){const l=S.lists.get(sid);if(!navigator.share)return copyLink();try{await navigator.share({title:l.name,text:`Unsere Liste „${l.name}“`,url:shareLink(l.share)})}catch(e){if(e.name!=='AbortError'&&e.name!=='NotAllowedError')copyLink()}}
+async function copyLink(){const u=shareLink(S.lists.get(sid).share);try{await navigator.clipboard.writeText(u);$('smsg').textContent='Der Link ist kopiert. Füge ihn zum Beispiel in eine Nachricht ein.'}catch{$('smsg').textContent='Kopiere diesen Link: ';$('slink').hidden=false;$('slink').value=u;$('slink').select()}}
+async function createShare(){
+  keep();const id=sid,l=S.lists.get(id),share=newId(),items={};for(const[k,i]of S.items)if(inList(i,id))items[k]=packItem(i);
+  const fields={items:{mapValue:{fields:items}}};for(const m of META)fields[m]=str(l[m]);$('smain').disabled=true;$('smsg').textContent='Einen Moment …';
+  const sent=new Map([...S.items].filter(([,i])=>inList(i,id)));let q=null;try{q=await commit1({update:{name:`${DOCS}/listen/${share}`,fields},currentDocument:{exists:false}})}catch{}
+  $('smain').disabled=false;if(!q?.ok){$('smsg').textContent=q?.status===403?'Das Teilen ist noch nicht freigeschaltet.':SERR;return}
+  quiet=true;write('lists',id,{...S.lists.get(id),share,own:true});quiet=false;
+  for(const[k,i]of S.items)if(inList(i,id)&&sent.get(k)!==i)mark(id,k);for(const k of sent.keys())if(!S.items.has(k))mark(id,k);
+  render();if($('ds').open){shareList(id);sendLink()}}
+async function stopShare(){
+  const l=S.lists.get(sid);
+  if(!sure){sure=true;$('smsg').textContent=l.own?'Der Link funktioniert dann nicht mehr und die Liste wird im Internet gelöscht. Alle behalten ihre Kopie, sehen aber keine Änderungen der anderen mehr.':'Du behältst deine Kopie, siehst aber keine Änderungen der anderen mehr.';$('sstop').textContent=l.own?'Ja, Teilen beenden':'Ja, nicht mehr mitmachen';return}
+  if(l.own){$('sstop').disabled=true;let q=null;try{q=await commit1({delete:`${DOCS}/listen/${l.share}`})}catch{}$('sstop').disabled=false;if(!q?.ok){$('smsg').textContent=SERR;return}}
+  if(S.lists.get(sid)?.share)unshare(sid);$('ds').close();render();say(`„${l.name}“ wird nicht mehr geteilt.`)}
+async function openShared(id){
+  const have=[...S.lists].find(([,l])=>l.share===id);if(have){$('ds').close();go(have[0]);return say(`„${have[1].name}“ ist schon bei dir.`)}
+  shareDialog('wait','Geteilte Liste','Die Liste wird geladen …','');let q=null;try{q=await hub('/listen/'+id)}catch{}
+  if(!$('ds').open)return;
+  if(q?.status===404)return shareDialog('end','Geteilte Liste','Diese Liste gibt es nicht mehr. Bitte lass dir einen neuen Link schicken.','');
+  if(!q?.ok){found1={id};return shareDialog('retry','Geteilte Liste',SERR,'Noch einmal versuchen')}
+  const d=readDoc(q.data),n=[...d.items.values()].filter(i=>!i.done).length;found1={id,doc:q.data};
+  shareDialog('join',`„${d.meta.name}“ hinzufügen?`,`Jemand teilt diese Liste mit dir (${n===1?'1 offener':n+' offene'} Artikel). Was du änderst, sehen alle, die mitmachen.`,'Ja, hinzufügen')}
+function joinShared(){const{id,doc}=found1,l='l'+crypto.randomUUID().slice(0,8),{meta}=readDoc(doc);keep();quiet=true;write('lists',l,{...meta,share:id,at:stamp()});quiet=false;merge(l,doc);local();$('ds').close();go(l);say(`„${meta.name}“ hinzugefügt`)}
+$('smain').onclick=()=>({new:createShare,shared:sendLink,join:joinShared,retry:()=>openShared(found1.id),paste(){const id=shareId($('slink').value);if(id)openShared(id);else $('smsg').textContent='Das ist kein Link zu einer geteilten Liste. Kopiere bitte den ganzen Link.'}})[$('ds').dataset.mode]();
+$('scopy').onclick=copyLink;$('sstop').onclick=stopShare;$('sclose').onclick=()=>$('ds').close();
+$('lshare').onclick=()=>{const id=lid;if(!id){$('dl').close();$('slink').value='';shareDialog('paste','Geteilte Liste hinzufügen','Füge den Link ein, den du bekommen hast.','Weiter',{link:true});return $('slink').focus()}
+  $('lform').requestSubmit();shareList(id)};
+
 // Tippen neben ein Fenster verlässt es. Wurde darin schon etwas geändert, lässt es sich kurz wieder öffnen.
 document.querySelectorAll('dialog').forEach(d=>{
   let from=false,dirty=false;const form=e=>e.target.closest('form'),outside=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
@@ -864,13 +962,15 @@ document.querySelectorAll('dialog').forEach(d=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&on){halt();if(draft.length)return ask();mode('off','Pause. Tippe auf „Weiter sprechen“, wenn du noch etwas hast.')}});
 
 // Schnellzugriffe vom Startbildschirm: ?liste=main öffnet eine Liste, ?sprechen=1 die Spracheingabe
-function start(){ready=true;inp.disabled=false;render();
+function start(){ready=true;inp.disabled=false;render();shareLoop();addEventListener('hashchange',()=>shortcut(location.href));
   shortcut(location.href);
   // Läuft die App schon, meldet Android den Schnellzugriff hierüber statt über ein neues Laden
   window.launchQueue?.setConsumer(p=>{if(p.targetURL)shortcut(p.targetURL)})}
 let lastCut='',cutAt=0;
 function shortcut(href){
-  const u=new URL(href),want=u.searchParams.get('liste'),talkNow=u.searchParams.has('sprechen');
+  const u=new URL(href),shared=shareId(u.hash);
+  if(shared){history.replaceState(null,'',location.pathname);if(href===lastCut&&Date.now()-cutAt<3000)return;lastCut=href;cutAt=Date.now();document.querySelectorAll('dialog[open]').forEach(d=>d.close());openShared(shared);return}
+  const want=u.searchParams.get('liste'),talkNow=u.searchParams.has('sprechen');
   if(!want&&!talkNow)return;
   if(location.search)history.replaceState(null,'',location.pathname);
   if(href===lastCut&&Date.now()-cutAt<3000)return;lastCut=href;cutAt=Date.now(); // derselbe Start kann doppelt gemeldet werden
@@ -881,7 +981,7 @@ function shortcut(href){
   if(talkNow)$('mic').click();
 }
 function note(t){$('note').textContent=t;$('note').hidden=!t}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return false;S.items=new Map(d.items);S.known=new Map(d.known);S.lists=new Map(d.lists?.length||d.v?d.lists:OLD);S.dishes=new Map(d.dishes||[]);cur=localStorage.getItem(KEY+'-aktiv')||'main';for(const[k,v]of d.out||[])out.set(k,v);return true}catch{return false}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(!d)return false;S.items=new Map(d.items);S.known=new Map(d.known);S.lists=new Map(d.lists?.length||d.v?d.lists:OLD);S.dishes=new Map(d.dishes||[]);cur=localStorage.getItem(KEY+'-aktiv')||'main';for(const k of d.push||[])push.set(k,++pushN);for(const[k,v]of d.out||[])out.set(k,v);return true}catch{return false}}
 async function boot(){
   const had=load();
   if(!CLOUD){start();pwa();return}
