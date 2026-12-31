@@ -42,12 +42,13 @@ main{padding-top:10px;padding-bottom:40px}
 #chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}#chips::-webkit-scrollbar{display:none}
 #chips button{flex:none;white-space:nowrap;background:var(--card);border-radius:22px;font-size:15px;font-weight:500;padding:0 14px}
 h2{font-size:15px;font-weight:600;color:var(--mute);margin:14px 0 6px 6px}
-main ul{list-style:none;margin:0;padding:0 6px 0 4px;background:var(--card);border-radius:20px}
+main ul{list-style:none;margin:0;padding:0 2px 0 4px;background:var(--card);border-radius:20px}
 main li{display:flex;align-items:center}
 main li+li{border-top:1px solid var(--line)}
-.tick{display:grid;place-items:center;width:50px;min-height:54px;flex:none;cursor:pointer}
-.open{flex:1;display:flex;align-items:center;gap:12px;min-height:54px;padding:5px 10px 5px 2px;font-size:18px;text-align:start;border-radius:12px}
-.open small{display:block;font-size:15px;color:var(--mute)}
+.tick{flex:1;display:flex;align-items:center;gap:12px;min-height:54px;padding:5px 4px 5px 11px;font-size:18px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.tick small{display:block;font-size:15px;color:var(--mute)}
+.more{flex:none;width:46px;min-height:54px;padding:0;display:grid;place-items:center;color:var(--mute);opacity:.6}.more svg{width:18px;height:18px}
+.more:hover,.more:focus-visible{opacity:1}
 .name{flex:1;overflow-wrap:anywhere}
 .qty{font-weight:600;font-size:15px;background:var(--line);border-radius:10px;padding:3px 10px;white-space:nowrap}
 .tick input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--mute);border-radius:50%;display:grid;place-items:center;cursor:pointer}
@@ -446,10 +447,11 @@ $('add').onsubmit=e=>{e.preventDefault();submit(inp.value)};
 function toggle(id){const i=S.items.get(id);if(i)write('items',id,{...i,done:!i.done,at:stamp()});render()}
 function remove(ids,msg){const old=ids.map(id=>[id,S.items.get(id)]).filter(o=>o[1]);old.forEach(([id])=>write('items',id,null));say(msg,()=>old.forEach(([id,v])=>write('items',id,v)))}
 function row([id,i]){
-  const c=el('input',{type:'checkbox',id:'c'+id,checked:!!i.done,onchange:()=>toggle(id)});c.setAttribute('aria-label',i.name+' abhaken');
-  const n=el('span',{className:'name',textContent:i.name}),b=el('button',{type:'button',id:'e'+id,className:'open',onclick:()=>itemDialog(id)},pic(iconOf(i.name,kind())),n);
-  if(i.note)n.append(el('small',{textContent:i.note}));if(i.qty)b.append(el('span',{className:'qty',textContent:i.qty}));
-  return el('li',{className:i.done?'done':''},el('label',{className:'tick'},c),b)}
+  const c=el('input',{type:'checkbox',id:'c'+id,checked:!!i.done,onchange:()=>toggle(id)});
+  const n=el('span',{className:'name',textContent:i.name}),l=el('label',{className:'tick'},c,pic(iconOf(i.name,kind())),n);
+  if(i.note)n.append(el('small',{textContent:i.note}));if(i.qty)l.append(el('span',{className:'qty',textContent:i.qty}));
+  const b=el('button',{type:'button',id:'e'+id,className:'more',onclick:()=>itemDialog(id)});b.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l1-4.5L13.5 3 17 6.5 7.5 16z"/></svg>';b.setAttribute('aria-label',i.name+' bearbeiten');
+  return el('li',{className:i.done?'done':''},l,b)}
 
 // Menü für einen Artikel: Menge, Einheit, Marke oder Notiz. Einheit als [Einzahl, Mehrzahl, Schrittweite]
 const FOODU=[['×','×',1,'Stück'],['g','g',50],['kg','kg',.5],['ml','ml',50],['l','l',.5],['Packung','Packungen',1],['Dose','Dosen',1],['Flasche','Flaschen',1],['Glas','Gläser',1],['Becher','Becher',1],['Bund','Bund',1],['Beutel','Beutel',1],['Scheibe','Scheiben',1],['Kiste','Kisten',1]];
