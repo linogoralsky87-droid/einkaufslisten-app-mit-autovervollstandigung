@@ -26,7 +26,7 @@ nav small{font-size:14px;font-weight:500;margin-left:6px;opacity:.8}
 .top>div:nth-child(2){flex:1}
 h1{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tabs .duo{width:16px;height:16px;margin-inline-start:6px;vertical-align:-3px}#lshare,#gonly{width:100%;min-height:48px;margin-bottom:16px;background:var(--line);font-weight:600}#slink{margin-bottom:8px}#lguest{margin:0 0 16px}#sstop{color:var(--red);font-weight:600}
-#tabs button,.top{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#tabs button,.top,#chips button,#sug li{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #tabs .lift{position:relative;z-index:2;box-shadow:0 0 0 3px #17171a;cursor:grabbing}#tabs .lift:not([aria-current=true]){background:#fff;color:#17171a}#tabs .lift[aria-current=true]{box-shadow:0 0 0 3px #fff}
 #rename{flex:none;width:44px;padding:0;display:grid;place-items:center;background:#fff6}
 #dish{flex:none;display:flex;align-items:center;gap:6px;padding:0 13px 0 9px;background:#17171a;color:#fff;font-weight:600;font-size:15px}#dish .pic{width:24px;height:24px}
@@ -136,7 +136,7 @@ dialog h3{font-size:15px;margin:14px 0 4px;color:var(--mute);font-weight:600}
 <fieldset><legend>Art der Liste (bestimmt die Vorschläge)</legend><div id="kinds"></div></fieldset>
 <fieldset><legend>Farbe</legend><div id="colors" class="opts"></div></fieldset><fieldset><legend>Bild</legend><div id="pics" class="opts"></div></fieldset><fieldset><legend>Muster</legend><div id="looks" class="opts"></div></fieldset></div>
 <div class="acts"><button type="button" id="mempty">Alle Artikel entfernen</button><button type="button" id="ldel" class="del">Liste löschen</button></div><div class="foot"><button type="button" id="lcancel">Abbrechen</button><button class="main" type="submit">Speichern</button></div></form></dialog>
-<dialog id="dc" aria-labelledby="dch" aria-describedby="dcm"><h2 id="dch" tabindex="-1" style="outline:0"></h2><p id="dcm"></p><div class="acts"><button type="button" id="cyes">Ja, Liste löschen</button><button type="button" id="cno">Nein, behalten</button></div></dialog>
+<dialog id="dc" aria-labelledby="dch" aria-describedby="dcm"><h2 id="dch" tabindex="-1" style="outline:0"></h2><p id="dcm"></p><div class="acts"><button type="button" id="cyes"></button><button type="button" id="cno">Nein, behalten</button></div></dialog>
 <dialog id="ds" aria-labelledby="dsh"><h2 id="dsh" tabindex="-1" style="outline:0"></h2><p id="smsg" role="status"></p><input type="text" id="slink" autocomplete="off" placeholder="Link hier einfügen" aria-label="Link der geteilten Liste"><div class="acts"><button type="button" class="main" id="smain"></button><button type="button" id="scopy">Link kopieren</button><button type="button" id="sstop"></button><button type="button" id="sclose">Schließen</button></div></dialog>
 <dialog id="di" aria-labelledby="dih"><form id="iform" autocomplete="off"><h2 id="dih">Artikel bearbeiten</h2><label for="iname">Artikel</label><input type="text" id="iname" maxlength="120">
 <fieldset><legend>Menge</legend><div id="step"><button type="button" id="iminus" aria-label="Weniger">−</button><input type="text" id="inum" inputmode="decimal" maxlength="7" placeholder="–" aria-label="Anzahl"><button type="button" id="iplus" aria-label="Mehr">+</button></div><div id="iunits" class="pick" role="group" aria-label="Einheit"></div></fieldset>
@@ -452,7 +452,7 @@ let last=0;const stamp=()=>last=Math.max(Date.now(),last+1);
 function addOne(p){
   const{name:n,qty}=p;if(!n)return;
   const key=norm(n),name=kind().byKey.get(key)?.name||n[0].toUpperCase()+n.slice(1);
-  const s=knownId(key),k=S.known.get(s);write('known',s,{...k,name,n:(k?.n||0)+1,list:cur});
+  const s=knownId(key),k=S.known.get(s);write('known',s,{...k,name,n:(k?.n||0)+1,list:cur,hide:false});
   const old=[...S.items].find(([,i])=>inList(i,cur)&&norm(i.name)===key);
   if(old){const[id,i]=old;
     if(!i.done&&(!qty||qty===i.qty)){say(`${i.name} steht schon auf der Liste.`);return{id,prev:i,now:i}}
@@ -468,7 +468,7 @@ function suggest(){
   opts=!q||/^\d/.test(q)?[]:pool().map(g=>({g,r:g.key.startsWith(q)?0:g.key.split(/[ -]/).some(w=>w.startsWith(q))?1:q.length>1&&g.key.includes(q)?2:9})).filter(o=>o.r<9).sort((a,b)=>a.r-b.r||b.g.n-a.g.n||a.g.name.length-b.g.name.length||a.g.name.localeCompare(b.g.name,'de')).slice(0,16).map(o=>o.g);
   if(foodList()&&q.length>2){const d=allDishes().filter(d=>d.keys.some(k=>k.startsWith(q))).slice(0,2),exact=d.some(d=>d.keys.includes(q));opts.splice(exact?0:3,0,...d.map(dish=>({dish,name:dish.name})))}
   const open=new Set([...S.items.values()].filter(i=>inList(i,cur)&&!i.done).map(i=>norm(i.name)));
-  const K=kind();sug.replaceChildren(...opts.map((g,i)=>{const li=el('li',{id:'o'+i,onclick:()=>pick(i)},pic(g.dish?'pot-of-food':iconOf(g.name,K)),el('span',{textContent:g.dish?'Zutaten für '+g.name:g.name}),el('small',{textContent:g.dish?'Gericht':open.has(g.key)?'schon auf der Liste':g.cat===OTHER?'':g.cat}));li.setAttribute('role','option');li.setAttribute('aria-selected','false');return li}));
+  const K=kind();sug.replaceChildren(...opts.map((g,i)=>{const li=el('li',{id:'o'+i,onclick:()=>pick(i)},pic(g.dish?'pot-of-food':iconOf(g.name,K)),el('span',{textContent:g.dish?'Zutaten für '+g.name:g.name}),el('small',{textContent:g.dish?'Gericht':open.has(g.key)?'schon auf der Liste':g.cat===OTHER?'':g.cat}));if(!g.dish&&!K.byKey.has(g.key))li.dataset.n=g.name;li.setAttribute('role','option');li.setAttribute('aria-selected','false');return li}));
   sug.hidden=!opts.length;inp.setAttribute('aria-expanded',String(!!opts.length));inp.removeAttribute('aria-activedescendant');
 }
 function close(){opts=[];sel=-1;sug.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant')}
@@ -539,8 +539,8 @@ function render(){
   if(!open.length)o.push(el('div',{id:'empty'},el('strong',{textContent:done.length?'Alles erledigt.':'Die Liste ist leer.'}),done.length?'Du kannst die abgehakten Artikel entfernen oder neue notieren.':'Tippe oben etwas ein oder tippe auf das Mikrofon und sprich deine Artikel nacheinander ein.'));
   if(done.length)o.push(el('div',{className:'bar'},el('h2',{textContent:`Abgehakt (${done.length})`}),el('button',{id:'clear',type:'button',textContent:'Alle entfernen',onclick(){remove(done.map(d=>d[0]),done.length+' Artikel entfernt');render()}})),el('ul',{},...done.map(row)));
   $('list').replaceChildren(...o);
-  const on=new Set(all.map(([,i])=>norm(i.name))),fav=[...S.known.values()].filter(k=>inList(k,cur)).sort((a,b)=>b.n-a.n).map(k=>k.name);
-  $('chips').replaceChildren(...[...new Set([...fav,...K.top.split(',')])].filter(n=>n&&!on.has(norm(n))).slice(0,6).map(n=>{const b=el('button',{type:'button',onclick(){addOne({name:n,qty:''});render()}},pic(iconOf(n,K)),n);b.setAttribute('aria-label',n+' hinzufügen');return b}));
+  const on=new Set(all.map(([,i])=>norm(i.name))),mine=[...S.known.values()].filter(k=>inList(k,cur)),gone=new Set(mine.filter(k=>k.hide).map(k=>norm(k.name))),fav=mine.sort((a,b)=>b.n-a.n).map(k=>k.name);
+  $('chips').replaceChildren(...[...new Set([...fav,...K.top.split(',')])].filter(n=>n&&!on.has(norm(n))&&!gone.has(norm(n))).slice(0,6).map(n=>{const b=el('button',{type:'button',onclick(){addOne({name:n,qty:''});render()}},pic(iconOf(n,K)),n);b.dataset.n=n;b.setAttribute('aria-label',n+' hinzufügen');return b}));
   $('dish').hidden=!foodList();
   if(focus&&document.activeElement?.id!==focus)$(focus)?.focus({preventScroll:true});
 }
@@ -604,12 +604,29 @@ $('lform').onsubmit=e=>{e.preventDefault();if(guest(lid))return $('dl').close();
   $('dl').close();go(lid)};
 // Vor dem Löschen einer Liste nachfragen; das Fenster liegt über „Liste bearbeiten“
 $('ldel').onclick=()=>{const l=lists().find(x=>x[0]===lid)[1],n=[...S.items.values()].filter(i=>inList(i,lid)).length,what=n?`Die Liste und ${n===1?'ihr Artikel werden':`ihre ${n} Artikel werden`}`:'Die Liste wird';
-  $('dch').textContent=`„${l.name}“ wirklich löschen?`;$('dcm').textContent=!l.share?what+' von diesem Handy gelöscht.':what+' nur auf diesem Handy gelöscht. Alle anderen behalten die Liste.'+(l.own?' Soll sie auch aus dem Internet verschwinden, wähle vorher „Teilen beenden“.':'');
-  $('dc').showModal();$('dch').focus()};
+  const title=`„${l.name}“ wirklich löschen?`,msg=!l.share?what+' von diesem Handy gelöscht.':what+' nur auf diesem Handy gelöscht. Alle anderen behalten die Liste.'+(l.own?' Soll sie auch aus dem Internet verschwinden, wähle vorher „Teilen beenden“.':'');
+  really(title,msg,'Ja, Liste löschen',dropList)};
+let yes=null;
+function really(title,msg,label,fn){$('dch').textContent=title;$('dcm').textContent=msg;$('cyes').textContent=label;yes=fn;$('dc').showModal();$('dch').focus()}
+$('cyes').onclick=()=>{$('dc').close();yes()};
 $('cno').onclick=()=>$('dc').close();
-$('cyes').onclick=()=>{$('dc').close();keep();const id=lid,gone=S.lists.get(id);if(gone?.share&&gone.own)rememberOwn(gone.share);const old=[['lists',id,S.lists.get(id)],...['items','known'].flatMap(c=>[...S[c]].filter(([,v])=>inList(v,id)).map(([k,v])=>[c,k,v]))];
+// Vorschlag lange drücken: nicht mehr anbieten. Eigene Wörter werden vergessen, eingebaute nur ausgeblendet.
+function dropHint(n){
+  const id=knownId(norm(n)),was=S.known.get(id)||null;
+  really(`„${n}“ nicht mehr vorschlagen?`,'Der Artikel verschwindet aus den Vorschlägen. Deine Liste ändert sich dadurch nicht. Fügst du ihn später wieder hinzu, kann er hier wieder erscheinen.','Ja, entfernen',()=>{
+    write('known',id,kind().byKey.has(norm(n))?{...was,name:n,n:0,list:cur,hide:true}:null);render();say(`„${n}“ wird nicht mehr vorgeschlagen`,()=>write('known',id,was))})}
+for(const box of[$('chips'),sug]){
+  let t=0,x=0,y=0,done=false;const of=e=>e.target.closest?.('[data-n]')?.dataset.n,stop=()=>clearTimeout(t);
+  const fire=n=>{stop();if(done||!ready||document.querySelector('dialog[open]'))return;done=true;navigator.vibrate?.(15);close();dropHint(n)};
+  box.addEventListener('pointerdown',e=>{stop();done=false;const n=of(e);if(!n||e.button||!e.isPrimary)return;x=e.clientX;y=e.clientY;t=setTimeout(()=>fire(n),500)});
+  addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x,e.clientY-y)>10)stop()},{passive:true});
+  addEventListener('pointerup',stop);addEventListener('pointercancel',stop);
+  box.addEventListener('click',e=>{if(done){done=false;e.preventDefault();e.stopPropagation()}},true);
+  box.addEventListener('contextmenu',e=>{const n=of(e);e.preventDefault();if(n)fire(n)});
+}
+function dropList(){keep();const id=lid,gone=S.lists.get(id);if(gone?.share&&gone.own)rememberOwn(gone.share);const old=[['lists',id,S.lists.get(id)],...['items','known'].flatMap(c=>[...S[c]].filter(([,v])=>inList(v,id)).map(([k,v])=>[c,k,v]))];
   const wait=[...push.keys()].filter(k=>k.startsWith(id+'/'));wait.forEach(k=>push.delete(k));
-  old.forEach(([c,k])=>write(c,k,null));$('dl').close();go(id===cur?lists()[0][0]:cur);say(`Liste „${old[0][2].name}“ ${old[0][2].share?'auf diesem Handy ':''}gelöscht`,()=>{quiet=true;old.forEach(a=>write(...a));quiet=false;wait.forEach(k=>push.set(k,++pushN));local();go(id);kick(id)})};
+  old.forEach(([c,k])=>write(c,k,null));$('dl').close();go(id===cur?lists()[0][0]:cur);say(`Liste „${old[0][2].name}“ ${old[0][2].share?'auf diesem Handy ':''}gelöscht`,()=>{quiet=true;old.forEach(a=>write(...a));quiet=false;wait.forEach(k=>push.set(k,++pushN));local();go(id);kick(id)})}
 
 // Gesprochenes in einzelne Artikel zerlegen. Die Erkennung liefert meist keine Kommas, schreibt Hauptwörter aber groß.
 const WORDS={ein:1,eine:1,einen:1,einem:1,eins:1,zwei:2,zwo:2,drei:3,vier:4,'fünf':5,sechs:6,sieben:7,acht:8,neun:9,zehn:10,elf:11,'zwölf':12,zwanzig:20,halbes:'0,5',halber:'0,5',halben:'0,5',halbe:'0,5',anderthalb:'1,5',hundert:100};
