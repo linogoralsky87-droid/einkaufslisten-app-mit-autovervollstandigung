@@ -25,7 +25,7 @@ nav small{font-size:14px;font-weight:500;margin-left:6px;opacity:.8}
 .top{display:flex;align-items:center;gap:10px;margin-top:4px;height:48px}
 .top>div:nth-child(2){flex:1}
 h1{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tabs .duo{width:16px;height:16px;margin-inline-start:6px;vertical-align:-3px}#lshare{width:100%;min-height:48px;margin-bottom:16px;background:var(--line);font-weight:600}#slink{margin-bottom:8px}#lguest{margin:0 0 16px}#sstop{color:var(--red);font-weight:600}
+#tabs .duo{width:16px;height:16px;margin-inline-start:6px;vertical-align:-3px}#lshare,#gonly{width:100%;min-height:48px;margin-bottom:16px;background:var(--line);font-weight:600}#slink{margin-bottom:8px}#lguest{margin:0 0 16px}#sstop{color:var(--red);font-weight:600}
 #tabs button,.top{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #tabs .lift{position:relative;z-index:2;box-shadow:0 0 0 3px #17171a;cursor:grabbing}#tabs .lift:not([aria-current=true]){background:#fff;color:#17171a}#tabs .lift[aria-current=true]{box-shadow:0 0 0 3px #fff}
 #rename{flex:none;width:44px;padding:0;display:grid;place-items:center;background:#fff6}
@@ -141,10 +141,10 @@ dialog h3{font-size:15px;margin:14px 0 4px;color:var(--mute);font-weight:600}
 <fieldset><legend>Menge</legend><div id="step"><button type="button" id="iminus" aria-label="Weniger">−</button><input type="text" id="inum" inputmode="decimal" maxlength="7" placeholder="–" aria-label="Anzahl"><button type="button" id="iplus" aria-label="Mehr">+</button></div><div id="iunits" class="pick" role="group" aria-label="Einheit"></div></fieldset>
 <label for="inote">Marke oder Notiz</label><input type="text" id="inote" maxlength="80" placeholder="z. B. eine bestimmte Marke"><div id="inotes" class="pick" role="group" aria-label="Zuletzt benutzt"></div>
 <div class="acts"><button class="main" type="submit">Speichern</button><button type="button" id="icancel">Abbrechen</button><button type="button" id="idel" class="del">Löschen</button></div></form></dialog>
-<dialog id="dg" aria-labelledby="gh"><h2 id="gh" tabindex="-1" style="outline:0"></h2>
+<dialog id="dg" aria-labelledby="gh"><h2 id="gh" tabindex="-1" style="outline:0"></h2><button type="button" id="gonly" hidden></button>
 <div id="g1"><input type="text" id="gq" maxlength="60" autocomplete="off" placeholder="z. B. Gulasch" aria-label="Gericht suchen"><div id="gs"></div><div class="acts"><button type="button" class="main" id="gweb1">Im Internet suchen</button><button type="button" id="gnew">Selbst eintragen</button><button type="button" class="gx">Abbrechen</button></div></div>
 <div id="g2"><p id="gask"></p><div id="gfor"><button type="button" id="gminus" aria-label="Weniger">−</button><span id="gnum" aria-live="polite" style="text-align:center"></span><button type="button" id="gplus" aria-label="Mehr">+</button></div><div id="gbuy" class="rows"></div><h3 id="gh3">Hast du das noch zu Hause? Nur antippen, was fehlt.</h3><div id="ghome" class="rows"></div><p id="gsrc"></p>
-<div class="acts"><button type="button" id="gweb2">Im Internet suchen</button><button type="button" id="gedit">Rezept anpassen</button><button type="button" id="gonly"></button></div><div class="foot"><button type="button" class="gx">Abbrechen</button><button type="button" class="main" id="gadd"></button></div></div>
+<div class="acts"><button type="button" id="gweb2">Im Internet suchen</button><button type="button" id="gedit">Rezept anpassen</button></div><div class="foot"><button type="button" class="gx">Abbrechen</button><button type="button" class="main" id="gadd"></button></div></div>
 <form id="g3" autocomplete="off"><label for="gn">Gericht</label><input type="text" id="gn" maxlength="60"><label for="gt">Zutaten für 4 Personen, eine pro Zeile</label><textarea id="gt" rows="8" placeholder="800 g Rindergulasch&#10;3 Zwiebeln&#10;Paprikapulver"></textarea><div class="acts"><button type="submit" class="main">Speichern</button><button type="button" class="gx">Abbrechen</button><button type="button" id="gdel" class="del">Löschen</button></div></form></dialog>
 <dialog id="dv" aria-labelledby="dvh"><h2 id="dvh">Einsprechen</h2><div id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <p id="vmsg" role="status"></p><p id="heard"></p><textarea id="vtext" rows="3" aria-label="Artikel diktieren" placeholder="z. B. Milch, zwei Packungen Nudeln, Eier" hidden></textarea>
@@ -654,18 +654,20 @@ function dishCommand(t){
   else{const m=/^(?:ich|wir|heute|morgen)\s.*?(?:möchten?|wollen|will|machen?|kochen?|backen?|gibt es)\s+(?:(?:heute|morgen|gern|gerne|ein|eine|einen)\s+)*(.+?)(?:\s+(?:kochen|machen|backen|essen))?$/i.exec(n);if(m&&(findDish(m[1])||/(kochen|backen)$/i.test(n))){asked=true;n=m[1]}}
   const dish=findDish(n);return dish||asked?{dish,name:n,people,asked}:null;
 }
-let G=null;
-const gstep=(k,title)=>{for(const x of['g1','g2','g3'])$(x).hidden=x!==k;$('gh').textContent=title;const d=$('dg');if(!d.open)d.showModal();d.scrollTop=0};
+let G=null,word='';
+// Das Gesagte kann auch einfach ein Artikel sein (Gulasch, Pizza, Hummus): immer als Erstes anbieten
+const setWord=n=>{n=(n||'').trim();word=n&&n[0].toUpperCase()+n.slice(1);$('gonly').hidden=!word;$('gonly').textContent=`Nur „${word}“ auf die Liste schreiben`};
+const gstep=(k,title)=>{for(const x of['g1','g2','g3'])$(x).hidden=x!==k;if(k==='g3')setWord('');$('gh').textContent=title;const d=$('dg');if(!d.open)d.showModal();d.scrollTop=0};
 document.querySelectorAll('.gx').forEach(b=>b.onclick=()=>$('dg').close());
 $('dg').onclose=()=>{search++;if(draft.length&&!$('dg').open)ask()};$('dish').onclick=()=>ready&&pickDish('');
-function pickDish(q,msg){gstep('g1','Was gibt es zu essen?');$('gq').value=q;dishRows(msg);if(!q)$('gh').focus()}
+function pickDish(q,msg){if(!msg)setWord('');gstep('g1','Was gibt es zu essen?');$('gq').value=q;dishRows(msg);if(!q)$('gh').focus()}
 function dishRows(msg){const q=norm($('gq').value),a=allDishes().filter(d=>d.keys.some(k=>k.includes(q))).sort((x,y)=>x.name.localeCompare(y.name,'de'));
   $('gs').replaceChildren(...a.map(d=>el('button',{type:'button',onclick:()=>openDish({dish:d,name:d.name})},pic('pot-of-food'),d.name)));
   if(!a.length||msg)$('gs').prepend(el('p',{textContent:msg||'Dieses Gericht kenne ich noch nicht. Du kannst im Internet danach suchen oder die Zutaten selbst eintragen.'}));$('gweb1').hidden=!q;
   if(msg&&q)$('gs').append(el('a',{href:'https://www.google.com/search?q='+encodeURIComponent($('gq').value.trim()+' Rezept Zutaten'),target:'_blank',rel:'noopener',textContent:'Rezept bei Google suchen'}),el('p',{textContent:'Tipp: Zutatenliste dort kopieren und hier unter „Selbst eintragen“ einfügen.'}))}
-$('gq').oninput=()=>dishRows();$('gq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const d=findDish($('gq').value);if(d)openDish({dish:d,name:d.name});else if($('gq').value.trim())webDish($('gq').value.trim())}};
+$('gq').oninput=()=>{setWord('');dishRows()};$('gq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const d=findDish($('gq').value);if(d)openDish({dish:d,name:d.name});else if($('gq').value.trim())webDish($('gq').value.trim())}};
 function openDish(c){if(!c.dish)return webDish(c.name,c.people);
-  const d=c.dish,base=d.base||4;G={d,n:c.people&&base!==1?c.people:base,on:new Set(d.buy.map((_,i)=>'b'+i))};showDish()}
+  const d=c.dish,base=d.base||4,said=c.name||d.name;setWord(norm(said)===norm(d.name)?d.name:said);G={d,n:c.people&&base!==1?c.people:base,on:new Set(d.buy.map((_,i)=>'b'+i))};showDish()}
 const amount=(q,f)=>{const m=/^([\d.,/]+)\s*(.*)$/.exec(q||'');if(!m)return'';const n=num(m[1])*f;let u=m[2]==='×'?'×':m[2];
   if(u==='kg'&&n<1)return Math.ceil(n*20-1e-6)*50+' g';if(u==='l'&&n<1)return Math.ceil(n*20-1e-6)*50+' ml';
   if(/^(g|ml)$/.test(u))return n>=1000?show(Math.ceil(n/100-1e-6)/10)+(u==='g'?' kg':' l'):(n<100?Math.ceil(n/5-1e-6)*5:Math.ceil(n/10-1e-6)*10)+' '+u;
@@ -680,11 +682,11 @@ function showDish(){
   $('gfor').hidden=!!d.plain;$('gnum').textContent=base===1?(n===1?'Für 1 Stück':`Für ${n} Stück`):n===1?'Für 1 Person':`Für ${n} Personen`;
   $('gbuy').replaceChildren(...rows(d.buy,'b'));$('ghome').replaceChildren(...rows(d.home,'h'));$('gh3').hidden=!d.home.length;
   const src=$('gsrc');src.hidden=!d.url;if(d.url)src.replaceChildren('Quelle: ',el('a',{href:d.url,target:'_blank',rel:'noopener',textContent:d.from||'Wikibooks-Kochbuch'}),d.plain?'. Dort stehen keine Mengen. Bitte prüfe, ob die Zutaten passen.':d.guess?'. Bitte prüfe die Zutaten kurz.':'');
-  $('gonly').hidden=!KIND.markt.byKey.has(norm(d.name));$('gonly').textContent=`Nur „${d.name}“ als Artikel`;$('gweb2').hidden=!!d.url;
+  $('gweb2').hidden=!!d.url;
   count();gstep('g2','Zutaten für '+d.name);
 }
 $('gplus').onclick=()=>{if(G.n<30){G.n++;showDish()}};$('gminus').onclick=()=>{if(G.n>1){G.n--;showDish()}};
-$('gonly').onclick=()=>{$('dg').close();addOne({name:G.d.name,qty:''});render()};
+$('gonly').onclick=()=>{$('dg').close();addOne({name:word,qty:''});render()};
 $('gedit').onclick=()=>editDish(G.d);$('gweb2').onclick=()=>webDish(G.d.name,G.n);
 $('gweb1').onclick=()=>webDish($('gq').value.trim());$('gnew').onclick=()=>editDish({name:$('gq').value.trim(),buy:[],home:[]});
 // Mengen gleicher Einheit werden addiert; passt die Einheit nicht, kommt ein zweiter Eintrag dazu
@@ -750,10 +752,10 @@ async function lookup(name,strict){
   if(!d)try{d=await encyclopedia(name,strict==='exact')}catch(e){bad=e}
   if(!d&&bad)throw bad;found.set(id,d);return d}
 async function webDish(name,people){
-  const my=++search,fail=msg=>{if(my===search)pickDish(name,msg)};
+  setWord(name);const my=++search,fail=msg=>{if(my===search)pickDish(name,msg)};
   if(!navigator.onLine)return fail(`„${name}“ kenne ich noch nicht, und du bist gerade offline. Du kannst die Zutaten selbst eintragen.`);
   gstep('g1',`Suche „${name}“ …`);$('gq').value=name;$('gs').replaceChildren(el('p',{textContent:'Ich suche im Internet nach den Zutaten.'}));$('gweb1').hidden=true;
-  try{const d=await lookup(name);if(my!==search)return;if(d)openDish({dish:d,people});else fail(`Zu „${name}“ habe ich im Internet keine Zutaten gefunden.`)}
+  try{const d=await lookup(name);if(my!==search)return;if(d)openDish({dish:d,name,people});else fail(`Zu „${name}“ habe ich im Internet keine Zutaten gefunden.`)}
   catch(e){fail(`Die Suche im Internet hat nicht geklappt (${e?.name==='AbortError'?'Zeit abgelaufen':e?.message||'keine Verbindung'}). Du kannst es noch einmal versuchen oder die Zutaten selbst eintragen.`)}
 }
 // Kennt die App ein neues Wort nicht, prüft sie im Hintergrund, ob es ein Gericht ist, und bietet die Zutaten an
