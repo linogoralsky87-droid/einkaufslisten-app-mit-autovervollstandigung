@@ -66,7 +66,7 @@ textarea{width:100%;padding:10px 14px;border:2px solid var(--line);border-radius
 .pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{background:var(--line);border-radius:22px;font-size:16px;font-weight:500}
 .pick button[aria-pressed=true]{background:var(--c);color:#17171a;font-weight:600}
 #inote{margin-bottom:10px}
-.del,#clear{color:var(--red);font-weight:600}
+.del,#clear{color:var(--red);font-weight:600}#dcm{margin:0 0 20px;color:var(--mute)}#dc .acts{display:grid;gap:8px}#cyes,#cno{width:100%;min-height:52px;font-weight:600}#cyes{background:#c4212d;color:#fff}#cno{background:var(--line)}
 .bar{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
 .bar h2{margin:0 0 0 6px}
 #empty{padding:34px 24px;margin-top:20px;background:var(--card);border-radius:20px}
@@ -136,6 +136,7 @@ dialog h3{font-size:15px;margin:14px 0 4px;color:var(--mute);font-weight:600}
 <fieldset><legend>Art der Liste (bestimmt die Vorschläge)</legend><div id="kinds"></div></fieldset>
 <fieldset><legend>Farbe</legend><div id="colors" class="opts"></div></fieldset><fieldset><legend>Bild</legend><div id="pics" class="opts"></div></fieldset><fieldset><legend>Muster</legend><div id="looks" class="opts"></div></fieldset></div>
 <div class="acts"><button type="button" id="mempty">Alle Artikel entfernen</button><button type="button" id="ldel" class="del">Liste löschen</button></div><div class="foot"><button type="button" id="lcancel">Abbrechen</button><button class="main" type="submit">Speichern</button></div></form></dialog>
+<dialog id="dc" aria-labelledby="dch" aria-describedby="dcm"><h2 id="dch" tabindex="-1" style="outline:0"></h2><p id="dcm"></p><div class="acts"><button type="button" id="cyes">Ja, Liste löschen</button><button type="button" id="cno">Nein, behalten</button></div></dialog>
 <dialog id="ds" aria-labelledby="dsh"><h2 id="dsh" tabindex="-1" style="outline:0"></h2><p id="smsg" role="status"></p><input type="text" id="slink" autocomplete="off" placeholder="Link hier einfügen" aria-label="Link der geteilten Liste"><div class="acts"><button type="button" class="main" id="smain"></button><button type="button" id="scopy">Link kopieren</button><button type="button" id="sstop"></button><button type="button" id="sclose">Schließen</button></div></dialog>
 <dialog id="di" aria-labelledby="dih"><form id="iform" autocomplete="off"><h2 id="dih">Artikel bearbeiten</h2><label for="iname">Artikel</label><input type="text" id="iname" maxlength="120">
 <fieldset><legend>Menge</legend><div id="step"><button type="button" id="iminus" aria-label="Weniger">−</button><input type="text" id="inum" inputmode="decimal" maxlength="7" placeholder="–" aria-label="Anzahl"><button type="button" id="iplus" aria-label="Mehr">+</button></div><div id="iunits" class="pick" role="group" aria-label="Einheit"></div></fieldset>
@@ -601,7 +602,12 @@ $('lname').oninput=()=>{const q=norm($('lname').value),k=Object.keys(KIND).find(
 $('lform').onsubmit=e=>{e.preventDefault();if(guest(lid))return $('dl').close();const look=chosen(),k=look.kind,name=$('lname').value.trim()||KIND[k].label;keep();
   if(lid)write('lists',lid,{...S.lists.get(lid),name,...look});else{lid='l'+crypto.randomUUID().slice(0,8);write('lists',lid,{name,...look,at:stamp()})}
   $('dl').close();go(lid)};
-$('ldel').onclick=()=>{keep();const id=lid,gone=S.lists.get(id);if(gone?.share&&gone.own)rememberOwn(gone.share);const old=[['lists',id,S.lists.get(id)],...['items','known'].flatMap(c=>[...S[c]].filter(([,v])=>inList(v,id)).map(([k,v])=>[c,k,v]))];
+// Vor dem Löschen einer Liste nachfragen; das Fenster liegt über „Liste bearbeiten“
+$('ldel').onclick=()=>{const l=lists().find(x=>x[0]===lid)[1],n=[...S.items.values()].filter(i=>inList(i,lid)).length,what=n?`Die Liste und ${n===1?'ihr Artikel werden':`ihre ${n} Artikel werden`}`:'Die Liste wird';
+  $('dch').textContent=`„${l.name}“ wirklich löschen?`;$('dcm').textContent=!l.share?what+' von diesem Handy gelöscht.':what+' nur auf diesem Handy gelöscht. Alle anderen behalten die Liste.'+(l.own?' Soll sie auch aus dem Internet verschwinden, wähle vorher „Teilen beenden“.':'');
+  $('dc').showModal();$('dch').focus()};
+$('cno').onclick=()=>$('dc').close();
+$('cyes').onclick=()=>{$('dc').close();keep();const id=lid,gone=S.lists.get(id);if(gone?.share&&gone.own)rememberOwn(gone.share);const old=[['lists',id,S.lists.get(id)],...['items','known'].flatMap(c=>[...S[c]].filter(([,v])=>inList(v,id)).map(([k,v])=>[c,k,v]))];
   const wait=[...push.keys()].filter(k=>k.startsWith(id+'/'));wait.forEach(k=>push.delete(k));
   old.forEach(([c,k])=>write(c,k,null));$('dl').close();go(id===cur?lists()[0][0]:cur);say(`Liste „${old[0][2].name}“ ${old[0][2].share?'auf diesem Handy ':''}gelöscht`,()=>{quiet=true;old.forEach(a=>write(...a));quiet=false;wait.forEach(k=>push.set(k,++pushN));local();go(id);kick(id)})};
 
